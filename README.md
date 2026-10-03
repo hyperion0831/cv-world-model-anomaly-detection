@@ -67,10 +67,6 @@ docs/                          使用方法、复现范围和协作方式
 
 完整真实录像与世界模型权重按固定下载地址获取，不提交到 Git。运行环境、缓存、私有工作记录和聊天材料不在仓库中。VLM 微调与 MPC/RL 接入尚未实现。
 
-## 共同开发
-
-每次修改从 `main` 新建分支，提交代码和配置，说明验证结果后再合并。新实验使用新输出目录，保留已有实验数值。具体约定见[协作说明](CONTRIBUTING.md)。仓库所有者在 GitHub Settings → Collaborators 添加账号后，协作者即可访问私有仓库并推送分支。
-
 ## 来源
 
 世界模型来自 [Interactive World Simulator](https://github.com/WangYixuan12/interactive_world_sim)，固定 commit `3ba69b41d070d7a56e79c287da5b24a7d90742aa`。原网络和权重保持原样；本项目补充操作录制及独立视觉评分。机器人几何文件的来源与许可证保留在 `local_runtime/assets/`，其他依赖说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
