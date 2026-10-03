@@ -1,0 +1,85 @@
+{
+  "verified_utc": "2026-09-18T14:18:40.708230+00:00",
+  "official_iws_commit": "3ba69b41d070d7a56e79c287da5b24a7d90742aa",
+  "urdf_repository_commit": "805ea8bbb58eb2bf727d05970b7e287c99b82b42",
+  "urdf_git_blob_sha1": "e98e67c37848a8273d186c98c395692afbbff08d",
+  "method": "NumPy URDF FK compared with independently stored XYZ and RPY in obs/ee_pos, using the first robot base reference frame; action comparison additionally applies per-robot local clipping then transforms to world XY. Recorded action commands are not observations and are not used as equality targets.",
+  "episodes": [
+    {
+      "file": "interactive_world_sim/data/mini/pusht/val/episode_0.hdf5",
+      "frames": 200,
+      "arm_poses": 400,
+      "max_xyz_error_m": 6.239619725970091e-06,
+      "max_rotation_matrix_element_error": 1.999412584946514e-05,
+      "max_clipped_world_action_error_m": 2.3543834686279297e-06,
+      "initial_action_world_xyxy": [
+        0.09817228466272354,
+        0.16999998688697815,
+        0.21816205978393555,
+        -0.38999998569488525
+      ]
+    },
+    {
+      "file": "interactive_world_sim/data/mini/pusht/val/episode_1.hdf5",
+      "frames": 200,
+      "arm_poses": 400,
+      "max_xyz_error_m": 6.1122073787001074e-06,
+      "max_rotation_matrix_element_error": 2.0013707284216586e-05,
+      "max_clipped_world_action_error_m": 2.3543834686279297e-06,
+      "initial_action_world_xyxy": [
+        0.21040262281894684,
+        0.15927958488464355,
+        0.0915130078792572,
+        -0.38999998569488525
+      ]
+    },
+    {
+      "file": "interactive_world_sim/data/mini/pusht/val/episode_2.hdf5",
+      "frames": 200,
+      "arm_poses": 400,
+      "max_xyz_error_m": 7.049486207028055e-06,
+      "max_rotation_matrix_element_error": 2.0067605103368802e-05,
+      "max_clipped_world_action_error_m": 2.294778823852539e-06,
+      "initial_action_world_xyxy": [
+        0.26382631063461304,
+        0.16999998688697815,
+        0.32849612832069397,
+        -0.38999998569488525
+      ]
+    },
+    {
+      "file": "interactive_world_sim/data/mini/pusht/val/episode_3.hdf5",
+      "frames": 200,
+      "arm_poses": 400,
+      "max_xyz_error_m": 8.615654179901233e-06,
+      "max_rotation_matrix_element_error": 1.9938942389996495e-05,
+      "max_clipped_world_action_error_m": 2.3543834686279297e-06,
+      "initial_action_world_xyxy": [
+        0.250277578830719,
+        0.16999998688697815,
+        0.22443576157093048,
+        -0.38999998569488525
+      ]
+    },
+    {
+      "file": "interactive_world_sim/data/mini/pusht/val/episode_4.hdf5",
+      "frames": 200,
+      "arm_poses": 400,
+      "max_xyz_error_m": 5.3883022496509225e-06,
+      "max_rotation_matrix_element_error": 2.0031491137773028e-05,
+      "max_clipped_world_action_error_m": 2.3543834686279297e-06,
+      "initial_action_world_xyxy": [
+        0.1382567137479782,
+        0.16999998688697815,
+        0.32062825560569763,
+        -0.38999998569488525
+      ]
+    }
+  ],
+  "passed": true,
+  "assertions": {
+    "max_xyz_error_m_less_than": 1e-05,
+    "max_clipped_world_action_error_m_less_than": 1e-05,
+    "max_rotation_matrix_element_error_less_than": 0.0001
+  }
+}

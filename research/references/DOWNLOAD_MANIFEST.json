@@ -1,0 +1,142 @@
+{
+  "verified_utc": "2026-09-18T13:28:57.904252+00:00",
+  "source_revisions": {
+    "yixuan1999/interactive-world-sim-checkpoints": "6705a00b8366d2399e41154c60bf6bb5c1e42a60",
+    "yixuan1999/interactive-world-sim-min-data": "987c175bcc29ddd0f6e6e3096b2c20df300253b0"
+  },
+  "verification": "SHA-256 for LFS files; Git blob SHA-1 for configuration files",
+  "total_bytes": 1204646269,
+  "files": [
+    {
+      "url": "https://huggingface.co/yixuan1999/interactive-world-sim-checkpoints/resolve/6705a00b8366d2399e41154c60bf6bb5c1e42a60/pusht_cam1/.hydra/config.yaml?download=true",
+      "local_path": "interactive_world_sim/outputs/pusht_cam1/.hydra/config.yaml",
+      "entry": {
+        "type": "file",
+        "oid": "81cef5a3a8c3f764a32fe9cc33ec1e0c442d8ef5",
+        "size": 7412,
+        "path": "pusht_cam1/.hydra/config.yaml"
+      }
+    },
+    {
+      "url": "https://huggingface.co/yixuan1999/interactive-world-sim-checkpoints/resolve/6705a00b8366d2399e41154c60bf6bb5c1e42a60/pusht_cam1/.hydra/hydra.yaml?download=true",
+      "local_path": "interactive_world_sim/outputs/pusht_cam1/.hydra/hydra.yaml",
+      "entry": {
+        "type": "file",
+        "oid": "29eaec743cab5d0db9bb0b58175e0c3efc77de15",
+        "size": 6335,
+        "path": "pusht_cam1/.hydra/hydra.yaml"
+      }
+    },
+    {
+      "url": "https://huggingface.co/yixuan1999/interactive-world-sim-checkpoints/resolve/6705a00b8366d2399e41154c60bf6bb5c1e42a60/pusht_cam1/.hydra/overrides.yaml?download=true",
+      "local_path": "interactive_world_sim/outputs/pusht_cam1/.hydra/overrides.yaml",
+      "entry": {
+        "type": "file",
+        "oid": "421666cebf277c34f690056a8d3555a1ce6fe225",
+        "size": 1394,
+        "path": "pusht_cam1/.hydra/overrides.yaml"
+      }
+    },
+    {
+      "url": "https://huggingface.co/yixuan1999/interactive-world-sim-checkpoints/resolve/6705a00b8366d2399e41154c60bf6bb5c1e42a60/pusht_cam1/checkpoints/best.ckpt?download=true",
+      "local_path": "interactive_world_sim/outputs/pusht_cam1/checkpoints/best.ckpt",
+      "entry": {
+        "type": "file",
+        "oid": "a25d1419a4e2d43ea29d3f56dfcf5dec4f76110a",
+        "size": 383346529,
+        "lfs": {
+          "oid": "a482b24564b039b1fb06da68e3bcf5f31b27508a0ea2e2bb200f7322008241e2",
+          "size": 383346529,
+          "pointerSize": 134
+        },
+        "xetHash": "612389ba935a0d8612b521cf491cffc934e33402914c7d48606b71d4d0adf953",
+        "path": "pusht_cam1/checkpoints/best.ckpt"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-min-data/resolve/987c175bcc29ddd0f6e6e3096b2c20df300253b0/pusht/val/episode_0.hdf5?download=true",
+      "local_path": "interactive_world_sim/data/mini/pusht/val/episode_0.hdf5",
+      "entry": {
+        "type": "file",
+        "oid": "24ef41435c348b6bdfabc6c628460acb38c36479",
+        "size": 160002139,
+        "lfs": {
+          "oid": "6a5be9048c851438493c03cf388da69888dd18d9ada40ec71baa827f0fb1baeb",
+          "size": 160002139,
+          "pointerSize": 134
+        },
+        "xetHash": "5a9ff267962ce1cad452d14578cc5a26ada78eeb0c47d0c043816c0b9376d05b",
+        "path": "pusht/val/episode_0.hdf5"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-min-data/resolve/987c175bcc29ddd0f6e6e3096b2c20df300253b0/pusht/val/episode_1.hdf5?download=true",
+      "local_path": "interactive_world_sim/data/mini/pusht/val/episode_1.hdf5",
+      "entry": {
+        "type": "file",
+        "oid": "9af00124eee6ea92831c2cc543991ecdb2a8fdde",
+        "size": 165575786,
+        "lfs": {
+          "oid": "df4d6dc1762a61c1ca53a6cf9ef8d8e2c8a6760e97bfd4a018bdd63b6e023f54",
+          "size": 165575786,
+          "pointerSize": 134
+        },
+        "xetHash": "23c036b339808eaa32bd456a9ad514f2b17d8eded9cd004f012ea5904ea0c082",
+        "path": "pusht/val/episode_1.hdf5"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-min-data/resolve/987c175bcc29ddd0f6e6e3096b2c20df300253b0/pusht/val/episode_2.hdf5?download=true",
+      "local_path": "interactive_world_sim/data/mini/pusht/val/episode_2.hdf5",
+      "entry": {
+        "type": "file",
+        "oid": "87712ccca9395b66ddb55b85fbb9a25f6e802803",
+        "size": 164045068,
+        "lfs": {
+          "oid": "ed6b538f11ddf23d4140718653e2e69e1c82bf1cd6ae1de0df05337d7d5a92a4",
+          "size": 164045068,
+          "pointerSize": 134
+        },
+        "xetHash": "0febd1c648fdf31cf61631f0c2079885caa130a129762e8b483087631bc7e4ed",
+        "path": "pusht/val/episode_2.hdf5"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-min-data/resolve/987c175bcc29ddd0f6e6e3096b2c20df300253b0/pusht/val/episode_3.hdf5?download=true",
+      "local_path": "interactive_world_sim/data/mini/pusht/val/episode_3.hdf5",
+      "entry": {
+        "type": "file",
+        "oid": "5d8b2ed509d46642462a3f56587afbdf7b918583",
+        "size": 166640725,
+        "lfs": {
+          "oid": "db8d368352c3d719e547e9598c36414e59a954a4d0846be75358f7958459ef57",
+          "size": 166640725,
+          "pointerSize": 134
+        },
+        "xetHash": "45d97f511055ed1365b6a853503f7f57c9f12090882ce89f811397f31d132086",
+        "path": "pusht/val/episode_3.hdf5"
+      }
+    },
+    {
+      "url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-min-data/resolve/987c175bcc29ddd0f6e6e3096b2c20df300253b0/pusht/val/episode_4.hdf5?download=true",
+      "local_path": "interactive_world_sim/data/mini/pusht/val/episode_4.hdf5",
+      "entry": {
+        "type": "file",
+        "oid": "1497f3605b379e5cfe41f9037163ea856bdb7816",
+        "size": 165020881,
+        "lfs": {
+          "oid": "3e95780fb631cdd3e3daf21ecd0f7a3073e117c4b9e90ebca9aeb64734158172",
+          "size": 165020881,
+          "pointerSize": 134
+        },
+        "xetHash": "b7011b79454b2490cca2473d249261c41d920914aabfc5dab66b975d3cd52bbe",
+        "path": "pusht/val/episode_4.hdf5"
+      }
+    }
+  ],
+  "code_source": {
+    "url": "https://github.com/WangYixuan12/interactive_world_sim",
+    "commit": "3ba69b41d070d7a56e79c287da5b24a7d90742aa"
+  },
+  "format_verification": "All five HDF5 file signatures checked; PyTorch checkpoint ZIP members passed CRC checks. Checkpoint was not executed."
+}

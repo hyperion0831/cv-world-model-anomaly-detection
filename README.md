@@ -1,0 +1,76 @@
+# CV Course Project
+
+我们研究 Interactive World Simulator 生成视频中 T 形物体的形状稳定性和运动一致性。仓库包含手动操作与录制、脚本采集、T 分割与模板拟合、五帧 GRU 训练评分，以及已有诊断实验。
+
+当前形状规则是固定尺寸模板对齐后的 `1 - IoU > 0.1` 时扣 1 分。运动网络输入连续五个观测的位置和角度，判断它们是否接近真实录像中提取的状态序列。两种分数分开计算；定位不可靠时不输出运动分数。
+
+## 先看结果
+
+- [进展说明](artifacts/20260928/Progress_20260928.pdf)
+- [操作片段](artifacts/20260928/02_模型生成录像.mp4)、[形状与运动评分](artifacts/20260928/03_形状与运动评分.mp4)、[明显形状变化与扣分](artifacts/20260928/06_形状扣分示例.mp4)
+- [实验数据与字段说明](artifacts/20260928/04_实验数据/数据说明.md)
+
+冻结结果：中、大幅合成扰动的开发留出集上，GRU 平衡准确率为 84.53%，运动突跳 baseline 为 91.20%；GRU 尚未超过 baseline。0.5–2 像素的小位置扰动上，GRU AUROC 约 0.515。这些标签表示原序列与程序扰动，并非经人工确认的物理异常。已有 13 段生成录像中，2250 帧有 1256 帧得到运动评分，994 帧因窗口不足或位姿质量不足没有评分。
+
+## 复算评分，不需要 GPU
+
+需要 Python 3.11。以下命令在仓库根目录运行：
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts/scoring.py evaluate
+.\.venv\Scripts\python.exe scripts/scoring.py score --all-clips
+.\.venv\Scripts\python.exe scripts/scoring.py extract-demo
+```
+
+macOS/Linux 将 `.\.venv\Scripts\python.exe` 换成 `.venv/bin/python`。新输出写到 `outputs/`，不会覆盖冻结结果。完整命令见[评分与训练](docs/scoring.md)。CPU 与原 GPU 结果可能有浮点差异；测试集判定的复算检查及已知验证阈值边界差异见该说明。
+
+## 操作世界模型并录制
+
+这部分需要 NVIDIA CUDA GPU、官方源码与 PushT 权重。Windows 入口：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\SETUP_ENV.ps1 -DownloadAssets
+.\START_PUSHT.cmd
+```
+
+安装脚本按固定版本接入官方源码和数据；首次下载约 1.20 GB 模型与初始化资源。按 `W/A/S/D` 控制左臂，`I/J/K/L` 控制右臂，`R` 开始或保存录制。更多按键、环境与数据格式见[操作与录制](docs/runtime.md)。GPU 推理没有在此次仓库整理中重新运行；原运行环境与新环境的验证范围分别注明。
+
+## 批量采集和分析
+
+安装完整运行环境后，先查看 GPU 是否空闲，再执行采集：
+
+```powershell
+nvidia-smi
+.\.venv\Scripts\python.exe experiments/scripted_rollouts/generate.py
+.\.venv\Scripts\python.exe -m shape_analysis.batch --manifest experiments/scripted_rollouts/dataset_manifest.json --template config/template.json --output analyses/scripted_new
+```
+
+`stress_rollouts` 和 `long_horizon` 包含更长的按键与保持序列。动作名称只表示采集意图；是否真正接触 T，需要看连续原始画面。采集器保留已完成和中断的运行，不覆盖已有记录。各目录的用途与旧实验输入见[实验源码说明](docs/experiments.md)。
+
+## 目录
+
+```text
+local_runtime/                 手动操作、官方模型适配、录像保存
+shape_analysis/                分割、模板拟合、形状与遮挡测量、复核工具
+experiments/temporal_scorer/    五帧样本、GRU、训练、评分与 baseline
+experiments/                   已有采集及诊断实验源码
+scripts/                       可移植的安装、下载和评分入口
+tools/                         原报告、视频和交付构建工具
+config/                        固定模板、数据来源与版本
+examples/                      接触片段及形状变化片段的原始 HDF5
+artifacts/20260928/             冻结的报告、视频、数据和评分网络权重
+docs/                          使用方法、复现范围和协作方式
+```
+
+完整真实录像与世界模型权重按固定下载地址获取，不提交到 Git。运行环境、缓存、私有工作记录和聊天材料不在仓库中。VLM 微调与 MPC/RL 接入尚未实现。
+
+## 共同开发
+
+每次修改从 `main` 新建分支，提交代码和配置，说明验证结果后再合并。新实验使用新输出目录，保留已有实验数值。具体约定见[协作说明](CONTRIBUTING.md)。仓库所有者在 GitHub Settings → Collaborators 添加账号后，协作者即可访问私有仓库并推送分支。
+
+## 来源
+
+世界模型来自 [Interactive World Simulator](https://github.com/WangYixuan12/interactive_world_sim)，固定 commit `3ba69b41d070d7a56e79c287da5b24a7d90742aa`。原网络和权重保持原样；本项目补充操作录制及独立视觉评分。机器人几何文件的来源与许可证保留在 `local_runtime/assets/`，其他依赖说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

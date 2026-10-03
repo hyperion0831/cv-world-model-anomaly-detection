@@ -1,0 +1,172 @@
+{
+  "repository": "yixuan1999/interactive-world-sim-data",
+  "revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+  "included_in_package": false,
+  "sequences": [
+    {
+      "sequence_id": "official_train_episode_000",
+      "source_split": "train",
+      "episode": 0,
+      "source_sha256": "508a3155578fe7c5059d8de9c56dba7067316e305b484bad07c51b35cdfef6ce",
+      "size_bytes": 160097996,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_0.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_0.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_001",
+      "source_split": "train",
+      "episode": 1,
+      "source_sha256": "ef52f2e438d5767268d231051be75d5a7881639817521930693f62e4d84db7fd",
+      "size_bytes": 162481942,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_1.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_1.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_002",
+      "source_split": "train",
+      "episode": 2,
+      "source_sha256": "b48e9b83f7519d3804470fa0e6c2f985bd29edfb79997f66c34524c62dce5fa3",
+      "size_bytes": 164970008,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_2.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_2.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_003",
+      "source_split": "train",
+      "episode": 3,
+      "source_sha256": "f54fa7d4014d23aff5b571a542b1d5810a50b765babf6fe9d74b3eaf1b88d895",
+      "size_bytes": 161324476,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_3.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_3.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_004",
+      "source_split": "train",
+      "episode": 4,
+      "source_sha256": "b6aea29211322360e71aefe29bbd65fd8aba3bd60e9d18525cc7768ef060ef4c",
+      "size_bytes": 158220809,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_4.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_4.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_005",
+      "source_split": "train",
+      "episode": 5,
+      "source_sha256": "3fee72d3d182e8f38ca36c9dc3b11ca4305da55ae9931e149ac4a848aff2ac40",
+      "size_bytes": 158757073,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_5.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_5.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_006",
+      "source_split": "train",
+      "episode": 6,
+      "source_sha256": "53c1436f9d55f1737e47c09095e0c53e284cae8dd38d935bc52355cbe3ef6418",
+      "size_bytes": 158583307,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_6.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_6.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_007",
+      "source_split": "train",
+      "episode": 7,
+      "source_sha256": "2f0a84cfc2735fade0718da78176869200737c5ba0ba0d5cbc636b6b56a2bfc2",
+      "size_bytes": 159722743,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_7.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_7.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_008",
+      "source_split": "train",
+      "episode": 8,
+      "source_sha256": "e361265ba68656a9f234f70ef659a2e4d3367dd3e264b82479416133cc2e223b",
+      "size_bytes": 160390325,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_8.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_8.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_train_episode_009",
+      "source_split": "train",
+      "episode": 9,
+      "source_sha256": "a8e55f2c3ed075a4dd8fd62c17b84e3d13ffdef80b5dd77a6ad1d3bce3790a11",
+      "size_bytes": 161165342,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/train/episode_9.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/train/episode_9.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_val_episode_000",
+      "source_split": "val",
+      "episode": 0,
+      "source_sha256": "6a5be9048c851438493c03cf388da69888dd18d9ada40ec71baa827f0fb1baeb",
+      "size_bytes": 160002139,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/val/episode_0.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/val/episode_0.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_val_episode_001",
+      "source_split": "val",
+      "episode": 1,
+      "source_sha256": "df4d6dc1762a61c1ca53a6cf9ef8d8e2c8a6760e97bfd4a018bdd63b6e023f54",
+      "size_bytes": 165575786,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/val/episode_1.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/val/episode_1.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_val_episode_002",
+      "source_split": "val",
+      "episode": 2,
+      "source_sha256": "ed6b538f11ddf23d4140718653e2e69e1c82bf1cd6ae1de0df05337d7d5a92a4",
+      "size_bytes": 164045068,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/val/episode_2.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/val/episode_2.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_val_episode_003",
+      "source_split": "val",
+      "episode": 3,
+      "source_sha256": "db8d368352c3d719e547e9598c36414e59a954a4d0846be75358f7958459ef57",
+      "size_bytes": 166640725,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/val/episode_3.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/val/episode_3.hdf5?download=true"
+    },
+    {
+      "sequence_id": "official_val_episode_004",
+      "source_split": "val",
+      "episode": 4,
+      "source_sha256": "3e95780fb631cdd3e3daf21ecd0f7a3073e117c4b9e90ebca9aeb64734158172",
+      "size_bytes": 165020881,
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "source_path": "pusht/val/episode_4.hdf5",
+      "source_url": "https://huggingface.co/datasets/yixuan1999/interactive-world-sim-data/resolve/6c3010b4d8c0fae8b683856ca1c550869d5bdb04/pusht/val/episode_4.hdf5?download=true"
+    }
+  ]
+}

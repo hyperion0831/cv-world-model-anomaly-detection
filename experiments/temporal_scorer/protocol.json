@@ -1,0 +1,100 @@
+{
+  "version": "temporal-scorer-v1",
+  "declared_utc_date": "2026-09-27",
+  "scope": "Standalone generated-video scoring; no world-model training or human labels",
+  "window_observations": 5,
+  "transitions_per_window": 4,
+  "state": [
+    "cx_px",
+    "cy_px",
+    "angle_deg"
+  ],
+  "coordinates": "128x128 image, x right, y down, clockwise degrees, template bbox center",
+  "time_semantics": "Adjacent saved observations/model steps, not physical velocity; timestamps retained and non-increasing real windows rejected",
+  "source_selection": "Pinned official real PushT train, first 10 numeric episodes; existing mini official val episodes 0 through 4",
+  "split": {
+    "train": "first 8 official train episodes",
+    "validation": "last 2 of the selected official train episodes",
+    "test": "5 existing mini official val episodes; previously explored development holdout, not fresh blind test"
+  },
+  "pose_quality": {
+    "min_area": 40,
+    "min_component_fraction": 0.9,
+    "max_shape_error": 0.2,
+    "reject_image_border": true,
+    "reject_orange_overlap_occlusion_cue": true,
+    "velocity_filter": false
+  },
+  "shape_penalty": {
+    "threshold": 0.1,
+    "operator": ">",
+    "above": 1,
+    "otherwise": 0,
+    "missing": null,
+    "meaning": "Project heuristic, not a validated physical-deformation label"
+  },
+  "labels": {
+    "1": "unmodified CV-estimated state window from real source",
+    "0": "synthetically perturbed copy; not a physical ground-truth anomaly"
+  },
+  "negative_kinds": [
+    "single_position",
+    "single_angle",
+    "noise"
+  ],
+  "negative_severities": {
+    "moderate": {
+      "single_position_px": [
+        4,
+        12
+      ],
+      "single_angle_deg": [
+        12,
+        45
+      ],
+      "noise_xy_sigma_px": 3,
+      "noise_angle_sigma_deg": 10
+    },
+    "large": {
+      "single_position_px": [
+        12,
+        32
+      ],
+      "single_angle_deg": [
+        45,
+        120
+      ],
+      "noise_xy_sigma_px": 8,
+      "noise_angle_sigma_deg": 30
+    },
+    "mild_sensitivity_only": {
+      "single_position_px": [
+        0.5,
+        2
+      ],
+      "single_angle_deg": [
+        2,
+        8
+      ],
+      "noise_xy_sigma_px": 0.4,
+      "noise_angle_sigma_deg": 2
+    }
+  },
+  "training_balance": "One unmodified and one perturbed sample per accepted source window; kind and moderate/large severity sampled uniformly with fixed seeds",
+  "negative_time_index": "One uniformly sampled index from 0..4 for single-value corruptions; all five observations for noise",
+  "negative_boundary": "Reflect x/y within [0,127]; wrap angles to [-180,180); no out-of-image shortcut",
+  "feature_scaling": "Fixed pixel/angle units; no test-set normalization",
+  "model": "Small GRU hidden32; CUDA training, CPU data preparation; 5x7 relative pose and increment features",
+  "training": {
+    "seed": 20260927,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "max_epochs": 100,
+    "patience": 12,
+    "batch_size": 128,
+    "checkpoint_selection": "validation BCE only",
+    "threshold_selection": "validation balanced accuracy only"
+  },
+  "baseline": "Maximum pose step / second difference, scaled from train positives, threshold selected on validation",
+  "evaluation": "Synthetic corruption discrimination; per-kind, per-episode, quality coverage, mild perturbation sensitivity. Real generated clips remain unlabeled qualitative application. No claimed physical accuracy."
+}

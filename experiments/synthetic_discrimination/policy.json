@@ -1,0 +1,28 @@
+{
+  "study_status": "retrospective synthetic-only analysis of previously inspected cases",
+  "policy_recorded_utc": "2026-09-22T06:26:01Z",
+  "input_path": "experiments/native_shape_benchmark/results_verified/metrics.json",
+  "input_sha256": "1049db6ff00a2bc3289e56e2b5bb34661f0f48d95e35ccdb66c76aa2a3bbe479",
+  "positive_groups": ["deform_stem_15pct", "deform_bar_30pct", "deform_bend_4px"],
+  "negative_groups": ["rigid_pose", "rigid_color_brightness", "rigid_blur", "occlusion_orange", "occlusion_gray"],
+  "visible_negative_groups": ["rigid_pose", "rigid_color_brightness", "rigid_blur"],
+  "metrics": {
+    "shape_error": {"source": "shape_error", "transform": "identity", "label": "Raw 1-IoU"},
+    "tolerant_shape_error": {"source": "tolerant_shape_error", "transform": "identity", "label": "1px tolerant residual"},
+    "boundary_p95_px": {"source": "boundary_p95_px", "transform": "identity", "label": "Boundary p95 (pixels)"},
+    "absolute_area_change_pct": {"source": "signed_area_change_pct_vs_template", "transform": "absolute", "label": "Absolute area change (%)"}
+  },
+  "threshold_rule": {
+    "fit_split": "development",
+    "evaluation_split": "heldout",
+    "quantile": 0.95,
+    "numpy_quantile_method": "linear",
+    "positive_decision": "score strictly greater than threshold; ties are negative",
+    "policies": ["all_nuisance_negatives", "visible_negatives_only"],
+    "cross_policy_diagnostic": "Also evaluate all-nuisance thresholds unchanged on the visible-only subset",
+    "threshold_search": false
+  },
+  "auroc": "Pairwise positive-vs-negative probability with half credit for tied scores; larger means more deformation evidence",
+  "bootstrap": {"resampling_unit": "heldout pose_index, all paired conditions sampled together", "replicates": 2000, "seed": 2026092206, "interval": "2.5th and 97.5th percentile, descriptive conditional on fixed development thresholds", "minimum_groups": 16},
+  "constraints": ["No production threshold", "Not a new unseen test", "No model-training or population-prevalence claim", "Each split contains paired conditions at shared poses", "No new parameter or threshold selection from heldout results"]
+}

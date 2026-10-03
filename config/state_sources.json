@@ -1,0 +1,154 @@
+{
+  "sequences": [
+    {
+      "sequence_id": "official_train_episode_000",
+      "source_split": "train",
+      "episode": 0,
+      "source_sha256": "508a3155578fe7c5059d8de9c56dba7067316e305b484bad07c51b35cdfef6ce",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "eea7b1acf9d07f2db7adcdce2dc9c98610b3e0ef05f56c66619a7553d3eb603d",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_000.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_001",
+      "source_split": "train",
+      "episode": 1,
+      "source_sha256": "ef52f2e438d5767268d231051be75d5a7881639817521930693f62e4d84db7fd",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "a35ee457ca1f590ff22e3468f8965657620b5d7c45819bc66b6ac27355a50130",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_001.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_002",
+      "source_split": "train",
+      "episode": 2,
+      "source_sha256": "b48e9b83f7519d3804470fa0e6c2f985bd29edfb79997f66c34524c62dce5fa3",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "96d59609356e43e31b4954f335fa2320b8ab6db457ddf920bbf96bac57755552",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_002.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_003",
+      "source_split": "train",
+      "episode": 3,
+      "source_sha256": "f54fa7d4014d23aff5b571a542b1d5810a50b765babf6fe9d74b3eaf1b88d895",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "3bf59af277343c2c0bcfe793ff55c952046df8276470214e5b490eb56aed50a7",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_003.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_004",
+      "source_split": "train",
+      "episode": 4,
+      "source_sha256": "b6aea29211322360e71aefe29bbd65fd8aba3bd60e9d18525cc7768ef060ef4c",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "0c1d43041aa6f01e76581cf7372115385e1082159e532ea59f802241a392a37d",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_004.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_005",
+      "source_split": "train",
+      "episode": 5,
+      "source_sha256": "3fee72d3d182e8f38ca36c9dc3b11ca4305da55ae9931e149ac4a848aff2ac40",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "30faff0f8bfe556fdd276705d513134c3442e0c3f5852b598251d1d437caf6fb",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_005.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_006",
+      "source_split": "train",
+      "episode": 6,
+      "source_sha256": "53c1436f9d55f1737e47c09095e0c53e284cae8dd38d935bc52355cbe3ef6418",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "52b13fc8f820ee7e443f98f76acb7f61e7270edb442d4b69d721ceee5f92a959",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_006.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_007",
+      "source_split": "train",
+      "episode": 7,
+      "source_sha256": "2f0a84cfc2735fade0718da78176869200737c5ba0ba0d5cbc636b6b56a2bfc2",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "130c6406c4968399df90fa05d8692fa9a2df2ede13e547cffd4032e20a77528a",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_007.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_008",
+      "source_split": "train",
+      "episode": 8,
+      "source_sha256": "e361265ba68656a9f234f70ef659a2e4d3367dd3e264b82479416133cc2e223b",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "339bbb801155020926a4a0efb356b0b6a83d66fc522cef8357a75d446e432ef4",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_008.csv"
+    },
+    {
+      "sequence_id": "official_train_episode_009",
+      "source_split": "train",
+      "episode": 9,
+      "source_sha256": "a8e55f2c3ed075a4dd8fd62c17b84e3d13ffdef80b5dd77a6ad1d3bce3790a11",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "e2dccd0aac9a1983262a5b950cdf7ba4b41addc72c0533bdc19e1f983114dd37",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_train_episode_009.csv"
+    },
+    {
+      "sequence_id": "official_val_episode_000",
+      "source_split": "val",
+      "episode": 0,
+      "source_sha256": "6a5be9048c851438493c03cf388da69888dd18d9ada40ec71baa827f0fb1baeb",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "b696c47e26e633e40d0dc3790f5db3fb890a482eb78c5e53f9ec3673c43c72aa",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_val_episode_000.csv"
+    },
+    {
+      "sequence_id": "official_val_episode_001",
+      "source_split": "val",
+      "episode": 1,
+      "source_sha256": "df4d6dc1762a61c1ca53a6cf9ef8d8e2c8a6760e97bfd4a018bdd63b6e023f54",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "eb0e7170fde562952a41be0358ed68fcc28eec42770ff49d09119ff1a074cd27",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_val_episode_001.csv"
+    },
+    {
+      "sequence_id": "official_val_episode_002",
+      "source_split": "val",
+      "episode": 2,
+      "source_sha256": "ed6b538f11ddf23d4140718653e2e69e1c82bf1cd6ae1de0df05337d7d5a92a4",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "63222be59d1a1b073600f05d28f8e69b3b58db694f7f5384cf94594c6bf14f41",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_val_episode_002.csv"
+    },
+    {
+      "sequence_id": "official_val_episode_003",
+      "source_split": "val",
+      "episode": 3,
+      "source_sha256": "db8d368352c3d719e547e9598c36414e59a954a4d0846be75358f7958459ef57",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "16d40400bffe38f46576590f58e2bec9e283422d33fed60c43df29bd9fdae265",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_val_episode_003.csv"
+    },
+    {
+      "sequence_id": "official_val_episode_004",
+      "source_split": "val",
+      "episode": 4,
+      "source_sha256": "3e95780fb631cdd3e3daf21ecd0f7a3073e117c4b9e90ebca9aeb64734158172",
+      "source_repository": "yixuan1999/interactive-world-sim-data",
+      "source_revision": "6c3010b4d8c0fae8b683856ca1c550869d5bdb04",
+      "csv_sha256": "9e936e84650ea9b790e22a3c1a4956f0fb4932443cea1523e39ad97be406495a",
+      "csv": "artifacts/20260928/04_实验数据/poses/official_val_episode_004.csv"
+    }
+  ]
+}

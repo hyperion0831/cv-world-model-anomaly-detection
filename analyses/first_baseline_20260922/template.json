@@ -1,0 +1,17 @@
+{
+  "dimensions": {
+    "width": 32.751367420792384,
+    "height": 32.537601606533826,
+    "bar_height": 9.297694577844775,
+    "stem_width": 8.20303975204492
+  },
+  "image_shape": [
+    128,
+    128
+  ],
+  "reference_recording": "separate_generated_reference_recording_not_included",
+  "reference_sha256": "a7564969d1ab7a753c413dca8d0b8dc2b7b5801d6b42738b391e9995d4d9eb24",
+  "reference_frame": 0,
+  "reference_iou": 0.9858299595141701,
+  "angle_convention": "clockwise degrees in image coordinates; zero has top bar above stem"
+}

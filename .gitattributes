@@ -1,0 +1,15 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.hdf5 binary
+*.npz binary
+*.pt binary
+*.mp4 binary
+*.pdf binary
+# Keep frozen numerical inputs/results byte-identical, including CSV BOM/newlines.
+artifacts/** -text
+examples/** -text
+local_runtime/assets/** -text

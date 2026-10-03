@@ -1,0 +1,4 @@
+# World-model inference, GUI, recording and CV analysis.
+# PyTorch is installed separately from its CUDA wheel index by SETUP_ENV.ps1.
+# This uses the dependency versions recorded for the original Windows runtime.
+-r local_runtime/requirements-lock-windows.txt

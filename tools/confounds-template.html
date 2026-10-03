@@ -1,0 +1,81 @@
+<div id="pusht-confounds-20260922">
+  <style>
+    #pusht-confounds-20260922 .panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+    #pusht-confounds-20260922 svg {width:100%;height:auto;display:block}
+    #pusht-confounds-20260922 .observed {fill:none;stroke:var(--viz-series-1);stroke-width:.4}
+    #pusht-confounds-20260922 .fitted {fill:none;stroke:var(--viz-series-2);stroke-width:.4;stroke-dasharray:1 .8}
+    #pusht-confounds-20260922 .legend {display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+    #pusht-confounds-20260922 .sample-line {display:inline-block;width:26px;vertical-align:middle;border-top:2px solid var(--viz-series-1)}
+    #pusht-confounds-20260922 .sample-line.dashed {border-top:2px dashed var(--viz-series-2)}
+    #pusht-confounds-20260922 .score {margin-top:8px}
+    #pusht-confounds-20260922 [hidden] {display:none!important}
+    @media(max-width:450px){#pusht-confounds-20260922 .panels {grid-template-columns:1fr}}
+  </style>
+  <h3>同一个姿态，改变什么会让 T 得分变高？</h3>
+  <div class="viz-controls">
+    <label class="form-label">对照条件
+      <select id="confound-condition" class="form-select" aria-label="选择图像变化条件">
+        <option value="rigid_blur">只有模糊：高斯 σ = 1 px</option>
+        <option value="rigid_pose">只有平移与旋转</option>
+        <option value="rigid_color_brightness">只有颜色与亮度变化</option>
+        <option value="deform_stem_15pct">已知形变：竖杆加宽 15%</option>
+        <option value="deform_bar_30pct">已知形变：横杠加宽 30%</option>
+        <option value="deform_bend_4px">已知形变：竖杆弯折 4 px</option>
+        <option value="occlusion_orange">遮挡：橙色物体</option>
+        <option value="occlusion_gray">遮挡：灰色物体</option>
+      </select>
+    </label>
+    <label class="form-label">合成姿态
+      <select id="confound-pose" class="form-select" aria-label="选择合成姿态">
+        <option value="0">开发姿态 1</option><option value="1">开发姿态 2</option><option value="2">开发姿态 3</option><option value="3">开发姿态 4</option>
+      </select>
+    </label>
+    <label class="form-check"><input id="confound-overlay" class="form-check-input" type="checkbox"><span class="form-check-label">显示分割和固定模板</span></label>
+  </div>
+  <div class="panels">
+    <div><div>同姿态的原始刚性 T</div><svg id="confound-baseline" role="img" aria-label="同一姿态的原始刚性T图像"><image width="128" height="128"></image><g class="overlays"></g></svg><div id="confound-baseline-score" class="score tabular-nums"></div></div>
+    <div><div id="confound-title">只有模糊</div><svg id="confound-variant" role="img" aria-label="选中条件的T图像"><image width="128" height="128"></image><g class="overlays"></g></svg><div id="confound-variant-score" class="score tabular-nums"></div></div>
+  </div>
+  <div id="confound-legend" class="legend" hidden><span><span class="sample-line"></span> 图像分割</span><span><span class="sample-line dashed"></span> 固定尺寸模板</span></div>
+  <div id="confound-detail" class="text-small text-muted" aria-live="polite"></div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('pusht-confounds-20260922');
+  const data = CONFOUND_CASE_DATA;
+  const get = id => root.querySelector('#' + id);
+  const condition = get('confound-condition'), pose = get('confound-pose'), overlay = get('confound-overlay');
+  const choices = Array.from(condition.options).map(x => x.value);
+  function applyState(saved) {
+    const state = saved?.privateContent || saved?.modelContent || {};
+    if (choices.includes(state.condition)) condition.value = state.condition;
+    if ([0,1,2,3].includes(Number(state.pose)) && state.pose !== undefined) pose.value = String(state.pose);
+    if (typeof state.overlay === 'boolean') overlay.checked = state.overlay;
+  }
+  function drawImage(id, sample) {
+    const svg = get(id);
+    svg.setAttribute('viewBox', [sample.cx - 32, sample.cy - 32, 64, 64].join(' '));
+    svg.querySelector('image').setAttribute('href', sample.image);
+    const group = svg.querySelector('.overlays');
+    group.innerHTML = sample.contours.map(points => '<polygon class="observed" points="' + points + '"></polygon>').join('') + '<polygon class="fitted" points="' + sample.template + '"></polygon>';
+    group.style.display = overlay.checked ? '' : 'none';
+  }
+  function draw() {
+    const baseline = data.find(x => x.pose === Number(pose.value) && x.group === 'rigid_pose');
+    const sample = data.find(x => x.pose === Number(pose.value) && x.group === condition.value);
+    drawImage('confound-baseline', baseline);drawImage('confound-variant', sample);
+    for (const [id, row] of [['confound-baseline-score',baseline],['confound-variant-score',sample]]) get(id).textContent = '1−IoU ' + row.error.toFixed(4) + '　1 px 容差 ' + row.tolerant.toFixed(4);
+    get('confound-title').textContent = condition.options[condition.selectedIndex].text;
+    get('confound-legend').hidden = !overlay.checked;
+    get('confound-detail').textContent = '128×128 合成图的局部放大 · 固定尺寸，只拟合位置和角度 · 数值不是异常概率';
+  }
+  function changed() {
+    draw();
+    const state = {condition: condition.value, pose: Number(pose.value), overlay: overlay.checked};
+    if (window.openai?.setWidgetState) window.openai.setWidgetState({modelContent: state, privateContent: state}).catch(() => {});
+  }
+  applyState(window.openai?.widgetState);draw();
+  [condition, pose, overlay].forEach(control => control.addEventListener('change', changed));
+  window.addEventListener('openai:set_globals', event => {applyState(event.detail?.globals?.widgetState);draw();});
+})();
+</script>

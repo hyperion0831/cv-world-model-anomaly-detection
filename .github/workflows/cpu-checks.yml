@@ -1,0 +1,64 @@
+name: CPU scoring checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scoring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      PYTHONUTF8: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+      NUMEXPR_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install CPU scoring dependencies
+        run: |
+          python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Check dataset and model contracts
+        run: |
+          python experiments/temporal_scorer/test_dataset.py
+          python experiments/temporal_scorer/test_model.py
+      - name: Rebuild samples and evaluate frozen scores
+        run: |
+          python scripts/scoring.py rebuild-data
+          python scripts/scoring.py evaluate
+      - name: Compare reconstructed arrays and predictions
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          import numpy as np
+
+          data = Path("artifacts/20260928/04_实验数据")
+          with np.load(data / "samples/dataset.npz", allow_pickle=False) as saved, np.load("outputs/rebuild-data/dataset.npz", allow_pickle=False) as rebuilt:
+              assert sorted(saved.files) == sorted(rebuilt.files)
+              for key in saved.files:
+                  np.testing.assert_array_equal(saved[key], rebuilt[key], err_msg=key)
+          with (data / "results/test_predictions.csv").open(encoding="utf-8-sig", newline="") as stream:
+              expected = list(csv.DictReader(stream))
+          with Path("outputs/evaluate/test_predictions.csv").open(encoding="utf-8", newline="") as stream:
+              actual = list(csv.DictReader(stream))
+          assert len(actual) == len(expected) == 1500
+          for first, second in zip(expected, actual):
+              for key in ("window_index", "source_group", "kind", "label", "prediction_consistent", "baseline_prediction_consistent"):
+                  assert first[key] == second[key], (key, first["window_index"])
+              np.testing.assert_allclose(float(first["consistency_score"]), float(second["consistency_score"]), atol=3e-5, rtol=0)
+              np.testing.assert_allclose(float(first["baseline_score"]), float(second["baseline_score"]), atol=1e-12, rtol=0)
+          print("All reconstructed arrays and 1500 test decisions match the frozen results.")
+          PY

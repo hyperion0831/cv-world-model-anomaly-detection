@@ -1,0 +1,7 @@
+numpy==1.26.4
+torch==2.7.1
+scipy==1.13.1
+opencv-python==4.10.0.84
+matplotlib==3.8.2
+h5py==3.13.0
+Pillow==12.3.0

@@ -1,0 +1,36 @@
+# Environments, downloaded upstream source and model/data assets
+.venv/
+.python/
+.bootstrap/
+interactive_world_sim/
+.cache/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.pusht.lock
+
+# New runs belong in separate local directories, not in the frozen artifact set
+outputs/
+recordings/
+logs/
+handoff/
+tmp/
+research/worklog/
+experiments/**/runs/
+experiments/temporal_scorer/data/
+experiments/temporal_scorer/states/
+experiments/temporal_scorer/dataset_*/
+analyses/*
+!analyses/first_baseline_20260922/
+analyses/first_baseline_20260922/*
+!analyses/first_baseline_20260922/template.json
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

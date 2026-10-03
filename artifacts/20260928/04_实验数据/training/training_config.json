@@ -1,0 +1,91 @@
+{
+  "seed": 20260927,
+  "requested_device": "cuda",
+  "device": "cuda",
+  "cpu_threads": 2,
+  "gpu_name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+  "cuda_version": "12.8",
+  "cublas_workspace_config": ":4096:8",
+  "model_config": {
+    "input_size": 7,
+    "hidden_size": 32,
+    "window_length": 5
+  },
+  "feature_version": "relative_pose_5x7_v1",
+  "feature_names": [
+    "relative_x_over_128",
+    "relative_y_over_128",
+    "sin_relative_angle",
+    "cos_relative_angle_minus_one",
+    "step_x_over_128",
+    "step_y_over_128",
+    "wrapped_step_angle_over_pi"
+  ],
+  "fixed_coordinate_scale": 128.0,
+  "learned_normalization": false,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "batch_size": 128,
+  "max_epochs": 100,
+  "patience": 12,
+  "early_stop_min_delta": 1e-06,
+  "checkpoint_selection": "minimum validation unweighted binary cross entropy",
+  "threshold_selection": "maximum validation balanced accuracy; ties nearest 0.5",
+  "dataset_path": "../samples/dataset.npz",
+  "dataset_sha256": "72e0915438dbe1313fe7b6991fffcc5c2b87e0e8d95299ac760693a9f5456c0a",
+  "created_utc": "2026-09-27T17:46:10.170341+00:00",
+  "torch_version": "2.7.1+cu128",
+  "numpy_version": "1.26.4",
+  "score_meaning": "consistency with original training windows versus constructed corruptions; not calibrated physical probability",
+  "splits": {
+    "train": {
+      "n": 2028,
+      "groups": [
+        "official_train_episode_000",
+        "official_train_episode_001",
+        "official_train_episode_002",
+        "official_train_episode_003",
+        "official_train_episode_004",
+        "official_train_episode_005",
+        "official_train_episode_006",
+        "official_train_episode_007"
+      ],
+      "kind_counts": {
+        "positive": 1014,
+        "single_position": 320,
+        "single_angle": 367,
+        "noise": 327
+      }
+    },
+    "validation": {
+      "n": 364,
+      "groups": [
+        "official_train_episode_008",
+        "official_train_episode_009"
+      ],
+      "kind_counts": {
+        "positive": 182,
+        "single_position": 61,
+        "single_angle": 64,
+        "noise": 57
+      }
+    },
+    "test": {
+      "n": 1500,
+      "groups": [
+        "official_val_episode_000",
+        "official_val_episode_001",
+        "official_val_episode_002",
+        "official_val_episode_003",
+        "official_val_episode_004"
+      ],
+      "kind_counts": {
+        "positive": 750,
+        "single_position": 253,
+        "single_angle": 262,
+        "noise": 235
+      }
+    }
+  }
+}
