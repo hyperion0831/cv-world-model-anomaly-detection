@@ -33,6 +33,10 @@ jobs:
         run: |
           python experiments/temporal_scorer/test_dataset.py
           python experiments/temporal_scorer/test_model.py
+      - name: Check MPPI planner and image interfaces
+        run: |
+          python scripts/run_mppi.py --help
+          python -m unittest discover -s tests -p test_mppi.py -v
       - name: Rebuild samples and evaluate frozen scores
         run: |
           python scripts/scoring.py rebuild-data

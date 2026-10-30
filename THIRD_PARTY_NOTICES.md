@@ -12,3 +12,5 @@ credit the author."
 The VX300S URDF is distributed with its source notice and MIT license in `local_runtime/assets/SOURCES.md` and `local_runtime/assets/LICENSE.yixuan_utilities`. Only initialization kinematics use this file; it does not supply a physics engine.
 
 Official real-video download references retain their repository, revision and file hashes in `config/official_sources.json`. Frozen CV states and synthetic sample metadata preserve their source identifiers. Generated demonstration HDF5 files and derived outputs are project artifacts, identified in `docs/experiments.md`.
+
+The MPPI extension was imported from `iws_mppi_min.zip` (SHA-256 `930a8cd9d839fa21f3a0bc0994cfde5980b35fdff4f0865ad3380c7b03ae4247`). `mppi/pose.py` retains the supplied attribution to the ALOHA evaluation implementation and its stated MIT license. The source headers in `mppi/planner.py` and `mppi/wm.py` retain their implementation provenance. Local compatibility changes are described in `docs/mppi.md`; the received planner and pose/reward file are unchanged.

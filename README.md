@@ -40,6 +40,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\SETUP_ENV.ps1 -DownloadAss
 
 ## 批量采集和分析
 
+已增加 [MPPI 目标位姿规划](docs/mppi.md)：在冻结世界模型中搜索并执行动作，保存轨迹视频和逐步 reward。入口为 `scripts/run_mppi.py`；当前沿用 HSV/ICP 的位置与角度目标，后续再接 SAM 3 形变目标。
+
 安装完整运行环境后，先查看 GPU 是否空闲，再执行采集：
 
 ```powershell
@@ -54,6 +56,7 @@ nvidia-smi
 
 ```text
 local_runtime/                 手动操作、官方模型适配、录像保存
+mppi/                          MPPI、世界模型预测及目标位姿 reward
 shape_analysis/                分割、模板拟合、形状与遮挡测量、复核工具
 experiments/temporal_scorer/    五帧样本、GRU、训练、评分与 baseline
 experiments/                   已有采集及诊断实验源码
@@ -65,7 +68,7 @@ artifacts/20260928/             冻结的报告、视频、数据和评分网络
 docs/                          使用方法与复现范围
 ```
 
-完整真实录像与世界模型权重按固定下载地址获取，不提交到 Git。运行环境、缓存、私有工作记录和聊天材料不在仓库中。VLM 微调与 MPC/RL 接入尚未实现。
+完整真实录像与世界模型权重按固定下载地址获取，不提交到 Git。运行环境、缓存、私有工作记录和聊天材料不在仓库中。已接入 MPPI 目标位姿规划；VLM 微调、RL 训练和 SAM 3 形变目标尚未实现。
 
 ## 来源
 
