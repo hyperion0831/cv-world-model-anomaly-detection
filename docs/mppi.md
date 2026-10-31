@@ -29,7 +29,7 @@ python scripts/run_mppi.py --ckpt interactive_world_sim/outputs/pusht_cam1/check
 
 目前 reward 为 `-位置误差 / 图像对角线 - (1 - cos(角度误差))`；未检出 T 时为 -10。视频绿色轮廓表示目标位置和角度。`summary.json` 保存每步位姿、reward、归一化动作和规划耗时；位置误差不超过 4 像素且角度误差不超过 6 度时，`box_success` 为 true。这是生成画面中的目标到达判定。
 
-当前用 HSV/ICP，尚未接 SAM 3 或形变寻优 reward。下一步是在这个入口上接入分割反馈来寻找异常轨迹；乱序负样本可从现有正常序列另行构造。当前 MP4 和 summary 用于检查规划，训练数据采集还需保存无叠加原帧、完整动作和样本来源。
+本页入口使用HSV/ICP目标位姿reward。SAM轮廓反馈和无叠加原帧/完整动作采集已放在独立入口，见 [SAM形变采集](sam_mppi.md)。乱序负样本可从现有正常序列另行构造。
 
 ## 本次兼容修改
 

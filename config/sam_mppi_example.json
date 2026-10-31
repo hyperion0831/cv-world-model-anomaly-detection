@@ -1,0 +1,21 @@
+{
+  "schema": "sam-mppi-deformation-v1",
+  "source_hdf5": "interactive_world_sim/data/mini/pusht/val/episode_3.hdf5",
+  "source_end_frame": 9,
+  "wm_checkpoint": "interactive_world_sim/outputs/pusht_cam1/checkpoints/best.ckpt",
+  "upstream_root": "interactive_world_sim",
+  "sam_python": "SAM_ENV/Scripts/python.exe",
+  "sam_source": "SAM_SOURCE",
+  "sam_checkpoint": "SAM_WEIGHTS/sam3.pt",
+  "expected_sam_commit": "f1647e8d0c1d280991f4d1b7d974c2704537fe66",
+  "expected_sam_sha256": "9999e2341ceef5e136daa386eecb55cb414446a00ac2b55eb2dfd2f7c3cf8c9e",
+  "context_seed": 100,
+  "seeds": [0, 1],
+  "steps": 30,
+  "modes": ["guided", "random", "hold"],
+  "cpu_threads": 2,
+  "wm_chunk": 1,
+  "candidate_gain_threshold": 0.1,
+  "reward_config": {},
+  "planner": {"n_sample": 9, "horizon": 5, "knots": 2, "iters": 2, "sigma": 0.1, "beta": 0.7, "reward_weight": 200.0, "delta_lim": 0.1}
+}
