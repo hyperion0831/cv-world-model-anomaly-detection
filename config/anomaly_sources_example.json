@@ -1,0 +1,54 @@
+{
+  "schema": "anomaly-source-list-v1",
+  "description": "Copy to anomaly_sources.local.json and replace source_hdf5 with each local absolute path. The eight file hashes identify the episodes used in the 2026-11-01 run; changing a path does not change its expected hash.",
+  "sources": [
+    {
+      "source_id": "official_train_000",
+      "split": "train",
+      "source_hdf5": "D:/datasets/pusht/train/episode_0.hdf5",
+      "sha256": "508a3155578fe7c5059d8de9c56dba7067316e305b484bad07c51b35cdfef6ce"
+    },
+    {
+      "source_id": "official_train_001",
+      "split": "train",
+      "source_hdf5": "D:/datasets/pusht/train/episode_1.hdf5",
+      "sha256": "ef52f2e438d5767268d231051be75d5a7881639817521930693f62e4d84db7fd"
+    },
+    {
+      "source_id": "official_train_002",
+      "split": "train",
+      "source_hdf5": "D:/datasets/pusht/train/episode_2.hdf5",
+      "sha256": "b48e9b83f7519d3804470fa0e6c2f985bd29edfb79997f66c34524c62dce5fa3"
+    },
+    {
+      "source_id": "official_train_003",
+      "split": "train",
+      "source_hdf5": "D:/datasets/pusht/train/episode_3.hdf5",
+      "sha256": "f54fa7d4014d23aff5b571a542b1d5810a50b765babf6fe9d74b3eaf1b88d895"
+    },
+    {
+      "source_id": "official_train_008",
+      "split": "validation",
+      "source_hdf5": "D:/datasets/pusht/train/episode_8.hdf5",
+      "sha256": "e361265ba68656a9f234f70ef659a2e4d3367dd3e264b82479416133cc2e223b"
+    },
+    {
+      "source_id": "official_train_009",
+      "split": "validation",
+      "source_hdf5": "D:/datasets/pusht/train/episode_9.hdf5",
+      "sha256": "a8e55f2c3ed075a4dd8fd62c17b84e3d13ffdef80b5dd77a6ad1d3bce3790a11"
+    },
+    {
+      "source_id": "official_val_000",
+      "split": "test",
+      "source_hdf5": "D:/datasets/pusht/mini/val/episode_0.hdf5",
+      "sha256": "6a5be9048c851438493c03cf388da69888dd18d9ada40ec71baa827f0fb1baeb"
+    },
+    {
+      "source_id": "official_val_001",
+      "split": "test",
+      "source_hdf5": "D:/datasets/pusht/mini/val/episode_1.hdf5",
+      "sha256": "df4d6dc1762a61c1ca53a6cf9ef8d8e2c8a6760e97bfd4a018bdd63b6e023f54"
+    }
+  ]
+}

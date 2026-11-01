@@ -1,0 +1,388 @@
+{
+  "date": "2026-11-01",
+  "dataset_sha256": "82be991ce7bf5142915f0dd2adf9ade7882bd02f3b07e4e5ec38b20de69adcde",
+  "counts": {
+    "train": {
+      "real_normal": 204,
+      "generated_normal": 64,
+      "shuffle": 204,
+      "deformation": 29
+    },
+    "validation": {
+      "real_normal": 96,
+      "generated_normal": 4,
+      "shuffle": 96,
+      "deformation": 8
+    },
+    "test": {
+      "real_normal": 135,
+      "generated_normal": 5,
+      "shuffle": 135,
+      "deformation": 17
+    }
+  },
+  "models": [
+    {
+      "model": "motion_gru",
+      "seeds": 3,
+      "metrics": {
+        "shuffle_auroc": {
+          "mean": 0.5544307270233196,
+          "std": 0.009848382349220688,
+          "n": 3
+        },
+        "shuffle_balanced_accuracy": {
+          "mean": 0.5222222222222223,
+          "std": 0.003024061410843434,
+          "n": 3
+        },
+        "deformation_generated_auroc": {
+          "mean": 0.8901960784313725,
+          "std": 0.005545935538718052,
+          "n": 3
+        },
+        "deformation_recall": {
+          "mean": 0.6666666666666666,
+          "std": 0.027729677693590107,
+          "n": 3
+        },
+        "generated_normal_fpr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "overall_balanced_accuracy": {
+          "mean": 0.5557957393483709,
+          "std": 0.0032424433666505673,
+          "n": 3
+        }
+      }
+    },
+    {
+      "model": "shape_motion_gru",
+      "seeds": 3,
+      "metrics": {
+        "shuffle_auroc": {
+          "mean": 0.5137448559670782,
+          "std": 0.0056413578852951216,
+          "n": 3
+        },
+        "shuffle_balanced_accuracy": {
+          "mean": 0.5061728395061728,
+          "std": 0.009720997375323228,
+          "n": 3
+        },
+        "deformation_generated_auroc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "deformation_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "generated_normal_fpr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 3
+        },
+        "overall_balanced_accuracy": {
+          "mean": 0.5605576441102758,
+          "std": 0.00845597748660969,
+          "n": 3
+        }
+      }
+    },
+    {
+      "model": "motion_jump",
+      "seeds": 1,
+      "metrics": {
+        "shuffle_auroc": {
+          "mean": 0.5912482853223594,
+          "std": 0.0,
+          "n": 1
+        },
+        "shuffle_balanced_accuracy": {
+          "mean": 0.5185185185185186,
+          "std": 0.0,
+          "n": 1
+        },
+        "deformation_generated_auroc": {
+          "mean": 0.9647058823529412,
+          "std": 0.0,
+          "n": 1
+        },
+        "deformation_recall": {
+          "mean": 0.8235294117647058,
+          "std": 0.0,
+          "n": 1
+        },
+        "generated_normal_fpr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "overall_balanced_accuracy": {
+          "mean": 0.5596804511278196,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    },
+    {
+      "model": "shape_motion_rule",
+      "seeds": 1,
+      "metrics": {
+        "shuffle_auroc": {
+          "mean": 0.5713305898491083,
+          "std": 0.0,
+          "n": 1
+        },
+        "shuffle_balanced_accuracy": {
+          "mean": 0.5185185185185186,
+          "std": 0.0,
+          "n": 1
+        },
+        "deformation_generated_auroc": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "deformation_recall": {
+          "mean": 1.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "generated_normal_fpr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "n": 1
+        },
+        "overall_balanced_accuracy": {
+          "mean": 0.5695488721804511,
+          "std": 0.0,
+          "n": 1
+        }
+      }
+    }
+  ],
+  "collection_by_mode": [
+    {
+      "mode": "guided",
+      "trajectories": 8,
+      "frames": 208,
+      "total_windows": 176,
+      "generated_normal": 7,
+      "deformation": 39,
+      "invalid": 114,
+      "identity_excluded": 1,
+      "gray": 15
+    },
+    {
+      "mode": "random",
+      "trajectories": 8,
+      "frames": 208,
+      "total_windows": 176,
+      "generated_normal": 12,
+      "deformation": 15,
+      "invalid": 68,
+      "identity_excluded": 0,
+      "gray": 81
+    },
+    {
+      "mode": "hold",
+      "trajectories": 8,
+      "frames": 208,
+      "total_windows": 176,
+      "generated_normal": 54,
+      "deformation": 0,
+      "invalid": 15,
+      "identity_excluded": 0,
+      "gray": 107
+    }
+  ],
+  "scoring_coverage": [
+    {
+      "source": "official_val_000",
+      "full_windows": 22,
+      "scored": {
+        "guided": 1,
+        "random": 8,
+        "hold": 22
+      }
+    },
+    {
+      "source": "official_val_001",
+      "full_windows": 22,
+      "scored": {
+        "guided": 4,
+        "random": 22,
+        "hold": 14
+      }
+    }
+  ],
+  "hold": [
+    {
+      "source": "official_val_000",
+      "full_windows": 22,
+      "scored_windows": 22,
+      "alarm_windows": 7,
+      "alarm_fraction": 0.3181818181818182,
+      "unscored_windows": 0,
+      "unscored_reasons": {},
+      "scored_gray_windows": 17,
+      "gray_alarm_windows": 7,
+      "name": "fixed_action_trajectory_alarm_fraction",
+      "training_seed": 11,
+      "interpretation": "Alarm fraction on all quality-valid hold windows, including gray windows; not a physical false-positive rate; not used for training or threshold selection"
+    },
+    {
+      "source": "official_val_001",
+      "full_windows": 22,
+      "scored_windows": 14,
+      "alarm_windows": 0,
+      "alarm_fraction": 0.0,
+      "unscored_windows": 8,
+      "unscored_reasons": {
+        "窗口含无效分割": 8
+      },
+      "scored_gray_windows": 14,
+      "gray_alarm_windows": 0,
+      "name": "fixed_action_trajectory_alarm_fraction",
+      "training_seed": 11,
+      "interpretation": "Alarm fraction on all quality-valid hold windows, including gray windows; not a physical false-positive rate; not used for training or threshold selection"
+    }
+  ],
+  "real_motion_by_split": {
+    "train": {
+      "n": 204,
+      "paired_shuffle_windows": 204,
+      "visible_motion": 3,
+      "below_both_thresholds": 201,
+      "visible_fraction": 0.014705882352941176,
+      "centroid_gte2": 3,
+      "axis_gte10": 2,
+      "both": 2,
+      "centroid_span_px": {
+        "n": 204,
+        "mean": 0.21705421408669412,
+        "std": 0.40259686880432827,
+        "quantiles": {
+          "p0": 0.02751828509809249,
+          "p10": 0.07532263443796171,
+          "p25": 0.10190216171471758,
+          "p50": 0.12664723812335976,
+          "p75": 0.1690528106271512,
+          "p90": 0.23729122835617356,
+          "p95": 0.6679564990801862,
+          "p100": 3.296510631628013
+        }
+      },
+      "axis_span_degrees": {
+        "n": 204,
+        "mean": 1.2501025812930815,
+        "std": 1.4895587749629302,
+        "quantiles": {
+          "p0": 0.1166483529019004,
+          "p10": 0.41429047458166934,
+          "p25": 0.6321417490243848,
+          "p50": 0.9317905233949761,
+          "p75": 1.3064984283702108,
+          "p90": 1.7546957943992987,
+          "p95": 2.9123937627912655,
+          "p100": 12.69529970129583
+        }
+      }
+    },
+    "validation": {
+      "n": 96,
+      "paired_shuffle_windows": 96,
+      "visible_motion": 1,
+      "below_both_thresholds": 95,
+      "visible_fraction": 0.010416666666666666,
+      "centroid_gte2": 1,
+      "axis_gte10": 0,
+      "both": 0,
+      "centroid_span_px": {
+        "n": 96,
+        "mean": 0.3251918546713069,
+        "std": 0.3980260514796739,
+        "quantiles": {
+          "p0": 0.040284150719635856,
+          "p10": 0.06286786895093684,
+          "p25": 0.08150684370647637,
+          "p50": 0.12854936201697312,
+          "p75": 0.4321384816433289,
+          "p90": 0.9079945136595393,
+          "p95": 1.127290065956124,
+          "p100": 2.0476974171656814
+        }
+      },
+      "axis_span_degrees": {
+        "n": 96,
+        "mean": 1.7508565055196434,
+        "std": 1.9067147635493413,
+        "quantiles": {
+          "p0": 0.2202119928851095,
+          "p10": 0.35771137168382894,
+          "p25": 0.5231265350968504,
+          "p50": 0.9233783932514825,
+          "p75": 1.8152880958856723,
+          "p90": 5.124303384291986,
+          "p95": 6.297233860660218,
+          "p100": 8.272879622031464
+        }
+      }
+    },
+    "test": {
+      "n": 135,
+      "paired_shuffle_windows": 135,
+      "visible_motion": 7,
+      "below_both_thresholds": 128,
+      "visible_fraction": 0.05185185185185185,
+      "centroid_gte2": 7,
+      "axis_gte10": 3,
+      "both": 3,
+      "centroid_span_px": {
+        "n": 135,
+        "mean": 0.326741012321294,
+        "std": 0.652930358749719,
+        "quantiles": {
+          "p0": 0.025634701919040267,
+          "p10": 0.0669702287159359,
+          "p25": 0.08635799196222019,
+          "p50": 0.12866311369021308,
+          "p75": 0.17952454979676327,
+          "p90": 0.6296015032952059,
+          "p95": 1.914433928488298,
+          "p100": 4.498038047783116
+        }
+      },
+      "axis_span_degrees": {
+        "n": 135,
+        "mean": 1.5039736492986375,
+        "std": 2.1463255993451957,
+        "quantiles": {
+          "p0": 0.0819910312489803,
+          "p10": 0.21488031237891153,
+          "p25": 0.6405028690932191,
+          "p50": 0.8738967681281354,
+          "p75": 1.4267517044297753,
+          "p90": 2.6405984543822707,
+          "p95": 5.811858448233915,
+          "p100": 12.470784156920944
+        }
+      }
+    }
+  },
+  "labels": "temporal permutation and fixed SAM shape-rule candidates",
+  "training_seeds": [
+    11,
+    22,
+    33
+  ],
+  "split_unit": "original episode",
+  "device": "local RTX 5080 Laptop",
+  "school_gpu_used": false
+}
