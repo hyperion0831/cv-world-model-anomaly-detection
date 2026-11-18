@@ -2,11 +2,11 @@
 
 [Download the reading notes (PDF)](reading-notes.pdf)
 
-**What helps a video model keep an object intact and move it plausibly?** During training, give the model something concrete to predict alongside image pixels, such as depth or the path of a point on an object. During generation, give it a motion path from a simulator. With a frozen generator, sample several futures for the same input and use a separate measurement to choose one. With access to the weights, preference training can teach the generator to produce the better of two outcomes more often.
+A video model can show a rigid T-shaped block bending during a push or turning abruptly between frames. Some researchers train models to predict depth and track points on an object. Others use a physics simulator to guide its motion. Another approach is to compare several possible futures and use that comparison to select a clip or train the generator.
 
-**Read these three first.** *PIN-WM* is a close match for rigid T pushing because it measures the error in the rotation after a push. *WMReward* is useful for a frozen generator because it compares different ways to choose among the same number of candidate futures. *RigidBench* found that fine-tuning improved trajectory accuracy while whole-frame image similarity barely moved.
+Three studies are especially relevant to pushing. *PIN-WM* measures how accurately a model predicts a block’s rotation after a push. *WMReward* uses a second model’s prediction to choose among 16 continuations of the same scene. *RigidBench* found that fine-tuning improved the predicted trajectories even though whole-frame image similarity barely changed.
 
-The 29 studies below measure physics in different ways. Some compare predicted motion with a filmed event, others ask people to judge a clip, and others measure the error in a rigid object's trajectory. The numerical comparisons come from the individual studies (reviewed November 17, 2026).
+*29 studies reviewed through November 17, 2026.*
 
 ## When you can train the predictor
 
@@ -74,6 +74,6 @@ The 29 studies below measure physics in different ways. Some compare predicted m
 
 ## Two related studies that help interpret the results
 
-- **What does more training data fix?** Kang et al. use simulated 2D collisions to separate familiar conditions, new combinations of familiar events, and values outside the training range. Scaling improved some kinds of generalization, while the models still struggled to extrapolate the dynamics outside that range. B. Kang et al. [How Far Is Video Generation from World Model: A Physical Law Perspective](https://proceedings.mlr.press/v267/kang25g.html). ICML, 2025, Controlled generalization experiments.
+- **Training data and generalization.** Kang et al. use simulated 2D collisions to separate familiar conditions, new combinations of familiar events, and values outside the training range. Scaling improved some kinds of generalization, while the models still struggled to extrapolate the dynamics outside that range. B. Kang et al. [How Far Is Video Generation from World Model: A Physical Law Perspective](https://proceedings.mlr.press/v267/kang25g.html). ICML, 2025, Controlled generalization experiments.
 
-- **How much spatial detail helps a planner?** DINO-WM predicts spatial image features after an action. On 50 PushT start–goal pairs, the planner reached the goal in 90% of cases with a grid of patch features, versus 44% with one global CLS token from the same encoder. G. Zhou et al. [DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning](https://proceedings.mlr.press/v267/zhou25t.html). ICML, 2025, Table 2.
+- **Spatial features for PushT planning.** DINO-WM predicts spatial image features after an action. On 50 PushT start–goal pairs, the planner reached the goal in 90% of cases with a grid of patch features, versus 44% with one global CLS token from the same encoder. G. Zhou et al. [DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning](https://proceedings.mlr.press/v267/zhou25t.html). ICML, 2025, Table 2.
