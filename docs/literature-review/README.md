@@ -1,5 +1,7 @@
 # Reading notes: reducing physical errors in robot world models and generated video
 
+[Download the reading notes (PDF)](reading-notes.pdf)
+
 **What helps a video model keep an object intact and move it plausibly?** During training, give the model something concrete to predict alongside image pixels, such as depth or the path of a point on an object. During generation, give it a motion path from a simulator. With a frozen generator, sample several futures for the same input and use a separate measurement to choose one. With access to the weights, preference training can teach the generator to produce the better of two outcomes more often.
 
 **Read these three first.** *PIN-WM* is a close match for rigid T pushing because it measures the error in the rotation after a push. *WMReward* is useful for a frozen generator because it compares different ways to choose among the same number of candidate futures. *RigidBench* found that fine-tuning improved trajectory accuracy while whole-frame image similarity barely moved.

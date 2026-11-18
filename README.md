@@ -1,6 +1,6 @@
 # CV Course Project
 
-[英文文献调研笔记](docs/literature-review/)：29 篇关于世界模型与生成视频物理错误的原始研究，按减错方法和评测方式整理。
+[英文文献调研笔记](docs/literature-review/) · [下载 PDF](docs/literature-review/reading-notes.pdf)。29 篇关于世界模型与生成视频物理错误的原始研究，按减错方法和评测方式整理。
 
 我们研究 Interactive World Simulator 生成视频中 T 形物体的形状稳定性和运动一致性。仓库包含手动操作与录制、脚本采集、T 分割与模板拟合、五帧 GRU 训练评分，以及已有诊断实验。
 
