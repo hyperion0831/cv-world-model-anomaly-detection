@@ -1,0 +1,2408 @@
+{
+ "format": "yam_iws_v2",
+ "built": "2026-11-27 04:38:35",
+ "builder": "scripts/data_collection/build_yam_iws_dataset.py",
+ "git": {
+  "commit": "197d018",
+  "dirty": true
+ },
+ "inputs": [
+  "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene"
+ ],
+ "camera": "camera_0_color",
+ "image": {
+  "src_hw": [
+   480,
+   640
+  ],
+  "crop_spec": "full",
+  "crop_xyxy": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "res": 128,
+  "resize": "cv2.INTER_AREA",
+  "codec": "JPEG 2000, level 50"
+ },
+ "frequency_hz": 10.0,
+ "arms": {
+  "arm0": "right follower",
+  "arm1": "left follower"
+ },
+ "action": {
+  "mode": "yam_task_xyz",
+  "names": [
+   "arm0_x",
+   "arm0_y",
+   "arm0_z",
+   "arm1_x",
+   "arm1_y",
+   "arm1_z"
+  ],
+  "unit": "m",
+  "source": "obs/ee_actual_task: grasp_site (fingertip centre) of each arm, forward kinematics of the measured follower joints",
+  "frame": "task frame: origin midway between the arm bases on the table surface, x forward, y toward arm 0, z up (height above the table)",
+  "never_read": [
+   "action",
+   "joint_action",
+   "obs/ee_leader_task",
+   "obs/follower_cmd"
+  ],
+  "reached_range_all_episodes": {
+   "min": [
+    0.0992886300984881,
+    0.022721081167031976,
+    -0.001627968343282965,
+    0.1089724250544672,
+    -0.2238372312978241,
+    -0.00024003813081124436
+   ],
+   "max": [
+    0.4007681900564497,
+    0.22530894083621197,
+    0.10276158724610407,
+    0.41109986088117045,
+    -0.015169761359063116,
+    0.10355517838298167
+   ]
+  }
+ },
+ "task_frame": {
+  "world_T_task": [
+   [
+    -0.019038468082520094,
+    -0.9997059350153626,
+    -0.01501932848467636,
+    0.16572979458971965
+   ],
+   [
+    -0.9998099768673593,
+    0.01909909004525288,
+    -0.0039031930433889436,
+    0.45869759050033615
+   ],
+   [
+    0.0041889007581346685,
+    0.014942163648651065,
+    -0.999879585178103,
+    -0.0004403714423852531
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "ee_box_task": {
+   "right": [
+    [
+     0.12,
+     0.02,
+     0.012
+    ],
+    [
+     0.4,
+     0.22,
+     0.1
+    ]
+   ],
+   "left": [
+    [
+     0.12,
+     -0.22,
+     0.012
+    ],
+    [
+     0.4,
+     -0.02,
+     0.1
+    ]
+   ]
+  },
+  "table_z_local": {
+   "right": -0.033,
+   "left": 0.005
+  },
+  "ee_orientation": {
+   "right": {
+    "pitch_deg": 60.0,
+    "yaw_deg": -90.0,
+    "roll_deg": -3.0,
+    "convention": "rig.EEControl.ee_rotation, arm base frame"
+   },
+   "left": {
+    "pitch_deg": 60.0,
+    "yaw_deg": 90.0,
+    "roll_deg": -8.0,
+    "convention": "rig.EEControl.ee_rotation, arm base frame"
+   }
+  }
+ },
+ "calibration": {
+  "world_T_base": [
+   [
+    [
+     0.01759693464533219,
+     -0.9998389552187942,
+     -0.003522998449822171,
+     -0.15373168645075552
+    ],
+    [
+     -0.9998203058166798,
+     -0.017621233151075773,
+     0.006989150082500597,
+     0.461249561374558
+    ],
+    [
+     -0.007050104093429943,
+     0.0033993777702647126,
+     -0.9999693696624143,
+     -0.041661148813509845
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   [
+    [
+     -0.019038468082520094,
+     -0.9997059350153626,
+     -0.01501932848467636,
+     0.4867104963720745
+    ],
+    [
+     -0.9998099768673593,
+     0.01909909004525288,
+     -0.0039031930433889436,
+     0.45258629856102695
+    ],
+    [
+     0.0041889007581346685,
+     0.014942163648651065,
+     -0.999879585178103,
+     -0.00023740804771172963
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  ],
+  "camera_K": [
+   [
+    608.5314331054688,
+    0.0,
+    321.04522705078125
+   ],
+   [
+    0.0,
+    608.3961791992188,
+    248.030029296875
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_T_world": [
+   [
+    0.9999384428017013,
+    0.0042462638892591855,
+    -0.010250846320731663,
+    -0.18266318548892307
+   ],
+   [
+    0.002181826519169079,
+    0.8305846870286756,
+    0.5568880653295747,
+    -0.15629249648337495
+   ],
+   [
+    0.010878889665252297,
+    -0.5568761504288539,
+    0.8305242939512316,
+    0.6743874287916924
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "split": {
+  "rule": "the last val_per_run episodes of every run of consecutive episodes with one condition",
+  "val_per_run": 2,
+  "val_episodes": [
+   23,
+   24,
+   48,
+   49,
+   73,
+   74,
+   98,
+   99,
+   123,
+   124,
+   148,
+   149,
+   173,
+   174,
+   198,
+   199,
+   223,
+   224,
+   248,
+   249,
+   273,
+   274,
+   298,
+   299
+  ]
+ },
+ "counts": {
+  "train": {
+   "episodes": 276,
+   "steps": 55200,
+   "jpeg2k_psnr_db": {
+    "min": 47.02,
+    "median": 47.28
+   },
+   "zip": {
+    "md5": "4e3413d9a176e6be995f7ab61228debc",
+    "bytes": 594645992
+   }
+  },
+  "val": {
+   "episodes": 24,
+   "steps": 4800,
+   "jpeg2k_psnr_db": {
+    "min": 47.09,
+    "median": 47.26
+   },
+   "zip": {
+    "md5": "507f9c7a6d63231ddabc616c03e51f4d",
+    "bytes": 52213692
+   }
+  }
+ },
+ "checks": {
+  "dt_max_s": 0.10412907600402832,
+  "camera_lag_max_s": 0.04818296432495117,
+  "fk_residual_m": 1.6653345369377348e-16,
+  "gripper_max": 0.0090357091224519,
+  "orientation_dev_max_deg": 9.185201922423646
+ },
+ "episodes": [
+  {
+   "id": 0,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_0.hdf5"
+  },
+  {
+   "id": 1,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_1.hdf5"
+  },
+  {
+   "id": 2,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_2.hdf5"
+  },
+  {
+   "id": 3,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_3.hdf5"
+  },
+  {
+   "id": 4,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_4.hdf5"
+  },
+  {
+   "id": 5,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_5.hdf5"
+  },
+  {
+   "id": 6,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_6.hdf5"
+  },
+  {
+   "id": 7,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_7.hdf5"
+  },
+  {
+   "id": 8,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_8.hdf5"
+  },
+  {
+   "id": 9,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_9.hdf5"
+  },
+  {
+   "id": 10,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_10.hdf5"
+  },
+  {
+   "id": 11,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_11.hdf5"
+  },
+  {
+   "id": 12,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_12.hdf5"
+  },
+  {
+   "id": 13,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_13.hdf5"
+  },
+  {
+   "id": 14,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_14.hdf5"
+  },
+  {
+   "id": 15,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_15.hdf5"
+  },
+  {
+   "id": 16,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_16.hdf5"
+  },
+  {
+   "id": 17,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_17.hdf5"
+  },
+  {
+   "id": 18,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_18.hdf5"
+  },
+  {
+   "id": 19,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_19.hdf5"
+  },
+  {
+   "id": 20,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_20.hdf5"
+  },
+  {
+   "id": 21,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_21.hdf5"
+  },
+  {
+   "id": 22,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_22.hdf5"
+  },
+  {
+   "id": 23,
+   "split": "val",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_23.hdf5"
+  },
+  {
+   "id": 24,
+   "split": "val",
+   "T": 200,
+   "condition": "top/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_24.hdf5"
+  },
+  {
+   "id": 25,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_25.hdf5"
+  },
+  {
+   "id": 26,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_26.hdf5"
+  },
+  {
+   "id": 27,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_27.hdf5"
+  },
+  {
+   "id": 28,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_28.hdf5"
+  },
+  {
+   "id": 29,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_29.hdf5"
+  },
+  {
+   "id": 30,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_30.hdf5"
+  },
+  {
+   "id": 31,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_31.hdf5"
+  },
+  {
+   "id": 32,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_32.hdf5"
+  },
+  {
+   "id": 33,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_33.hdf5"
+  },
+  {
+   "id": 34,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_34.hdf5"
+  },
+  {
+   "id": 35,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_35.hdf5"
+  },
+  {
+   "id": 36,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_36.hdf5"
+  },
+  {
+   "id": 37,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_37.hdf5"
+  },
+  {
+   "id": 38,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_38.hdf5"
+  },
+  {
+   "id": 39,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_39.hdf5"
+  },
+  {
+   "id": 40,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_40.hdf5"
+  },
+  {
+   "id": 41,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_41.hdf5"
+  },
+  {
+   "id": 42,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_42.hdf5"
+  },
+  {
+   "id": 43,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_43.hdf5"
+  },
+  {
+   "id": 44,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_44.hdf5"
+  },
+  {
+   "id": 45,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_45.hdf5"
+  },
+  {
+   "id": 46,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_46.hdf5"
+  },
+  {
+   "id": 47,
+   "split": "train",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_47.hdf5"
+  },
+  {
+   "id": 48,
+   "split": "val",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_48.hdf5"
+  },
+  {
+   "id": 49,
+   "split": "val",
+   "T": 200,
+   "condition": "top/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_49.hdf5"
+  },
+  {
+   "id": 50,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_50.hdf5"
+  },
+  {
+   "id": 51,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_51.hdf5"
+  },
+  {
+   "id": 52,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_52.hdf5"
+  },
+  {
+   "id": 53,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_53.hdf5"
+  },
+  {
+   "id": 54,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_54.hdf5"
+  },
+  {
+   "id": 55,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_55.hdf5"
+  },
+  {
+   "id": 56,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_56.hdf5"
+  },
+  {
+   "id": 57,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_57.hdf5"
+  },
+  {
+   "id": 58,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_58.hdf5"
+  },
+  {
+   "id": 59,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_59.hdf5"
+  },
+  {
+   "id": 60,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_60.hdf5"
+  },
+  {
+   "id": 61,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_61.hdf5"
+  },
+  {
+   "id": 62,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_62.hdf5"
+  },
+  {
+   "id": 63,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_63.hdf5"
+  },
+  {
+   "id": 64,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_64.hdf5"
+  },
+  {
+   "id": 65,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_65.hdf5"
+  },
+  {
+   "id": 66,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_66.hdf5"
+  },
+  {
+   "id": 67,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_67.hdf5"
+  },
+  {
+   "id": 68,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_68.hdf5"
+  },
+  {
+   "id": 69,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_69.hdf5"
+  },
+  {
+   "id": 70,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_70.hdf5"
+  },
+  {
+   "id": 71,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_71.hdf5"
+  },
+  {
+   "id": 72,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_72.hdf5"
+  },
+  {
+   "id": 73,
+   "split": "val",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_73.hdf5"
+  },
+  {
+   "id": 74,
+   "split": "val",
+   "T": 200,
+   "condition": "top/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_74.hdf5"
+  },
+  {
+   "id": 75,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_75.hdf5"
+  },
+  {
+   "id": 76,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_76.hdf5"
+  },
+  {
+   "id": 77,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_77.hdf5"
+  },
+  {
+   "id": 78,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_78.hdf5"
+  },
+  {
+   "id": 79,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_79.hdf5"
+  },
+  {
+   "id": 80,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_80.hdf5"
+  },
+  {
+   "id": 81,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_81.hdf5"
+  },
+  {
+   "id": 82,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_82.hdf5"
+  },
+  {
+   "id": 83,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_83.hdf5"
+  },
+  {
+   "id": 84,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_84.hdf5"
+  },
+  {
+   "id": 85,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_85.hdf5"
+  },
+  {
+   "id": 86,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_86.hdf5"
+  },
+  {
+   "id": 87,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_87.hdf5"
+  },
+  {
+   "id": 88,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_88.hdf5"
+  },
+  {
+   "id": 89,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_89.hdf5"
+  },
+  {
+   "id": 90,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_90.hdf5"
+  },
+  {
+   "id": 91,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_91.hdf5"
+  },
+  {
+   "id": 92,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_92.hdf5"
+  },
+  {
+   "id": 93,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_93.hdf5"
+  },
+  {
+   "id": 94,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_94.hdf5"
+  },
+  {
+   "id": 95,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_95.hdf5"
+  },
+  {
+   "id": 96,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_96.hdf5"
+  },
+  {
+   "id": 97,
+   "split": "train",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_97.hdf5"
+  },
+  {
+   "id": 98,
+   "split": "val",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_98.hdf5"
+  },
+  {
+   "id": 99,
+   "split": "val",
+   "T": 200,
+   "condition": "top/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_99.hdf5"
+  },
+  {
+   "id": 100,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_100.hdf5"
+  },
+  {
+   "id": 101,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_101.hdf5"
+  },
+  {
+   "id": 102,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_102.hdf5"
+  },
+  {
+   "id": 103,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_103.hdf5"
+  },
+  {
+   "id": 104,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_104.hdf5"
+  },
+  {
+   "id": 105,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_105.hdf5"
+  },
+  {
+   "id": 106,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_106.hdf5"
+  },
+  {
+   "id": 107,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_107.hdf5"
+  },
+  {
+   "id": 108,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_108.hdf5"
+  },
+  {
+   "id": 109,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_109.hdf5"
+  },
+  {
+   "id": 110,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_110.hdf5"
+  },
+  {
+   "id": 111,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_111.hdf5"
+  },
+  {
+   "id": 112,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_112.hdf5"
+  },
+  {
+   "id": 113,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_113.hdf5"
+  },
+  {
+   "id": 114,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_114.hdf5"
+  },
+  {
+   "id": 115,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_115.hdf5"
+  },
+  {
+   "id": 116,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_116.hdf5"
+  },
+  {
+   "id": 117,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_117.hdf5"
+  },
+  {
+   "id": 118,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_118.hdf5"
+  },
+  {
+   "id": 119,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_119.hdf5"
+  },
+  {
+   "id": 120,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_120.hdf5"
+  },
+  {
+   "id": 121,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_121.hdf5"
+  },
+  {
+   "id": 122,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_122.hdf5"
+  },
+  {
+   "id": 123,
+   "split": "val",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_123.hdf5"
+  },
+  {
+   "id": 124,
+   "split": "val",
+   "T": 200,
+   "condition": "middle/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_124.hdf5"
+  },
+  {
+   "id": 125,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_125.hdf5"
+  },
+  {
+   "id": 126,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_126.hdf5"
+  },
+  {
+   "id": 127,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_127.hdf5"
+  },
+  {
+   "id": 128,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_128.hdf5"
+  },
+  {
+   "id": 129,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_129.hdf5"
+  },
+  {
+   "id": 130,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_130.hdf5"
+  },
+  {
+   "id": 131,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_131.hdf5"
+  },
+  {
+   "id": 132,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_132.hdf5"
+  },
+  {
+   "id": 133,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_133.hdf5"
+  },
+  {
+   "id": 134,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_134.hdf5"
+  },
+  {
+   "id": 135,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_135.hdf5"
+  },
+  {
+   "id": 136,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_136.hdf5"
+  },
+  {
+   "id": 137,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_137.hdf5"
+  },
+  {
+   "id": 138,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_138.hdf5"
+  },
+  {
+   "id": 139,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_139.hdf5"
+  },
+  {
+   "id": 140,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_140.hdf5"
+  },
+  {
+   "id": 141,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_141.hdf5"
+  },
+  {
+   "id": 142,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_142.hdf5"
+  },
+  {
+   "id": 143,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_143.hdf5"
+  },
+  {
+   "id": 144,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_144.hdf5"
+  },
+  {
+   "id": 145,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_145.hdf5"
+  },
+  {
+   "id": 146,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_146.hdf5"
+  },
+  {
+   "id": 147,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_147.hdf5"
+  },
+  {
+   "id": 148,
+   "split": "val",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_148.hdf5"
+  },
+  {
+   "id": 149,
+   "split": "val",
+   "T": 200,
+   "condition": "middle/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_149.hdf5"
+  },
+  {
+   "id": 150,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_150.hdf5"
+  },
+  {
+   "id": 151,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_151.hdf5"
+  },
+  {
+   "id": 152,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_152.hdf5"
+  },
+  {
+   "id": 153,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_153.hdf5"
+  },
+  {
+   "id": 154,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_154.hdf5"
+  },
+  {
+   "id": 155,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_155.hdf5"
+  },
+  {
+   "id": 156,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_156.hdf5"
+  },
+  {
+   "id": 157,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_157.hdf5"
+  },
+  {
+   "id": 158,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_158.hdf5"
+  },
+  {
+   "id": 159,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_159.hdf5"
+  },
+  {
+   "id": 160,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_160.hdf5"
+  },
+  {
+   "id": 161,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_161.hdf5"
+  },
+  {
+   "id": 162,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_162.hdf5"
+  },
+  {
+   "id": 163,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_163.hdf5"
+  },
+  {
+   "id": 164,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_164.hdf5"
+  },
+  {
+   "id": 165,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_165.hdf5"
+  },
+  {
+   "id": 166,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_166.hdf5"
+  },
+  {
+   "id": 167,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_167.hdf5"
+  },
+  {
+   "id": 168,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_168.hdf5"
+  },
+  {
+   "id": 169,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_169.hdf5"
+  },
+  {
+   "id": 170,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_170.hdf5"
+  },
+  {
+   "id": 171,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_171.hdf5"
+  },
+  {
+   "id": 172,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_172.hdf5"
+  },
+  {
+   "id": 173,
+   "split": "val",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_173.hdf5"
+  },
+  {
+   "id": 174,
+   "split": "val",
+   "T": 200,
+   "condition": "middle/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_174.hdf5"
+  },
+  {
+   "id": 175,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_175.hdf5"
+  },
+  {
+   "id": 176,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_176.hdf5"
+  },
+  {
+   "id": 177,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_177.hdf5"
+  },
+  {
+   "id": 178,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_178.hdf5"
+  },
+  {
+   "id": 179,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_179.hdf5"
+  },
+  {
+   "id": 180,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_180.hdf5"
+  },
+  {
+   "id": 181,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_181.hdf5"
+  },
+  {
+   "id": 182,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_182.hdf5"
+  },
+  {
+   "id": 183,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_183.hdf5"
+  },
+  {
+   "id": 184,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_184.hdf5"
+  },
+  {
+   "id": 185,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_185.hdf5"
+  },
+  {
+   "id": 186,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_186.hdf5"
+  },
+  {
+   "id": 187,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_187.hdf5"
+  },
+  {
+   "id": 188,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_188.hdf5"
+  },
+  {
+   "id": 189,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_189.hdf5"
+  },
+  {
+   "id": 190,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_190.hdf5"
+  },
+  {
+   "id": 191,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_191.hdf5"
+  },
+  {
+   "id": 192,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_192.hdf5"
+  },
+  {
+   "id": 193,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_193.hdf5"
+  },
+  {
+   "id": 194,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_194.hdf5"
+  },
+  {
+   "id": 195,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_195.hdf5"
+  },
+  {
+   "id": 196,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_196.hdf5"
+  },
+  {
+   "id": 197,
+   "split": "train",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_197.hdf5"
+  },
+  {
+   "id": 198,
+   "split": "val",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_198.hdf5"
+  },
+  {
+   "id": 199,
+   "split": "val",
+   "T": 200,
+   "condition": "middle/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_199.hdf5"
+  },
+  {
+   "id": 200,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_200.hdf5"
+  },
+  {
+   "id": 201,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_201.hdf5"
+  },
+  {
+   "id": 202,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_202.hdf5"
+  },
+  {
+   "id": 203,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_203.hdf5"
+  },
+  {
+   "id": 204,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_204.hdf5"
+  },
+  {
+   "id": 205,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_205.hdf5"
+  },
+  {
+   "id": 206,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_206.hdf5"
+  },
+  {
+   "id": 207,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_207.hdf5"
+  },
+  {
+   "id": 208,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_208.hdf5"
+  },
+  {
+   "id": 209,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_209.hdf5"
+  },
+  {
+   "id": 210,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_210.hdf5"
+  },
+  {
+   "id": 211,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_211.hdf5"
+  },
+  {
+   "id": 212,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_212.hdf5"
+  },
+  {
+   "id": 213,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_213.hdf5"
+  },
+  {
+   "id": 214,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_214.hdf5"
+  },
+  {
+   "id": 215,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_215.hdf5"
+  },
+  {
+   "id": 216,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_216.hdf5"
+  },
+  {
+   "id": 217,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_217.hdf5"
+  },
+  {
+   "id": 218,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_218.hdf5"
+  },
+  {
+   "id": 219,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_219.hdf5"
+  },
+  {
+   "id": 220,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_220.hdf5"
+  },
+  {
+   "id": 221,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_221.hdf5"
+  },
+  {
+   "id": 222,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_222.hdf5"
+  },
+  {
+   "id": 223,
+   "split": "val",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_223.hdf5"
+  },
+  {
+   "id": 224,
+   "split": "val",
+   "T": 200,
+   "condition": "bottom/in-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_224.hdf5"
+  },
+  {
+   "id": 225,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_225.hdf5"
+  },
+  {
+   "id": 226,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_226.hdf5"
+  },
+  {
+   "id": 227,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_227.hdf5"
+  },
+  {
+   "id": 228,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_228.hdf5"
+  },
+  {
+   "id": 229,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_229.hdf5"
+  },
+  {
+   "id": 230,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_230.hdf5"
+  },
+  {
+   "id": 231,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_231.hdf5"
+  },
+  {
+   "id": 232,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_232.hdf5"
+  },
+  {
+   "id": 233,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_233.hdf5"
+  },
+  {
+   "id": 234,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_234.hdf5"
+  },
+  {
+   "id": 235,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_235.hdf5"
+  },
+  {
+   "id": 236,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_236.hdf5"
+  },
+  {
+   "id": 237,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_237.hdf5"
+  },
+  {
+   "id": 238,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_238.hdf5"
+  },
+  {
+   "id": 239,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_239.hdf5"
+  },
+  {
+   "id": 240,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_240.hdf5"
+  },
+  {
+   "id": 241,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_241.hdf5"
+  },
+  {
+   "id": 242,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_242.hdf5"
+  },
+  {
+   "id": 243,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_243.hdf5"
+  },
+  {
+   "id": 244,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_244.hdf5"
+  },
+  {
+   "id": 245,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_245.hdf5"
+  },
+  {
+   "id": 246,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_246.hdf5"
+  },
+  {
+   "id": 247,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_247.hdf5"
+  },
+  {
+   "id": 248,
+   "split": "val",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_248.hdf5"
+  },
+  {
+   "id": 249,
+   "split": "val",
+   "T": 200,
+   "condition": "bottom/in-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_249.hdf5"
+  },
+  {
+   "id": 250,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_250.hdf5"
+  },
+  {
+   "id": 251,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_251.hdf5"
+  },
+  {
+   "id": 252,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_252.hdf5"
+  },
+  {
+   "id": 253,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_253.hdf5"
+  },
+  {
+   "id": 254,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_254.hdf5"
+  },
+  {
+   "id": 255,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_255.hdf5"
+  },
+  {
+   "id": 256,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_256.hdf5"
+  },
+  {
+   "id": 257,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_257.hdf5"
+  },
+  {
+   "id": 258,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_258.hdf5"
+  },
+  {
+   "id": 259,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_259.hdf5"
+  },
+  {
+   "id": 260,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_260.hdf5"
+  },
+  {
+   "id": 261,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_261.hdf5"
+  },
+  {
+   "id": 262,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_262.hdf5"
+  },
+  {
+   "id": 263,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_263.hdf5"
+  },
+  {
+   "id": 264,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_264.hdf5"
+  },
+  {
+   "id": 265,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_265.hdf5"
+  },
+  {
+   "id": 266,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_266.hdf5"
+  },
+  {
+   "id": 267,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_267.hdf5"
+  },
+  {
+   "id": 268,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_268.hdf5"
+  },
+  {
+   "id": 269,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_269.hdf5"
+  },
+  {
+   "id": 270,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_270.hdf5"
+  },
+  {
+   "id": 271,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_271.hdf5"
+  },
+  {
+   "id": 272,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_272.hdf5"
+  },
+  {
+   "id": 273,
+   "split": "val",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_273.hdf5"
+  },
+  {
+   "id": 274,
+   "split": "val",
+   "T": 200,
+   "condition": "bottom/out-in",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_274.hdf5"
+  },
+  {
+   "id": 275,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_275.hdf5"
+  },
+  {
+   "id": 276,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_276.hdf5"
+  },
+  {
+   "id": 277,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_277.hdf5"
+  },
+  {
+   "id": 278,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_278.hdf5"
+  },
+  {
+   "id": 279,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_279.hdf5"
+  },
+  {
+   "id": 280,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_280.hdf5"
+  },
+  {
+   "id": 281,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_281.hdf5"
+  },
+  {
+   "id": 282,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_282.hdf5"
+  },
+  {
+   "id": 283,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_283.hdf5"
+  },
+  {
+   "id": 284,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_284.hdf5"
+  },
+  {
+   "id": 285,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_285.hdf5"
+  },
+  {
+   "id": 286,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_286.hdf5"
+  },
+  {
+   "id": 287,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_287.hdf5"
+  },
+  {
+   "id": 288,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_288.hdf5"
+  },
+  {
+   "id": 289,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_289.hdf5"
+  },
+  {
+   "id": 290,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_290.hdf5"
+  },
+  {
+   "id": 291,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_291.hdf5"
+  },
+  {
+   "id": 292,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_292.hdf5"
+  },
+  {
+   "id": 293,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_293.hdf5"
+  },
+  {
+   "id": 294,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_294.hdf5"
+  },
+  {
+   "id": 295,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_295.hdf5"
+  },
+  {
+   "id": 296,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_296.hdf5"
+  },
+  {
+   "id": 297,
+   "split": "train",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_297.hdf5"
+  },
+  {
+   "id": 298,
+   "split": "val",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_298.hdf5"
+  },
+  {
+   "id": 299,
+   "split": "val",
+   "T": 200,
+   "condition": "bottom/out-out",
+   "source": "/home/yiru/Documents/interactive_world_sim/data/rope/rope_v2_scene/episode_299.hdf5"
+  }
+ ]
+}

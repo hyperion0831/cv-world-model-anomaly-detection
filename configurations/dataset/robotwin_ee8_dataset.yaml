@@ -1,0 +1,49 @@
+defaults:
+  - base_dataset
+
+# RoboTwin adjust_bottle, LEFT ARM + COKE bottle only, converted by
+# robotwin_collect/convert_to_iws.py --action_mode ee8 --arm left.
+#
+# Action: 8-d single-arm end-effector [x, y, z, qw, qx, qy, qz, gripper].
+#   * quaternion is scalar-first and SIGN-CONTINUOUS along time (q and -q are
+#     the same rotation; the raw RoboTwin stream flips sign, which would look
+#     like a 360-degree jump in one frame). Axis-angle was rejected: 13% of the
+#     explore episodes rotate past 170 degrees, onto its 180-degree singularity.
+#   * the right arm is dropped from the action entirely. This is measured, not
+#     assumed: max|dq| of the right arm is EXACTLY 0 across all 7297 episodes.
+#   * action is the COMMANDED drive target, read from /state (== raw /action
+#     shifted one frame), preserving the action[i]-produces-frame[i] convention.
+#   * the normalizer is per-dimension range -> the model's raw output is NOT
+#     unit-norm; re-normalise the quaternion before using it as a pose.
+#
+# Contents (7297 episodes, stratified 1% val):
+#   plain_success 1037 | perturbed_success 690 | perturbed_fail 1570
+#   explore_free_rot / hold_rot / push / wander 1000 each
+#
+# Train with: dataset=robotwin_ee8_dataset algorithm.action_dim=8
+dataset_dir: data/robotwin/ab_ee8_leftcoke
+horizon: 10          # matches the shipped pusht_s5 WM training window
+val_horizon: 30
+aug_mode: none
+skip_frame: 1        # tree is already 10 Hz (explore stride 1, demo stride 5)
+pad_after: 7
+pad_before: 1
+rotation_rep: rotation_6d
+seed: 42
+skip_idx: 1  # val __len__ = n_val_episodes // skip_idx
+use_cache: true
+resolution: 128
+obs_keys: [head_camera]
+low_dim_keys: []
+goal_sample: intermediate
+shape_meta:
+  action:
+    shape:
+    - 8
+  obs:
+    head_camera:
+      shape:
+      - 3 # C
+      - 128 # H
+      - 128 # W
+      type: rgb

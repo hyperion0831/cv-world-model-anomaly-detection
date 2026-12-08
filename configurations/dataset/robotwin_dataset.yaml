@@ -1,0 +1,33 @@
+defaults:
+  - base_dataset
+
+# RoboTwin adjust_bottle episodes, converted by robotwin_collect/convert_to_iws.py.
+# Action: 14-d [qL1..6, gL, qR1..6, gR] joint vector (Phase 0: commanded drive
+# targets; the episode attrs carry action_semantics for provenance).
+# Train with: dataset=robotwin_dataset algorithm.action_dim=14
+dataset_dir: data/robotwin/adjust_bottle
+horizon: 10          # matches the shipped pusht_s5 WM training window
+val_horizon: 30
+aug_mode: none
+skip_frame: 1        # native ~16.7 Hz recording is already >=1 px/frame p50
+pad_after: 7
+pad_before: 1
+rotation_rep: rotation_6d
+seed: 42
+skip_idx: 1  # val __len__ = n_val_episodes // skip_idx; our val split is small (pusht used 4 with 100 val eps)
+use_cache: true
+resolution: 128
+obs_keys: [head_camera]
+low_dim_keys: []
+goal_sample: intermediate
+shape_meta:
+  action:
+    shape:
+    - 14
+  obs:
+    head_camera:
+      shape:
+      - 3 # C
+      - 128 # H
+      - 128 # W
+      type: rgb

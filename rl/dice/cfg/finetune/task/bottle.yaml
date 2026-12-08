@@ -1,0 +1,35 @@
+# @package _global_
+# task bottle = RoboTwin adjust_bottle in the ee8 world model, the 2026-09-21 teleop25 recipe: BC base
+# state_1000 of the 25 user-teleoperated demos (outputs/diagnostics/teleop25_bc_20260921/bc/SELECTED.json:
+# physics 0.73, tied best, earliest), the 25 demo starts, cap 150 (the BC's first success sits at ~110-124
+# policy steps), reward = the bottle-pose estimator alone (plausibility gate OFF, user 2026-09-21), expert
+# rewards built with the same parameters (rl/dice/robotwin_reward.py --gate 0). Campaign record: lam13 peak
+# 0.80@7k then collapse, lam26 plateau 0.55-0.68 then 0.36; outputs/diagnostics/teleop25_bc_20260921.
+defaults:
+  - /domain: robotwin
+  - _self_
+task_name: bottle
+env_name: robotwin_ee8_teleop25
+base_policy_path: ${repo}/outputs/robotwinckpt/teleop25/2026-09-21_02-49-36_42/checkpoint/state_1000.pt
+dice_data_dir: ${repo}/data/dice/robotwin_teleop25_rl
+env:
+  max_episode_steps: 150
+  specific:
+    start_bank: repro_assets/reset_sets/robotwin_teleop25_bank/manifest.json   # baked 2026-09-27 from data/dice/robotwin_teleop25_nm164k/selection.json
+    reward_source: estimator
+    plausibility_gate: false
+    episode_log: ${logdir}/episodes.jsonl
+    # CHANGED (2026-11-21; user: "每个任务的config默认，每个任务默认匹配low controller"): the dream feeds the world model the pose the
+    # RoboTwin arm REACHES (rl/dice/local_ctrl.py RobotwinSimArm: the simulator's own arm and ee8 driver in a child process, bottle
+    # out of reach), and `state` reports it. The child runs the SIMULATOR's python and code tree: robotwin_sim.{python,repo,root}
+    # (domain/robotwin.yaml; given on the command line).
+    # No controller (the command taken as reached, as before 2026-11-21): env.specific.local_ctrl=null.
+    local_ctrl:
+      kind: robotwin_sim
+      python: ${robotwin_sim.python}
+      sim_repo: ${robotwin_sim.repo}
+      robotwin_root: ${robotwin_sim.root}
+train:
+  save_freq: 250                      # the campaigns' checkpoint cadence (their default 1000)
+eval_at_ckpt:
+  pretrain_cfg: null                  # in-training eval is off; ckpts are scored by rl/dice/evaluate_residual.py --env wm

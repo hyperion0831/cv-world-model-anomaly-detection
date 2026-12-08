@@ -1,0 +1,42 @@
+# @package _global_
+# CHANGED (ADDED 2026-11-30): task yam_rope = press the rope into both clamps in the YAM rope world model.
+# User 11-30: "我希望用它在本地基于前面的BC进行dice-rl。然后本地eval" ("它" = the rope Robometer LoRA). The lift pot IWS runs' recipe
+# (task/lp.yaml: the Robometer progress head in the level form, the success head ends the episode, no bonus, increments) with
+# the rope's pieces:
+#   world model  outputs/yam_rope_v2_wm_20261127: dynamics stage 2 40k + decoder stage 3 20k (s3_run 20k), the stage-2 config
+#   BC           the increment BC of the 20 teleop demos (outputs/yam_rope_v2_wm_20261127/bc, 10 mm), the epoch the launcher gives
+#   data         those demos relabelled with the same reward and cut at the head's trigger (the run's dice_data_dir)
+#   starts       the 20 demo starts (env.specific.start_bank, baked with rl.dice.yam_rope_wm_wrapper.bake_yam_bank)
+#   reward       the rope LoRA (outputs/robometer_lora_yam_rope_20261130/r32_s1000/checkpoint-1000), the task text it was trained with,
+#                query every 4 steps, 8 frames, success head >= 0.90, level form; the server's socket on the command line
+#   cap          200 steps (the demos are 69-172, the BC rollouts 180)
+# The paths are given by the launcher (rl/dice/yam_rope/run_rl.sh, from rl/dice/yam_rope/paths.sh); `???` = required there.
+defaults:
+  - /domain: yam
+  - _self_
+task_name: yam_rope
+env_name: yam_rope_rm_incr
+base_policy_path: ???
+dice_data_dir: ???
+env:
+  max_episode_steps: 200
+  specific:
+    wm_ckpt: ???
+    run_cfg: ???                                               # the STAGE-2 config (horizon 10)
+    start_bank: ???
+    reward_source: foundation
+    foundation_success: head
+    foundation_reward:
+      socket: ???
+      task: "use both arms to insert the blue rope into the two black clips on the table"
+      query_every: 4
+      window: 8
+      success_bonus: 0
+      success_threshold: 0.9                                   # the RL schedule (a query every 4 steps) on the held-out starts: 0.85 fired early on 3/14 (one by 84 steps), 0.90 on 1/14 (8 steps), hit 14/14, no false (outputs/diagnostics/yam_rope_rm_lora_20261130/eval_rl4_lora1000.json)
+      reward_form: level
+      request_timeout: 3600
+    delta_action: ${dice_data_dir}/delta_meta.json
+train:
+  save_freq: 2000
+eval_at_ckpt:
+  pretrain_cfg: null                  # in-training eval is off; checkpoints are scored by the run's watcher

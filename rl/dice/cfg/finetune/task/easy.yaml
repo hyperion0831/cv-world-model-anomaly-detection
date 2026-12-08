@@ -1,0 +1,27 @@
+# @package _global_
+# task easy = CENTRE start, rotate the T by 90 deg clockwise (centre_task1). BC ladder state_2000
+# (19/32 @cap250 in the ladder, outputs/diagnostics/centre_bc_20260824), episode cap 250. This is the
+# task of the robo01 iws_reach_clip campaign (2026-09-22..26) and of every iws_pusht_centre1 arm.
+defaults:
+  - /domain: pusht
+  - _self_
+task_name: easy
+env_name: iws_pusht_centre1
+base_policy_path: ${repo}/output/pushtckpt/centre_task1/2026-08-22_18-23-38_42/checkpoint/state_2000.pt
+dice_data_dir: ${repo}/data/dice/centre_task1_goalvis
+env:
+  max_episode_steps: 250
+  specific:
+    goal: repro_assets/goals/sim_centre_cw90_goal.pt
+    start_bank: repro_assets/reset_sets/centre_task1_bc50_bank/manifest.json   # baked 2026-09-16 from centre_task1_bc50.json
+    # CHANGED (2026-11-21; user: "每个任务的config默认，每个任务默认匹配low controller"): the dream feeds the world model the pose the
+    # MuJoCo PushT arm REACHES (rl/dice/local_ctrl.py MujocoPushTArm: the MuJoCo env's own arms, T out of reach), and `state` reports
+    # it. The base frame is the one the MuJoCo env and this task's start bank start from (the pretrain cfg's initial_hdf5 /
+    # initial_frame). No controller (the command taken as reached, as before 2026-11-21): env.specific.local_ctrl=null.
+    local_ctrl:
+      kind: mujoco_pusht
+      initial_hdf5: data/mujoco/pusht/val/episode_2.hdf5
+      initial_frame: 45
+      frame_stride: 5
+eval_at_ckpt:
+  pretrain_cfg: ${repo}/rl/dice/cfg/pretrain/iws_pusht_centre1/pre_flow_matching_mlp_img.yaml

@@ -1,0 +1,36 @@
+# @package _global_
+# task realmedium (ADDED 2026-11-19) = the MuJoCo-IWS copy of the real PushT task (sim_realmedium, 2026-11-18): the real train
+# start poses, the real goal (64, 59, 25 deg). BC = 20 IWS-teleop demos -- the first 10 clockwise and the first 10 counter-
+# clockwise takes by start index, = starts #0-#19 (user 11-19: "我录制了30条，我建议先选10条clock，10条counter") -- with increment
+# actions (boundary 0.1), the old medium task's recipe (state_2000). RL starts = the same 20 starts (sim_realmedium_sel20_bank);
+# episode cap 450 (the demos take 175-417 steps). Reward = the CV labeler's (HSV, SIM_RED) dense pose reward of the domain.
+# In-run MuJoCo evaluation after every save, on the run's own card: the 20 training starts and the 15 held-out real test starts.
+defaults:
+  - /domain: pusht
+  - _self_
+task_name: realmedium
+env_name: iws_pusht_realmedium
+base_policy_path: ???                   # the launcher: the sel20 BC (state_2000)
+dice_data_dir: ???                      # the launcher: the sel20 increment dataset (rewards = the recorder's CV reward)
+env:
+  max_episode_steps: 450
+  specific:
+    goal: repro_assets/goals/sim_realmedium_goal.pt
+    start_bank: repro_assets/reset_sets/sim_realmedium_sel20_bank/manifest.json
+    # CHANGED (2026-11-21; user: "每个任务的config默认，每个任务默认匹配low controller"): the dream feeds the world model the pose the
+    # MuJoCo PushT arm REACHES (rl/dice/local_ctrl.py MujocoPushTArm: the MuJoCo env's own arms, T out of reach), and `state` reports
+    # it. The base frame is the one the MuJoCo env and this task's start bank start from (the pretrain cfg's initial_hdf5 /
+    # initial_frame). No controller (the command taken as reached, as before 2026-11-21): env.specific.local_ctrl=null.
+    local_ctrl:
+      kind: mujoco_pusht
+      initial_hdf5: data/mujoco/pusht/val/episode_2.hdf5
+      initial_frame: 45
+      frame_stride: 5
+eval_at_ckpt:
+  pretrain_cfg: ${repo}/rl/dice/cfg/pretrain/iws_pusht_realmedium/pre_flow_matching_mlp_img.yaml
+  mujoco_sets:                          # rl/dice/... train_distill_residual_flow_agent._eval_at_ckpt (CHANGED 2026-11-19)
+    - {reset_set: "${repo}/repro_assets/reset_sets/sim_realmedium_sel20.json", n: 20}
+    - {reset_set: "${repo}/repro_assets/reset_sets/sim_realmedium_test15.json", n: 15}
+  wm_n: 0
+train:
+  save_freq: 2000                       # a checkpoint and the in-run evaluation every 2000 steps (DICE's default 1000)

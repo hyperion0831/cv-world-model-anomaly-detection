@@ -1,0 +1,13 @@
+# @package _global_
+# CHANGED (ADDED 2026-11-30): the YAM rope world-model domain (rl/dice/yam_rope_wm_wrapper.py). The 6-d [x0 y0 z0 x1 y1 z1] fingertip
+# policy in the world model's own action normaliser, the yam-rope WM env id, no estimator, no local controller.
+# A task selects this domain in its own defaults list (task/yam_rope.yaml: `- /domain: yam`).
+domain_name: yam
+obs_dim: 6
+action_dim: 6
+noise_dim: 24                        # = horizon_steps * action_dim (stored, not used), as the other domains
+env:
+  name: yam-rope-wm-v0
+  specific:
+    image_size: 128
+    episode_cap: ${env.max_episode_steps}

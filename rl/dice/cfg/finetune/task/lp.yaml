@@ -1,0 +1,50 @@
+# @package _global_
+# CHANGED (ADDED 2026-11-26): task lp = RoboTwin lift_pot in the lp world model (lp_e10_inview_prod s3_fixed 70k on its stage-2 run cfg).
+# User 11-26: "那我们用2500 ckpt结合robometer reward训吧，我希望跟我们三个种子的robotwin adjust bottle保持一致" -> "我希望在本地跑。先跑一个种子".
+# The bottle runs' recipe (robo02 simrl_cnn_20261119/launch_ab_rm_iws_ctrl.sh: the Robometer progress head, level form, the success
+# head ends the episode, no bonus; the local controller; increments) with the lift pot's own pieces:
+#   BC       state_2500 of outputs/diagnostics/lp_iws_bc_20261126 (the 20 IWS demos recorded with the physics box + the controller)
+#   data     that dataset relabelled with the same Robometer reward and cut at the head's trigger (the run's dice_data_dir)
+#   starts   the 20 train starts of the physics starts file (env.specific.start_bank, baked with `env.start_bank from-bim8-starts`)
+#   reward   round3hb checkpoint-3000, "Pick up the pot with both arms", query every 4 steps, 8 frames, success head >= 0.75 (the lp
+#            threshold, user 11-18), level form; the server's socket on the command line
+#   cap      400 (the lp BC evaluation's)
+# Paths of this machine are given by the launcher (outputs/lp_iws_rl_20261126/code/launch_lp_rm_iws.sh); `???` = required there.
+defaults:
+  - /domain: robotwin_bim8
+  - _self_
+task_name: lp
+env_name: robotwin_bim8_lp_rm_incr
+base_policy_path: ???
+dice_data_dir: ???
+env:
+  max_episode_steps: 400
+  specific:
+    task: lp
+    wm_ckpt: outputs/11-11/expc/lp_e10_inview_prod/s3_fixed/epoch=0-step=70000.ckpt
+    run_cfg: outputs/11-11/expc/lp_e10_inview_prod/s2_run      # STAGE-2 cfg (horizon 10)
+    policy_spec: ???                                           # the simulator line's sim/robotwin/specs/lp.json
+    start_bank: ???
+    reward_source: foundation
+    foundation_success: head
+    foundation_reward:
+      socket: ???
+      task: "Pick up the pot with both arms"
+      query_every: 4
+      window: 8
+      success_bonus: 0
+      success_threshold: 0.75
+      reward_form: level
+      request_timeout: 3600
+    delta_action: ${dice_data_dir}/delta_meta.json
+    local_ctrl:
+      kind: robotwin_bim8
+      task: lp
+      python: ${robotwin_sim.python}
+      sim_repo: ${robotwin_sim.repo}
+      robotwin_root: ${robotwin_sim.root}
+      start_key: start_id
+train:
+  save_freq: 2000
+eval_at_ckpt:
+  pretrain_cfg: null                  # in-training eval is off; checkpoints are scored by the run's two watchers

@@ -1,0 +1,13 @@
+# @package _global_
+# CHANGED (ADDED 2026-12-06): the move_pillbottle_pad world-model domain (rl/dice/mp_wm_wrapper.py). The 4-d [x y z g] left-arm policy in
+# the world model's own action normaliser, gym id mp-wm-v0, no estimator. = domain/yam.yaml with 4-d.
+# A task selects this domain in its own defaults list (task/mp.yaml: `- /domain: mp`).
+domain_name: mp
+obs_dim: 4
+action_dim: 4
+noise_dim: 16                        # = horizon_steps * action_dim (stored, not used), as the other domains
+env:
+  name: mp-wm-v0
+  specific:
+    image_size: 128
+    episode_cap: ${env.max_episode_steps}

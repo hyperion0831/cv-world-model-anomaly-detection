@@ -1,0 +1,117 @@
+# ===========================================================================
+# This repository tracks CODE AND CONFIG ONLY.
+#
+# Datasets, world-model / policy checkpoints, goal tensors and experiment results
+# are never committed. `data/` and `outputs/` are expected to be directories or
+# symlinks provided by the workstation; both spellings are ignored below,
+# because a trailing slash matches directories only and git records a symlink
+# as a blob.
+#
+# Two git rules to remember before editing this file:
+#   1. A `!` re-include only takes effect if it comes AFTER the rule that
+#      excluded the path.
+#   2. Git never descends into an excluded DIRECTORY, so `docs/` + `!docs/x.md`
+#      is unreachable. Exclude the children (`docs/*`) when you need a carve-out.
+# Verify any rule with:  git check-ignore --no-index -v <path>
+# ===========================================================================
+
+# --- datasets and experiment artefacts -------------------------------------
+data
+data/*
+outputs
+outputs/*
+output
+*.hdf5
+*.tfrecord
+*.zarr/
+logs/
+lightning_logs/
+optuna_studies/
+/slurm_logs/
+/wandb/
+.hydra
+checkpoints
+ckpts/
+
+# --- binary / artefact file types ------------------------------------------
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+*.mp4
+*.npy
+*.npz
+*.pt
+*.pth
+*.onnx
+*.trt
+*.zip
+*.out
+
+# --- python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+eggs/
+.eggs/
+sdist/
+wheels/
+*.egg-info/
+*.egg
+.installed.cfg
+MANIFEST
+
+# --- tooling ---------------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ipynb_checkpoints
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache
+coverage.xml
+*.cover
+.hypothesis/
+.idea/
+.vscode/
+.env
+.venv
+venv/
+ENV/
+
+# --- carve-out (MUST stay after the rules above) ---------------------------
+# `env/` is our world-model + CV wrapper package, not a virtualenv.
+!env/
+!env/*.py
+# The ALOHA base-frame extrinsics carve-out lives in
+# interactive_world_sim/real_world/.gitignore, where it is actually reachable
+# (a nested .gitignore overrides this one for paths under it).
+
+# repro_assets (goals, start banks, normalisers) is part of this repository, whatever its file types
+!repro_assets/
+!repro_assets/**
+
+# --- vendored upstream clones ----------------------------------------------
+# external/dice-rl and external/gym-aloha are plain files here (not submodules).
+
+# Unsloth writes its compiled-kernel cache into the CWD (Robometer reward server sessions)
+unsloth_compiled_cache/
+# the real-robot rollout package (bundle + RL checkpoints + the files they reference; copied by disk, not git)
+rollout/
+
+# --- files of this repository whose types are ignored above (MUST stay last) ---
+!external/gym-aloha/gym_aloha/assets/**
+!interactive_world_sim/real_world/yam/calib/**
+!rl/dice/yam_rope/real_handoff/**

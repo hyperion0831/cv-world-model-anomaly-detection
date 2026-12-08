@@ -1,0 +1,16 @@
+{
+  "scale": [
+    3.999999880790714,
+    4.994646089358865,
+    3.999999880790714,
+    5.918659606841243
+  ],
+  "offset": [
+    -0.4400000143051144,
+    0.1509102303038965,
+    -0.4400000143051144,
+    1.30827716200098
+  ],
+  "source_ckpt": "WM v1 = outputs/my_data_processed/wm_v1/checkpoints/wm_v1.ckpt: its stage-2 350k action normalizer, fit on pusht_ours_20261002 train (the fast pieces); wm_v2.ckpt carried the identical tensors",
+  "note": "the POLICY units of the real PushT world model outputs/pusht_real/checkpoints/pusht_real.ckpt (rl/dice/wm_wrapper.py policy_normalizer; env/reach_clip.ACTION_BOXES 'ours_merged'). That model's own action affine (fit on data v2) differs in dims 1 and 3; the env converts at the dream. Copied 2026-11-12 from outputs/diagnostics/medium_center_20261029/assets/ours_policy_affine.json (same numbers; its source_ckpt label wm_v2.ckpt corrected)"
+}

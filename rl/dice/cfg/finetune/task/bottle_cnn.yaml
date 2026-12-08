@@ -1,0 +1,54 @@
+# @package _global_
+# task bottle_cnn (ADDED 2026-11-21) = the bottle IWS RL recipe of 2026-11-20 (robo02 simrl_cnn_20261119: "ab_cnn_iws"), until now
+# given on the command line of its launcher; user 11-21: "用这个新的作为默认", "每个任务默认匹配low controller".
+#   * the yaw +-10 deg bottle, the mid-range adjust_bottle world model (its stage-2 cfg), RL on the 10 training starts (bank
+#     yaw10_train10 = those starts' real warm-up windows), cap 448
+#   * the increment BC state_1500 on the axis-angle action (7-d; aa_meta.json) with increments 10 mm / 5 deg (delta_meta.json)
+#   * the CNN dense reward: -max(0, 0.90 - z) / 0.30 on the frame the policy sees, the CNN's z > 0.90 ends the episode, gate off
+#   * 3-step chunk-aligned online returns (dice-rl replay_buffer.n_step_chunk_aligned), bc_loss_weight 5 (2026-11-20, was
+#     25), 30k steps, a checkpoint every 2000
+#   * the RoboTwin local controller (task/bottle.yaml text; robotwin_sim.{python,repo,root} of domain/robotwin.yaml)
+# The world model, banks and estimator are not in this repository: bottle_assets = their directory, given on the command
+# line and saved in the run's cfg (robo02:
+# /local/robopil/yiru/simrl_cnn_20261119/assets, layout wm/{adjust_bottle_mid_wm.ckpt,stage2_run}, banks/{yaw10_train10,yaw10_all20},
+# estimator.pt). The launcher gives base_policy_path and dice_data_dir (rl/dice/launch/bottle_ctrl.sh).
+# Physics evaluation of a checkpoint: the simulator line's rl/dice/evaluate_robotwin.py after convert_iws_ckpt.py (robo02).
+defaults:
+  - /domain: robotwin
+  - _self_
+task_name: bottle_cnn
+env_name: robotwin_ee8_r3_cnn_incr
+action_dim: 7
+bottle_assets: ???                      # the launcher (module text)
+base_policy_path: ???
+dice_data_dir: ???
+env:
+  max_episode_steps: 448
+  specific:
+    wm_ckpt: ${bottle_assets}/wm/adjust_bottle_mid_wm.ckpt
+    run_cfg: ${bottle_assets}/wm/stage2_run
+    start_bank: ${bottle_assets}/banks/yaw10_train10/manifest.json
+    estimator: ${bottle_assets}/estimator.pt
+    reward_source: estimator
+    plausibility_gate: false
+    lift_z: 0.90
+    goal_region: lift
+    action_rep: ${dice_data_dir}/aa_meta.json
+    delta_action: ${dice_data_dir}/delta_meta.json
+    episode_log: ${logdir}/episodes.jsonl
+    local_ctrl:
+      kind: robotwin_sim
+      python: ${robotwin_sim.python}
+      sim_repo: ${robotwin_sim.repo}
+      robotwin_root: ${robotwin_sim.root}
+replay_buffer:
+  use_n_step: true
+  n_step: 3
+  n_step_chunk_aligned: true
+model:
+  bc_loss_weight: 5.0
+train:
+  num_train_steps: 30000
+  save_freq: 2000
+eval_at_ckpt:
+  pretrain_cfg: null                  # in-training eval is off; the physics evaluation runs beside the trainer (module text)

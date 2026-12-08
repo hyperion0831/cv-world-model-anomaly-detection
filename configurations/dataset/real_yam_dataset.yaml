@@ -1,0 +1,52 @@
+defaults:
+  - base_dataset
+
+# Bimanual YAM end-effector-control recordings (interactive_world_sim/real_world/yam,
+# collect_real_yam.py --ctrl ee), converted by
+#   python scripts/data_collection/build_yam_iws_dataset.py -i <collection> -o <dataset_dir>
+# into <dataset_dir>/{train,val}/cache.zarr[.zip] + manifest.json.
+#
+# Image: the static scene camera (camera_0_color), whole 640 x 480 frame resized to 128 x 128.
+#
+# Action (6): where the two fingertips ACTUALLY were -- never the commanded target:
+#   [arm 0 x, y, z, arm 1 x, y, z] in metres, task frame (origin midway between the arm bases on
+#   the table, x forward, y toward arm 0, z up). Arm 0 = right follower, arm 1 = left.
+#   The gripper orientation is fixed and the grippers are closed in these recordings (the builder
+#   checks both), so the two positions are all that moves.
+#   interactive_world_sim/real_world/yam/iws_data.py is the definition.
+#
+# Train with: dataset=real_yam_dataset algorithm.action_dim=6
+dataset_dir: data/yam/rope_v2_iws
+horizon: 10
+val_horizon: 30
+aug_mode: none
+n_frames: ${dataset.horizon}
+observation_shape: [3, "${dataset.resolution}", "${dataset.resolution}"]
+context_length: 2
+frame_skip: ${dataset.skip_frame}
+skip_frame: 1  # recordings are 10 Hz, one model step = one recorded step
+pad_after: 7
+pad_before: 1
+rotation_rep: rotation_6d
+seed: 42
+val_ratio: 0.1  # not used: the split is made by the builder and recorded in manifest.json
+skip_idx: 1
+use_cache: true
+resolution: 128
+obs_keys: [camera_0_color]
+low_dim_keys: []
+delta_action: false
+goal_sample: intermediate
+action_mode: yam_task_xyz
+load_mask: false
+shape_meta:
+  action:
+    shape:
+    - 6
+  obs:
+    camera_0_color:
+      shape:
+      - 3 # C
+      - 128 # H
+      - 128 # W
+      type: rgb

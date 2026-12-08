@@ -1,0 +1,40 @@
+# @package _global_
+# CHANGED (ADDED 2026-12-06): task mp = put the pill bottle on the blue pad in the move_pillbottle_pad world model. = task/yam_rope.yaml's
+# recipe (progress head in the level form, the success head ends the episode, no bonus, increments) with the mp pieces:
+#   world model  stage-3 65k decoder + contact fine-tune 155k dynamics, the stage-2 config
+#   BC           the increment BC of the teleop demos (10 mm, gripper absolute), the epoch the launcher gives
+#   data         those demos relabelled with the same reward and cut at the head's trigger (rl/dice/mp/relabel.py)
+#   starts       the 20 train starts (pad fixed at x -0.25 y -0.20, bottle 10-20 cm away; rl/dice/mp/bake_banks.py)
+#   reward       the mp Robometer LoRA, the task text it was trained with, a query every 4 steps, 8 frames, success head >= 0.90
+#                (held-out RoboTwin episodes: hit 39/40, early 0, false 0/55), level form
+#   cap          300 steps (the demos are 129-230 steps)
+# The local controller (env.specific.local_ctrl, kind mp_sim) and every path come from the launcher: rl/dice/mp/run_rl.sh.
+defaults:
+  - /domain: mp
+  - _self_
+task_name: mp
+env_name: mp_rm_incr
+base_policy_path: ???
+dice_data_dir: ???
+env:
+  max_episode_steps: 300
+  specific:
+    wm_ckpt: ???
+    run_cfg: ???
+    start_bank: ???
+    reward_source: foundation
+    foundation_success: head
+    foundation_reward:
+      socket: ???
+      task: "Use one arm to pick the pillbottle and place it onto the pad."
+      query_every: 4
+      window: 8
+      success_bonus: 0
+      success_threshold: 0.9
+      reward_form: level
+      request_timeout: 3600
+    delta_action: ${dice_data_dir}/delta_meta.json
+train:
+  save_freq: 2000
+eval_at_ckpt:
+  pretrain_cfg: null                  # in-training eval is off; checkpoints are scored by the run's watcher

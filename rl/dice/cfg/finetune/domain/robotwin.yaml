@@ -1,0 +1,30 @@
+# @package _global_
+# The RoboTwin adjust_bottle (ee8) world-model domain (2026-09-27): the 8-d EE policy, the RoboTwin WM env id,
+# the world-model stack (adjust_bottle_wm.ckpt on its stage-2 cfg; CHANGED 2026-10-17, was the near-miss finetune 164k), the bottle-pose estimator and the reward
+# parameters of the 2026-09-18/21 campaigns (rl/dice/robotwin_reward.py).
+# A task selects this domain in its own defaults list (task/bottle.yaml: `- /domain: robotwin`).
+domain_name: robotwin
+obs_dim: 8
+action_dim: 8
+noise_dim: 32                        # = horizon_steps * action_dim, as 16 = 4*4 is for PushT (stored, not used)
+env:
+  name: robotwin-ee8-wm-v0
+  specific:
+    # CHANGED (2026-10-17): the single adjust_bottle WM (was ee8/adjust_bottle_default/wm_nm164k.ckpt + ee8/stage2_ee8_150k_wrap, deleted;
+    # same architecture). Its action normalizer is the slow-data one (z scale +9.9 % vs the old ee8 one).
+    wm_ckpt: outputs/robotwin_wm/ee8_slow_s20260924/adjust_bottle_default/adjust_bottle_wm.ckpt
+    run_cfg: outputs/robotwin_wm/ee8_slow_s20260924/stage2_130k_wrap      # STAGE-2 cfg (a stage-3 cfg silently breaks the warm start)
+    estimator: outputs/diagnostics/bottle_pose_20260915/estimator.pt
+    carry_max: 0.16                    # m -- physics carry p95 15.9 cm (teleop BC successes), expert dream 12 cm
+    move_tol: 0.03                     # m -- a reading this close to the resting reading needs no gripper nearby
+    goal_scale: 0.30                   # m -- reward = -dist(fp0, success region) / goal_scale (PushT: / image diagonal)
+    image_size: 128
+    episode_cap: ${env.max_episode_steps}
+# CHANGED (ADDED 2026-11-21): the RoboTwin simulator the tasks' local controller runs in a child process (rl/dice/local_ctrl.py
+# RobotwinSimArm; env.specific.local_ctrl of task/bottle.yaml, task/bottle_cnn.yaml): its python, its code tree (the one holding
+# sim/robotwin = this repository) and RoboTwin. The values are saved in the run's cfg, so an
+# evaluator of its checkpoints needs nothing else. Never read when local_ctrl is null.
+robotwin_sim:
+  python: ${oc.env:ROBOTWIN_SIM_PYTHON,/home/yiru/Downloads/yes/envs/robotwin_sim/bin/python}
+  repo: ${repo}
+  root: ${oc.env:ROBOTWIN_ROOT,/mnt/slow/robotwin_local/RoboTwin}

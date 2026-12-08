@@ -1,0 +1,246 @@
+{
+ "rule": "rope above both clamps in the 9 warm-up frames (raw 640x480 px; negative = above); ep86 is 1 px over at the left clamp",
+ "data": "data/yam/rope_v2_iws",
+ "starts": [
+  {
+   "start": 0,
+   "episode": 0,
+   "split": "train",
+   "index": 0,
+   "condition": "top/in-in",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -52.0,
+    "right": -57.0
+   }
+  },
+  {
+   "start": 1,
+   "episode": 5,
+   "split": "train",
+   "index": 5,
+   "condition": "top/in-in",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -7.0,
+    "right": -23.0
+   }
+  },
+  {
+   "start": 2,
+   "episode": 18,
+   "split": "train",
+   "index": 18,
+   "condition": "top/in-in",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -12.0,
+    "right": -28.0
+   }
+  },
+  {
+   "start": 3,
+   "episode": 43,
+   "split": "train",
+   "index": 41,
+   "condition": "top/in-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -4.7,
+    "right": -23.0
+   }
+  },
+  {
+   "start": 4,
+   "episode": 52,
+   "split": "train",
+   "index": 48,
+   "condition": "top/out-in",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -23.0,
+    "right": -17.0
+   }
+  },
+  {
+   "start": 5,
+   "episode": 68,
+   "split": "train",
+   "index": 64,
+   "condition": "top/out-in",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -25.0,
+    "right": -1.0
+   }
+  },
+  {
+   "start": 6,
+   "episode": 74,
+   "split": "val",
+   "index": 5,
+   "condition": "top/out-in",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -17.0,
+    "right": -18.0
+   }
+  },
+  {
+   "start": 7,
+   "episode": 76,
+   "split": "train",
+   "index": 70,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -43.2,
+    "right": -64.0
+   }
+  },
+  {
+   "start": 8,
+   "episode": 77,
+   "split": "train",
+   "index": 71,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -69.0,
+    "right": -83.0
+   }
+  },
+  {
+   "start": 9,
+   "episode": 79,
+   "split": "train",
+   "index": 73,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -32.0,
+    "right": -19.0
+   }
+  },
+  {
+   "start": 10,
+   "episode": 81,
+   "split": "train",
+   "index": 75,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -40.0,
+    "right": -52.0
+   }
+  },
+  {
+   "start": 11,
+   "episode": 86,
+   "split": "train",
+   "index": 80,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": 1.0,
+    "right": -68.0
+   }
+  },
+  {
+   "start": 12,
+   "episode": 90,
+   "split": "train",
+   "index": 84,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -27.0,
+    "right": -47.0
+   }
+  },
+  {
+   "start": 13,
+   "episode": 92,
+   "split": "train",
+   "index": 86,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -16.0,
+    "right": -31.0
+   }
+  },
+  {
+   "start": 14,
+   "episode": 93,
+   "split": "train",
+   "index": 87,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -20.0,
+    "right": -28.9
+   }
+  },
+  {
+   "start": 15,
+   "episode": 96,
+   "split": "train",
+   "index": 90,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -16.0,
+    "right": -29.0
+   }
+  },
+  {
+   "start": 16,
+   "episode": 97,
+   "split": "train",
+   "index": 91,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -30.0,
+    "right": -19.0
+   }
+  },
+  {
+   "start": 17,
+   "episode": 98,
+   "split": "val",
+   "index": 6,
+   "condition": "top/out-out",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -14.0,
+    "right": -42.0
+   }
+  },
+  {
+   "start": 18,
+   "episode": 100,
+   "split": "train",
+   "index": 92,
+   "condition": "middle/in-in",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -20.0,
+    "right": -16.0
+   }
+  },
+  {
+   "start": 19,
+   "episode": 264,
+   "split": "train",
+   "index": 244,
+   "condition": "bottom/out-in",
+   "t0": 0,
+   "rope_below_clamp_top_px": {
+    "left": -21.0,
+    "right": -46.0
+   }
+  }
+ ]
+}

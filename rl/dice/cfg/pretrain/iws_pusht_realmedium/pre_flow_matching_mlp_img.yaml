@@ -1,0 +1,221 @@
+# realmedium family (ADDED 2026-11-19): the MuJoCo-IWS copy of the real PushT task (sim_realmedium, outputs/diagnostics/
+# pusht_sim_realmedium_20261118): the real train start poses, the real goal (64, 59, 25 deg). BC data = 20 IWS-teleop demos
+# (user 11-19: "我录制了30条，我建议先选10条clock，10条counter") -- the first 10 clockwise and the first 10 counter-clockwise takes by start
+# index, which are exactly starts #0-#19 (outputs/delta_rl_20261119/demos_sel20), converted with increment actions (boundary 0.1,
+# rl.dice.convert --draw_goal --norm_step 0.1). RL starts: repro_assets/reset_sets/sim_realmedium_sel20_bank (the same 20 starts);
+# MuJoCo evaluation: sim_realmedium_sel20.json (those 20) and sim_realmedium_test15.json (the 15 held-out real test poses, default).
+# Copy of ../iws_pusht_rot180tele/pre_flow_matching_mlp_img.yaml (the old medium task's recipe: 3000 epochs, BC ladder state_2000);
+# every difference from it is marked REALMEDIUM. The rot180tele text below is kept as it was.
+# rot180tele family (CHANGED 2026-09-27, moved into the repo from the squeeze_task_20260924 study):
+# CENTRE-ROT180 task -- the T starts at the image centre (64,64) +-4 px, 180 deg from the centre1
+# goal (+-15 deg); goal = the centre1 goal (64,64,149.15), fixed. 20 KEYBOARD-TELEOP demos in the
+# WM by the user (2026-09-25), 10 clockwise + 10 counter-clockwise, 96-256 steps ->
+# data/dice/rot180tele_goalvis (rl.dice.convert --draw_goal). The BC ladder that produced
+# output/pushtckpt/rot180tele/2026-09-25_00-31-48_42 (state_2000 = task medium's base policy) ran
+# this file's study copy; the run's own .hydra/config.yaml keeps the study paths verbatim.
+# Copy of ../iws_pusht_centre1/pre_flow_matching_mlp_img.yaml; every difference is marked ROT180.
+# === REFERENCE ===
+#   external/dice-rl/cfg/robomimic/pretrain/pusht/pre_flow_matching_mlp_img.yaml
+#
+# Copied from that file and re-dimensioned. Read the two side by side: every line that
+# differs is marked CHANGED with the reason. Everything unmarked is upstream verbatim,
+# including the whole model / ema / train blocks -- the point of this integration is that
+# the method is theirs and only the task is ours.
+#
+# Their PushT is the 2-D gym PushT (agent xy, 2-d action, 96x96). Ours is the bimanual ALOHA
+# MuJoCo PushT: 4-d action (two arms' xy), 4-d state (the arms' ACHIEVED xy), 128x128.
+#
+# CHANGED (2026-08-22, this family): the CENTRE-GOAL task1. Trained on the WM-teleop demos
+# data/wm_demos/centre_task1 -> data/dice/centre_task1_goalvis (50 episodes, 7515 steps,
+# 50/50 reached MPD <= 5px). The T starts at (44, 36) +-5px, theta 59.15 +-15deg, and must
+# be pushed to the IMAGE CENTRE (64, 64) with theta 149.15 -- 34.4 px of translation plus
+# 90 deg of rotation. The goal is FIXED (no goal noise); the two tasks of this family share
+# it and differ only by where the T starts. Evaluation stays MuJoCo on the pinned eval32.
+
+defaults:
+  - _self_
+hydra:
+  run:
+    dir: ${logdir}
+
+# CHANGED: points at rl/dice/agents.py rather than their class directly. That module's
+# import registers our env wrapper into their wrapper_dict, which has to happen before
+# PreTrainAgent.__init__ calls make_async. The subclass adds no behaviour.
+_target_: rl.dice.agents.IWSFlowMatchingImgAgent
+
+name: ${env_name}_pre_flow_matching_mlp_img_ta${horizon_steps}_td${flow_steps}
+# CHANGED (2026-08-19, user): task1 BC checkpoints live in their own tree, not under
+# outputs/dice/iws_pusht-pretrain. One subdir per run (timestamp_seed); the full cfg
+# is in each run's .hydra/config.yaml. DPPO_LOG_DIR is no longer consulted here.
+logdir: ${oc.env:IWS_REPO,/home/yiru/Documents/iws_dice}/output/pushtckpt/sim_realmedium/${now:%Y-%m-%d}_${now:%H-%M-%S}_${seed}   # REALMEDIUM
+
+# CHANGED: our converted dataset. Written by `python -m rl.dice.convert`.
+train_dataset_path: ${oc.env:IWS_DICE_DATA_DIR}/train.npz
+normalization_path: ${oc.env:IWS_DICE_DATA_DIR}/normalization.npz
+
+seed: 42
+device: cuda:0
+env_name: iws_pusht_realmedium       # REALMEDIUM
+obs_dim: 4                          # CHANGED: two arms' xy (theirs: 2, agent position)
+action_dim: 4                       # CHANGED: bimanual xy target (theirs: 2)
+flow_steps: 10
+horizon_steps: 4
+cond_steps: 1
+img_cond_steps: 1
+act_steps: 4
+
+env:
+  # CHANGED: 20 -> 4. Each of ours is a MuJoCo physics instance plus a KinHelper and its own
+  # EGL context, not a pymunk sim. Raise only after measuring construction cost.
+  n_envs: 4
+  # CHANGED: their `env_type: pusht` branch is unusable here -- its dummy env hardcodes
+  # state (2,) and rgb (96,96,3), and AsyncVectorEnv sizes shared memory from it. The
+  # generic branch derives the spaces from shape_meta/obs_dim/action_dim instead, so we
+  # leave env_type unset and register the wrapper as a gym id (rl/dice/register.py).
+  name: iws-pusht-image-v0
+  best_reward_threshold_for_success: 1
+  max_episode_steps: 450   # REALMEDIUM (the 20 sel20 demos take 175-417 steps)            # CHANGED (2026-08-22): matches episode_cap; see the note there
+  reset_at_iteration: False
+  save_video: False
+  use_image_obs: true
+  # CHANGED: the env IS our wrapper now (gym id above), so its constructor args go through
+  # `specific`, which make_async forwards to gym.make as **kwargs. Only multi_step remains
+  # a wrapper.
+  specific:
+    # CHANGED (ADDED 2026-11-19): the BC is trained on INCREMENT actions only (rl/dice/delta_action.py); the dataset's own
+    # delta_meta.json says which dims and how much one step may move
+    delta_action: ${oc.env:IWS_DICE_DATA_DIR}/delta_meta.json
+    # CHANGED: the shifted task1 base goal -- the collector's noise is centred on it
+    goal: repro_assets/goals/sim_realmedium_goal.pt   # REALMEDIUM: the real task's goal (64, 59, 25 deg)
+    # CHANGED: the goal outline is drawn into obs rgb, matching the training frames
+    # (convert --draw_goal). Without this the policy is goal-blind at eval time.
+    goal_overlay: true
+    pose_calib: repro_assets/mujoco_pose_calib.json
+    normalizer: repro_assets/action_normalizer.json
+    initial_hdf5: data/mujoco/pusht/val/episode_2.hdf5
+    initial_frame: 45
+    image_size: 128
+    frame_stride: 5
+    # NOT max_episode_steps: make_async already takes it as a named parameter, so passing it
+    # here too is "got multiple values". Episode termination is the multi_step wrapper's job
+    # anyway; the wrapper's own cap is only a safety net.
+    # CHANGED (2026-08-22): horizon 150 -> 250 for the centre-goal family. Its demos are
+    # LONGER than task1_noisy's (min 97, median 143, p75 170, max 224 over 50 episodes;
+    # 22/50 exceed 150) because the T starts 34 px out instead of 25. A 150-step cap
+    # would truncate 44% of the demonstrated behaviour -- exactly the failure mode that
+    # invalidated the previous campaign (docs/dice_rl_bugfix_report_zh.md, BUG-01).
+    # 250 covers the longest demo (224) with margin.
+    episode_cap: 450   # REALMEDIUM (demos up to 417 steps)
+    # CHANGED (2026-08-22): fixed 32-draw eval set for the centre-goal family (+-5px /
+    # +-15deg around the SAME nominal start the demos used, NO goal noise; dedicated seed
+    # => disjoint from every demo draw). reset() draws a random member; evaluators pass
+    # reset_idx to enumerate all 32 exactly once.
+    reset_set: repro_assets/reset_sets/sim_realmedium_test15.json   # REALMEDIUM: the 15 held-out real test start poses (the default eval set)
+  wrappers:
+    multi_step:
+      n_obs_steps: ${cond_steps}
+      n_action_steps: ${act_steps}
+      max_episode_steps: ${env.max_episode_steps}
+      reset_within_step: True
+
+shape_meta:
+  obs:
+    rgb:
+      shape: [128, 128, 3]          # CHANGED: 96 -> 128, the collected resolution
+    state:
+      shape: [4]                    # CHANGED: 2 -> 4
+  action:
+    shape: [4]                      # CHANGED: 2 -> 4
+
+wandb: null                         # CHANGED: theirs requires DPPO_WANDB_ENTITY
+
+train:
+  n_epochs: 3000                    # ROT180
+  batch_size: 256
+  learning_rate: 1e-4
+  weight_decay: 1e-6
+  lr_scheduler:
+    first_cycle_steps: 10000
+    warmup_steps: 100
+    min_lr: 1e-5
+  epoch_start_ema: 20
+  update_ema_freq: 10
+  # CHANGED: 200 -> 100. Their Fig 4 shows the LAST checkpoint is the wrong one to finetune
+  # from (later checkpoints trade GoodCov 0.185 -> 0.125 away for entropy reduction), so we
+  # need enough intermediate checkpoints to choose between.
+  save_model_freq: 100                # ROT180 (rot180: 20 demos, short epochs)
+  # ADDED: theirs has no such key -- val_freq is hardcoded to 100 in the agent. Read by our
+  # IWSFlowMatchingImgAgent.__init__; see the divergence note there.
+  #
+  # CHANGED (2026-08-22): 2000 -> effectively off. The in-loop rollout CANNOT report a
+  # success rate for this env, by construction:
+  #   train_flow_matching_img_agent.py:141  success = max_t(reward) >= best_reward_threshold_for_success (= 1)
+  #   env/pusht_assets.py:204               reward   = -||pos - goal|| / diag - (1 - cos dtheta) * w
+  # our reward is bounded ABOVE by 0.0 (exact pose match), so `>= 1` is unreachable and the
+  # printed rate is a hard 0.0000 for every policy. The real criterion (the box: pos<=4px & ang<=6deg) IS
+  # computed, at rl/dice/wrapper.py:243, but lands in info[] -- which this eval loop never
+  # reads. So the rollout is pure cost: measured 19.2 min per call here (4 workers x 24
+  # llvmpipe software-raster threads = ~19 of 24 cores saturated, because forked workers
+  # need MUJOCO_GL=osmesa), i.e. ~2.2 h of the 15k-epoch run spent printing a constant.
+  # Checkpoint selection happens offline instead: the ladder scores every state_*.pt on the
+  # fixed 32-draw eval set using info["success"].
+  val_freq: 100000000
+  render:
+    freq: 5
+    num: 4                        # CHANGED: 5 -> 4, must be <= env.n_envs (their assert)
+
+model:
+  _target_: model.flow_matching.flow_matching.FlowMatchingModel
+  network:
+    _target_: model.flow_matching.vision_resnet_mlp_flow_matching.VisionResNetFlowMatchingMLP
+    num_img: 1
+    spatial_emb: 32
+    time_dim: 32
+    dropout: 0.0
+    visual_feature_dim: 32
+    fused_feature_dim: 32
+    img_cond_steps: ${img_cond_steps}
+    cond_dim: ${eval:'${obs_dim} * ${cond_steps}'}
+    horizon_steps: ${horizon_steps}
+    action_dim: ${action_dim}
+    img_height: 128                 # CHANGED: 96 -> 128
+    img_width: 128                  # CHANGED
+    num_kp: 32
+    unet_base_channels: 128
+    unet_channel_mults: [1, 2, 2]
+    use_augmentation: true
+    crop_height: 112                # CHANGED: 84 -> 112, keeping their 0.875 crop ratio
+    crop_width: 112                 # CHANGED
+
+  horizon_steps: ${horizon_steps}
+  obs_dim: ${obs_dim}
+  action_dim: ${action_dim}
+  flow_steps: ${flow_steps}
+  cond_steps: ${cond_steps}
+  integration_method: 'euler'
+  schedule: 'linear'
+  t_sampling: 'uniform'
+  weight_method: 'none'
+  device: ${device}
+
+ema:
+  inv_gamma: 1.0
+  max_value: 0.9999
+  min_value: 0.0
+  power: 0.75
+  update_after_step: 0
+
+train_dataset:
+  _target_: agent.dataset.sequence.StitchedSequenceDataset
+  use_img: true
+  dataset_path: ${train_dataset_path}
+  horizon_steps: ${horizon_steps}
+  cond_steps: ${cond_steps}
+  img_cond_steps: ${img_cond_steps}
+  device: ${device}
+  max_n_episodes: 100               # CHANGED: 50 -> 100, we keep 66 at MPD <= 5px
+  use_6d_rot: false
+  abs_action: false
+  # REMOVED: their pusht config carries `state_dim_override`, but StitchedSequenceDataset
+  # does not accept it — another place their shipped PushT path is stale. Our states are
+  # already exactly obs_dim wide, so nothing to override.

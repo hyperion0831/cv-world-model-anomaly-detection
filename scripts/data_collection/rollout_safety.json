@@ -1,0 +1,17 @@
+{
+  "_doc": "Safety limits of the real-ALOHA PushT rollouts (rollout_safety.py). Arms: right = robot_sides[0], left = robot_sides[1]. Edit the numbers here or pass --safety <other json>.",
+  "box_world_m": {
+    "_doc": "Allowed gripper xy per arm, world metres. Every command (policy and HOME) is clipped into it; while an episode runs, an achieved gripper position more than box_trip_margin_m outside it is a safety stop. Default = the world model's [-1, 1] action range (the training data's range), i.e. no tighter than before -- tighten it to the table area you want.",
+    "right": {"x": [-0.140, 0.360], "y": [-0.230, 0.170]},
+    "left":  {"x": [-0.140, 0.360], "y": [-0.390, -0.052]}
+  },
+  "box_trip_margin_m": 0.03,
+  "joints": ["waist", "shoulder", "elbow", "forearm_roll", "wrist_angle", "wrist_rotate", "gripper"],
+  "current_limit_ma": {
+    "_doc": "Per joint |present current| (mA) that, held for current_trip_cycles consecutive 10 Hz cycles, is a safety stop. null = not checked (the gripper is current-limited and loaded whenever it is closed). Normal rollouts (2026-10-19): shoulder <= 1.13 A (holding the arm up), elbow <= 1.24 A, waist <= 1.0 A, forearm <= 0.86 A, wrist_angle <= 0.53 A, wrist_rotate <= 0.23 A; the 10-19 waist overload ran at 3-4.5 A for 5 s before the motor's own overload shut-off.",
+    "right": [2000, 2000, 2000, 1500, 1500, 800, null],
+    "left":  [2000, 2000, 2000, 1500, 1500, 800, null]
+  },
+  "current_trip_cycles": 3,
+  "current_hard_ma": 3000
+}

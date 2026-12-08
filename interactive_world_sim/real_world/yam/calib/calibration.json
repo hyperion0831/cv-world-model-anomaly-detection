@@ -1,0 +1,207 @@
+{
+ "board": {
+  "kind": "charuco",
+  "cols": 12,
+  "rows": 9,
+  "square": 0.03,
+  "marker": 0.021,
+  "aruco_dict": "DICT_5X5_250"
+ },
+ "world_T_cam": {
+  "317222070925": [
+   [
+    0.9999384428017013,
+    0.002181826519169079,
+    0.010878889665252297,
+    0.17565635793910866
+   ],
+   [
+    0.0042462638892591855,
+    0.8305846870286756,
+    -0.5568761504288539,
+    0.5061400656081436
+   ],
+   [
+    -0.010250846320731663,
+    0.5568880653295747,
+    0.8305242939512316,
+    -0.47493016939755306
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "stats": {
+  "scene_317222070925_reproj_px": 0.1804979447111255,
+  "handeye_right_method": "auto replay, opencv SHAH + LM refine, arm_type yam",
+  "handeye_right_n": 14,
+  "handeye_right_samples": "handeye_right_samples_20261118_222543.npz",
+  "handeye_right_heldout_gripper_pos_err_mean_mm": 15.2,
+  "handeye_right_heldout_gripper_pos_err_max_mm": 23.7,
+  "handeye_right_heldout_wrist_cam_rot_err_mean_deg": 6.8,
+  "handeye_right_quality": "COARSE: world_T_base ok to ~1.5 cm; ee_T_cam (wrist extrinsics) NOT reliable (~7 deg). Unexplained arm-side error, see STATUS.md",
+  "handeye_left_method": "hand guided, opencv SHAH + LM refine, arm_type yam",
+  "handeye_left_n": 15,
+  "handeye_left_samples": "handeye_left_samples_20261118_224548.npz",
+  "handeye_left_heldout_gripper_pos_err_mean_mm": 3.2,
+  "handeye_left_heldout_gripper_pos_err_max_mm": 5.7,
+  "handeye_left_heldout_wrist_cam_rot_err_mean_deg": 1.07,
+  "handeye_left_quality": "GOOD"
+ },
+ "history": [
+  {
+   "time": "2026-11-18T21:52:25",
+   "updated": [
+    "stats",
+    "world_T_cam"
+   ]
+  },
+  {
+   "time": "2026-11-18T22:10:31",
+   "updated": [
+    "ee_T_cam",
+    "stats",
+    "world_T_base"
+   ]
+  },
+  {
+   "time": "2026-11-18T22:19:40",
+   "updated": [
+    "removed handeye right (residuals 50 mm / 5.4 deg)"
+   ]
+  },
+  {
+   "time": "2026-11-18T22:36:56",
+   "updated": [
+    "ee_T_cam",
+    "stats",
+    "world_T_base"
+   ]
+  },
+  {
+   "time": "2026-11-18T22:46:27",
+   "updated": [
+    "ee_T_cam",
+    "stats",
+    "world_T_base"
+   ]
+  }
+ ],
+ "table": {
+  "board_thickness_m": 0.006,
+  "table_z_world_m": 0.006,
+  "note": "World frame = top surface of the ChArUco board, +z points down into the table (camera sits at negative z). The table surface is 6 mm below the board top, i.e. world z = +0.006."
+ },
+ "world_T_base": {
+  "right": [
+   [
+    0.01759693464533219,
+    -0.9998389552187942,
+    -0.003522998449822171,
+    -0.15373168645075552
+   ],
+   [
+    -0.9998203058166798,
+    -0.017621233151075773,
+    0.006989150082500597,
+    0.461249561374558
+   ],
+   [
+    -0.007050104093429943,
+    0.0033993777702647126,
+    -0.9999693696624143,
+    -0.041661148813509845
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "left": [
+   [
+    -0.019038468082520094,
+    -0.9997059350153626,
+    -0.01501932848467636,
+    0.4867104963720745
+   ],
+   [
+    -0.9998099768673593,
+    0.01909909004525288,
+    -0.0039031930433889436,
+    0.45258629856102695
+   ],
+   [
+    0.0041889007581346685,
+    0.014942163648651065,
+    -0.999879585178103,
+    -0.00023740804771172963
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "ee_T_cam": {
+  "right": [
+   [
+    0.013653453815816674,
+    0.9421626812349118,
+    0.33487768705475324,
+    -0.0856276990372422
+   ],
+   [
+    -0.9998478612361177,
+    0.01650009188063234,
+    -0.005656973527587789,
+    -0.010552126001349508
+   ],
+   [
+    -0.010855301951604057,
+    -0.3347495019505967,
+    0.9422446250116616,
+    -0.0616024844251479
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "left": [
+   [
+    0.035023151069035474,
+    0.8810795017624842,
+    0.4716696836379969,
+    -0.06688835512490492
+   ],
+   [
+    -0.9992607014071053,
+    0.0383614660954536,
+    0.0025393980364231683,
+    -0.005241484395869698
+   ],
+   [
+    -0.015856529020424004,
+    -0.4714099166256263,
+    0.8817716603488935,
+    -0.061155680299612436
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ }
+}

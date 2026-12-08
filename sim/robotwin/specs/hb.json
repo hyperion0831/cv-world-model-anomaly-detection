@@ -1,0 +1,80 @@
+{
+ "made_by": "python -m sim.robotwin.build_assets specs hb",
+ "date": "2026-11-13",
+ "task": "hb",
+ "robotwin_task": "handover_block",
+ "arms": [
+  "left",
+  "right"
+ ],
+ "state_dim": 8,
+ "action_dim": 8,
+ "cmd_dim": 8,
+ "max_steps": 800,
+ "state_layout": "[xL yL zL gL xR yR zR gR]: ACHIEVED link6 world position of each arm + COMMANDED gripper (1 open, 0 closed)",
+ "cmd_layout": "[xL yL zL gL xR yR zR gR]: link6 target position (world, m) + gripper target; orientation locked (lock)",
+ "action_layout": "[xL yL zL gL xR yR zR gR] normalised with the affine",
+ "lock": "home: each arm's achieved link6 orientation right after setup (hb collectors: hbcollect*.run_episode)",
+ "success": "RoboTwin handover_block.check_success (block functional point 0 within 3 cm xy / 1 cm z of the pad's top, right gripper open), ANY physics substep",
+ "box_lo": [
+  -0.45,
+  -0.34,
+  0.8,
+  0.0,
+  -0.12,
+  -0.34,
+  0.781,
+  0.0
+ ],
+ "box_hi": [
+  0.04,
+  0.16,
+  1.16,
+  1.0,
+  0.45,
+  0.17,
+  1.11,
+  1.0
+ ],
+ "affine_scale": [
+  4.081632653061225,
+  4.0,
+  5.555555555555557,
+  2.0,
+  3.508771929824561,
+  3.9215686274509802,
+  6.079027355623099,
+  2.0
+ ],
+ "affine_offset": [
+  0.8367346938775511,
+  0.36000000000000004,
+  -5.444444444444446,
+  -1.0,
+  -0.5789473684210525,
+  0.33333333333333337,
+  -5.74772036474164,
+  -1.0
+ ],
+ "box_rule": "per dim [p0.1, p99.9] of act8 over the 442413 frames of the hb Robometer FT episodes, rounded outward to 1 cm, intersected with hb_sim.WS; grippers [0, 1]",
+ "data_p0_1": [
+  -0.44874221086502075,
+  -0.33358412981033325,
+  0.8083938319683075,
+  0.0,
+  -0.11869457325339318,
+  -0.3300439417362213,
+  0.7827795042991638,
+  0.0
+ ],
+ "data_p99_9": [
+  0.03204652637243312,
+  0.15773677605390576,
+  1.1511104097366336,
+  1.0,
+  0.4496392934322362,
+  0.16989883112907472,
+  1.1099858670234701,
+  1.0
+ ]
+}

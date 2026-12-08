@@ -1,0 +1,206 @@
+{
+ "rule": "start_id 0-19 (set train) = the 20 demo starts of starts_top20.json = the RL's training starts; start_id 20-24 (set eval, u0-u4) = 5 starts no demo used (rope almost fully above the clamps). episode = the dataset's episode id, index = its position in the split's cache.",
+ "data": "data/yam/rope_v2_iws",
+ "starts": [
+  {
+   "start_id": 0,
+   "name": "00",
+   "episode": 0,
+   "split": "train",
+   "index": 0,
+   "set": "train"
+  },
+  {
+   "start_id": 1,
+   "name": "01",
+   "episode": 5,
+   "split": "train",
+   "index": 5,
+   "set": "train"
+  },
+  {
+   "start_id": 2,
+   "name": "02",
+   "episode": 18,
+   "split": "train",
+   "index": 18,
+   "set": "train"
+  },
+  {
+   "start_id": 3,
+   "name": "03",
+   "episode": 43,
+   "split": "train",
+   "index": 41,
+   "set": "train"
+  },
+  {
+   "start_id": 4,
+   "name": "04",
+   "episode": 52,
+   "split": "train",
+   "index": 48,
+   "set": "train"
+  },
+  {
+   "start_id": 5,
+   "name": "05",
+   "episode": 68,
+   "split": "train",
+   "index": 64,
+   "set": "train"
+  },
+  {
+   "start_id": 6,
+   "name": "06",
+   "episode": 74,
+   "split": "val",
+   "index": 5,
+   "set": "train"
+  },
+  {
+   "start_id": 7,
+   "name": "07",
+   "episode": 76,
+   "split": "train",
+   "index": 70,
+   "set": "train"
+  },
+  {
+   "start_id": 8,
+   "name": "08",
+   "episode": 77,
+   "split": "train",
+   "index": 71,
+   "set": "train"
+  },
+  {
+   "start_id": 9,
+   "name": "09",
+   "episode": 79,
+   "split": "train",
+   "index": 73,
+   "set": "train"
+  },
+  {
+   "start_id": 10,
+   "name": "10",
+   "episode": 81,
+   "split": "train",
+   "index": 75,
+   "set": "train"
+  },
+  {
+   "start_id": 11,
+   "name": "11",
+   "episode": 86,
+   "split": "train",
+   "index": 80,
+   "set": "train"
+  },
+  {
+   "start_id": 12,
+   "name": "12",
+   "episode": 90,
+   "split": "train",
+   "index": 84,
+   "set": "train"
+  },
+  {
+   "start_id": 13,
+   "name": "13",
+   "episode": 92,
+   "split": "train",
+   "index": 86,
+   "set": "train"
+  },
+  {
+   "start_id": 14,
+   "name": "14",
+   "episode": 93,
+   "split": "train",
+   "index": 87,
+   "set": "train"
+  },
+  {
+   "start_id": 15,
+   "name": "15",
+   "episode": 96,
+   "split": "train",
+   "index": 90,
+   "set": "train"
+  },
+  {
+   "start_id": 16,
+   "name": "16",
+   "episode": 97,
+   "split": "train",
+   "index": 91,
+   "set": "train"
+  },
+  {
+   "start_id": 17,
+   "name": "17",
+   "episode": 98,
+   "split": "val",
+   "index": 6,
+   "set": "train"
+  },
+  {
+   "start_id": 18,
+   "name": "18",
+   "episode": 100,
+   "split": "train",
+   "index": 92,
+   "set": "train"
+  },
+  {
+   "start_id": 19,
+   "name": "19",
+   "episode": 264,
+   "split": "train",
+   "index": 244,
+   "set": "train"
+  },
+  {
+   "start_id": 20,
+   "name": "u0",
+   "episode": 75,
+   "split": "train",
+   "index": 69,
+   "set": "eval"
+  },
+  {
+   "start_id": 21,
+   "name": "u1",
+   "episode": 84,
+   "split": "train",
+   "index": 78,
+   "set": "eval"
+  },
+  {
+   "start_id": 22,
+   "name": "u2",
+   "episode": 94,
+   "split": "train",
+   "index": 88,
+   "set": "eval"
+  },
+  {
+   "start_id": 23,
+   "name": "u3",
+   "episode": 83,
+   "split": "train",
+   "index": 77,
+   "set": "eval"
+  },
+  {
+   "start_id": 24,
+   "name": "u4",
+   "episode": 192,
+   "split": "train",
+   "index": 178,
+   "set": "eval"
+  }
+ ]
+}

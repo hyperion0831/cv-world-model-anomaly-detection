@@ -1,0 +1,80 @@
+{
+ "made_by": "python -m sim.robotwin.build_assets specs lp",
+ "date": "2026-11-13",
+ "task": "lp",
+ "robotwin_task": "lift_pot",
+ "arms": [
+  "left",
+  "right"
+ ],
+ "state_dim": 8,
+ "action_dim": 8,
+ "cmd_dim": 8,
+ "max_steps": 600,
+ "state_layout": "[xL yL zL gL xR yR zR gR]: ACHIEVED link6 world position of each arm + COMMANDED gripper (1 open, 0 closed)",
+ "cmd_layout": "[xL yL zL gL xR yR zR gR]: link6 target position (world, m) + gripper target; orientation locked (lock)",
+ "action_layout": "[xL yL zL gL xR yR zR gR] normalised with the affine",
+ "lock": "top_down: lp_sim.grip_quat(0.0) for both arms (fingers close along world x), reached by the start's pre-roll",
+ "success": "RoboTwin lift_pot.check_success (pot z > 0.82, both TCPs within 3 cm of their handle, pot up-axis dot > 0.8), ANY physics substep",
+ "box_lo": [
+  -0.55,
+  -0.45,
+  0.90157,
+  0.0,
+  -0.1,
+  -0.45,
+  0.90157,
+  0.0
+ ],
+ "box_hi": [
+  0.1,
+  0.02,
+  1.21,
+  1.0,
+  0.49,
+  0.01,
+  1.2,
+  1.0
+ ],
+ "affine_scale": [
+  3.0769230769230766,
+  4.25531914893617,
+  6.4844535226793765,
+  2.0,
+  3.3898305084745766,
+  4.3478260869565215,
+  6.701739101296787,
+  2.0
+ ],
+ "affine_offset": [
+  0.6923076923076924,
+  0.9148936170212765,
+  -6.846188762442045,
+  -1.0,
+  -0.6610169491525424,
+  0.9565217391304347,
+  -7.042086921556144,
+  -1.0
+ ],
+ "box_rule": "per dim [p0.1, p99.9] of act8 over the 176290 frames of the lp Robometer FT episodes, rounded outward to 1 cm, intersected with lp_sim.WS; grippers [0, 1]",
+ "data_p0_1": [
+  -0.5500070452690125,
+  -0.44997191429138184,
+  0.9016080498695374,
+  0.0,
+  -0.10004986077547073,
+  -0.45003797605633733,
+  0.9015694301724434,
+  0.0
+ ],
+ "data_p99_9": [
+  0.0998561903834343,
+  0.012317449679598436,
+  1.2021854119300843,
+  1.0,
+  0.48511541044712075,
+  6.499473989301846e-05,
+  1.1908134603500367,
+  1.0
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "task": "yam_rope",
+ "source": "/home/yiru/Documents/interactive_world_sim/data/wm_demos/yam_rope_bc20_top",
+ "n_episodes": 20,
+ "total_steps": 2398,
+ "obs_dim": 6,
+ "action_dim": 6,
+ "image_shape_chw": [
+  3,
+  128,
+  128
+ ],
+ "T_p10_p50_p90": [
+  85.0,
+  121.5,
+  153.1
+ ],
+ "action_range": [
+  -0.5000028610229492,
+  0.5000025033950806
+ ],
+ "state_range": [
+  -1.0,
+  1.0
+ ],
+ "wm_ckpt": "/home/yiru/Documents/interactive_world_sim/outputs/yam_rope_v2_wm_20261127/s3_run/checkpoints/epoch=5-step=20000.ckpt",
+ "wm_ckpt_md5": "5a0123b31951183dbf9b7310fc0285bd",
+ "affine": {
+  "scale": [
+   6.633948916068739,
+   9.899414312489753,
+   19.159004832503893,
+   6.6197232122513245,
+   9.597232879648603,
+   19.268710709170573
+  ],
+  "offset": [
+   -1.6586757000198151,
+   -1.2304265536459038,
+   -0.9688097466438783,
+   -1.7213672916283744,
+   1.1455877324916237,
+   -0.9953747746982281
+  ],
+  "rule": "normalised = raw_m * scale + offset"
+ },
+ "alignment": "obs[k] = (frame[8+k], pose[8+k]); target = pose[9+k]",
+ "normalization": "identity",
+ "episodes": [
+  {
+   "hdf5": "start00_v0.hdf5",
+   "start": 0,
+   "episode": 0,
+   "T": 133,
+   "max_step_mm": 5.0,
+   "still_steps": 4
+  },
+  {
+   "hdf5": "start01_v0.hdf5",
+   "start": 1,
+   "episode": 5,
+   "T": 122,
+   "max_step_mm": 5.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start02_v0.hdf5",
+   "start": 2,
+   "episode": 18,
+   "T": 154,
+   "max_step_mm": 5.0,
+   "still_steps": 5
+  },
+  {
+   "hdf5": "start03_v0.hdf5",
+   "start": 3,
+   "episode": 43,
+   "T": 120,
+   "max_step_mm": 5.0,
+   "still_steps": 8
+  },
+  {
+   "hdf5": "start04_v0.hdf5",
+   "start": 4,
+   "episode": 52,
+   "T": 90,
+   "max_step_mm": 5.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start05_v0.hdf5",
+   "start": 5,
+   "episode": 68,
+   "T": 108,
+   "max_step_mm": 5.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start06_v0.hdf5",
+   "start": 6,
+   "episode": 74,
+   "T": 102,
+   "max_step_mm": 5.0,
+   "still_steps": 5
+  },
+  {
+   "hdf5": "start07_v0.hdf5",
+   "start": 7,
+   "episode": 76,
+   "T": 98,
+   "max_step_mm": 5.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start08_v0.hdf5",
+   "start": 8,
+   "episode": 77,
+   "T": 85,
+   "max_step_mm": 5.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start09_v0.hdf5",
+   "start": 9,
+   "episode": 79,
+   "T": 69,
+   "max_step_mm": 5.0,
+   "still_steps": 3
+  },
+  {
+   "hdf5": "start10_v0.hdf5",
+   "start": 10,
+   "episode": 81,
+   "T": 85,
+   "max_step_mm": 5.0,
+   "still_steps": 1
+  },
+  {
+   "hdf5": "start11_v0.hdf5",
+   "start": 11,
+   "episode": 86,
+   "T": 124,
+   "max_step_mm": 5.0,
+   "still_steps": 1
+  },
+  {
+   "hdf5": "start12_v0.hdf5",
+   "start": 12,
+   "episode": 90,
+   "T": 172,
+   "max_step_mm": 5.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start13_v0.hdf5",
+   "start": 13,
+   "episode": 92,
+   "T": 124,
+   "max_step_mm": 5.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start14_v0.hdf5",
+   "start": 14,
+   "episode": 93,
+   "T": 144,
+   "max_step_mm": 5.0,
+   "still_steps": 6
+  },
+  {
+   "hdf5": "start15_v0.hdf5",
+   "start": 15,
+   "episode": 96,
+   "T": 137,
+   "max_step_mm": 4.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start16_v0.hdf5",
+   "start": 16,
+   "episode": 97,
+   "T": 143,
+   "max_step_mm": 4.0,
+   "still_steps": 1
+  },
+  {
+   "hdf5": "start17_v0.hdf5",
+   "start": 17,
+   "episode": 98,
+   "T": 121,
+   "max_step_mm": 4.0,
+   "still_steps": 1
+  },
+  {
+   "hdf5": "start18_v0.hdf5",
+   "start": 18,
+   "episode": 100,
+   "T": 114,
+   "max_step_mm": 4.0,
+   "still_steps": 0
+  },
+  {
+   "hdf5": "start19_v0.hdf5",
+   "start": 19,
+   "episode": 264,
+   "T": 153,
+   "max_step_mm": 4.0,
+   "still_steps": 0
+  }
+ ]
+}

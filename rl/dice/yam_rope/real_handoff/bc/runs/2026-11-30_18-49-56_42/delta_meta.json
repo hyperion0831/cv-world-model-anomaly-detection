@@ -1,0 +1,84 @@
+{
+ "kind": "delta",
+ "dims": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "scale": [
+  0.0663394891606874,
+  0.09899414312489753,
+  0.19159004832503893,
+  0.06619723212251324,
+  0.09597232879648603,
+  0.19268710709170575
+ ],
+ "clip": 1.0,
+ "task": "yam_rope",
+ "units": {
+  "pos_mm": 10.0
+ },
+ "source": "/home/yiru/Documents/interactive_world_sim/data/wm_demos/yam_rope_bc20_top",
+ "reference": "the row's own state in the action's layout (the pose the env reports when the action is applied)",
+ "stats": {
+  "rows": 2398,
+  "rows_clipped": 0,
+  "share_clipped": 0.0,
+  "abs_increment_before_clip": {
+   "0": [
+    0.0,
+    0.4,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "1": [
+    0.0,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "2": [
+    0.0,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "3": [
+    0.0,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "4": [
+    0.0,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "5": [
+    0.0,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "percentiles": [
+   50,
+   90,
+   99,
+   99.9,
+   100
+  ],
+  "round_trip_max_error": 1.3877787807814457e-17,
+  "demos": 20
+ }
+}

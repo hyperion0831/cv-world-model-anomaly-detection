@@ -1,0 +1,3 @@
+{"what": "blind eye labels of the increment-action no-EBM 14k rollouts (30 up11 train starts), by Claude 2026-12-06 from blind_*.jpg (no step numbers, shuffled), before any detector score was read; E index -> outputs/diagnostics/ood_real_20261206/blind_order.json",
+ "squeeze": [0, 1, 3, 4, 9, 12, 15, 16, 20, 22, 23, 26], "broken_other": [8, 17], "ambiguous": [6, 21],
+ "intact": [2, 5, 7, 10, 11, 13, 14, 18, 19, 24, 25, 27, 28, 29]}

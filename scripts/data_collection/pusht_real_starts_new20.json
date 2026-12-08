@@ -1,0 +1,296 @@
+{
+ "home_m": [
+  0.13613009452819824,
+  0.16999998688697815,
+  0.12502165138721466,
+  -0.38999998569488525
+ ],
+ "goal": "outputs/diagnostics/bc_tasks_20261006/ours_medium_goal.pt",
+ "source": "20 NEW start poses for real-robot evaluation (2026-10-09, user: \u65b0\u768420\u4e2a\u8d77\u70b9bank, noise within the BC starts' range, different starts). Reference = the 20 starts of the demos re-collected in pusht_real (outputs/diagnostics/v2s_rl_20261008/bank_ours_medium_v2s_teleop20/manifest.json, T_start).",
+ "recipe": {
+  "rng": "numpy.random.default_rng",
+  "seed": 20261009,
+  "order": "per candidate: u = lo + (hi - lo) * rng.random(3) -> (cx, cy, dtheta)",
+  "theta": "T_start[2] = wrap(-155 + dtheta), wrap to [-180, 180)",
+  "range_lo": [
+   51.876,
+   73.446,
+   -27.023
+  ],
+  "range_hi": [
+   66.914,
+   89.672,
+   15.714
+  ],
+  "range_axes": [
+   "cx px (128-px image)",
+   "cy px",
+   "theta - (-155) deg"
+  ],
+  "reject": "a candidate within 4.0 px AND 6.0 deg (the box success criterion) of any demo start or of an earlier new start",
+  "candidates_drawn": 60
+ },
+ "note": "Same format as outputs/deploy/pusht_medium_bc_v1/starts.json (home_m + draws[].T_start = (cx, cy, theta_deg) in the 128-px policy image); place the real T on the green outline. Not from recordings, so no hdf5 / t.",
+ "draws": [
+  {
+   "draw": 0,
+   "T_start": [
+    58.988,
+    80.167,
+    -155.639
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 8,
+    "pos_px": 5.54,
+    "ang_deg": 0.5
+   }
+  },
+  {
+   "draw": 1,
+   "T_start": [
+    55.023,
+    88.896,
+    -164.653
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 18,
+    "pos_px": 4.29,
+    "ang_deg": 0.33
+   }
+  },
+  {
+   "draw": 2,
+   "T_start": [
+    66.279,
+    84.763,
+    -142.232
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 2,
+    "pos_px": 4.29,
+    "ang_deg": 2.95
+   }
+  },
+  {
+   "draw": 3,
+   "T_start": [
+    62.201,
+    82.765,
+    -167.765
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 19,
+    "pos_px": 6.05,
+    "ang_deg": 4.22
+   }
+  },
+  {
+   "draw": 4,
+   "T_start": [
+    66.623,
+    88.962,
+    -178.081
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 10,
+    "pos_px": 4.8,
+    "ang_deg": 0.22
+   }
+  },
+  {
+   "draw": 5,
+   "T_start": [
+    57.685,
+    76.089,
+    -167.667
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 12,
+    "pos_px": 3.63,
+    "ang_deg": 11.61
+   }
+  },
+  {
+   "draw": 6,
+   "T_start": [
+    66.734,
+    85.522,
+    -165.177
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 19,
+    "pos_px": 4.81,
+    "ang_deg": 1.63
+   }
+  },
+  {
+   "draw": 7,
+   "T_start": [
+    58.49,
+    73.576,
+    -143.886
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 0,
+    "pos_px": 4.98,
+    "ang_deg": 3.8
+   }
+  },
+  {
+   "draw": 8,
+   "T_start": [
+    56.362,
+    82.687,
+    -144.389
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 6,
+    "pos_px": 3.44,
+    "ang_deg": 8.45
+   }
+  },
+  {
+   "draw": 9,
+   "T_start": [
+    52.07,
+    75.163,
+    -178.778
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 12,
+    "pos_px": 8.16,
+    "ang_deg": 0.5
+   }
+  },
+  {
+   "draw": 10,
+   "T_start": [
+    54.33,
+    86.167,
+    -158.59
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 4,
+    "pos_px": 1.68,
+    "ang_deg": 7.53
+   }
+  },
+  {
+   "draw": 11,
+   "T_start": [
+    63.045,
+    81.563,
+    -160.198
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 5,
+    "pos_px": 5.1,
+    "ang_deg": 3.43
+   }
+  },
+  {
+   "draw": 12,
+   "T_start": [
+    60.237,
+    86.846,
+    -147.224
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 2,
+    "pos_px": 2.95,
+    "ang_deg": 7.94
+   }
+  },
+  {
+   "draw": 13,
+   "T_start": [
+    52.902,
+    88.21,
+    -140.496
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 4,
+    "pos_px": 1.2,
+    "ang_deg": 10.56
+   }
+  },
+  {
+   "draw": 14,
+   "T_start": [
+    61.533,
+    78.281,
+    -140.776
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 9,
+    "pos_px": 1.7,
+    "ang_deg": 8.09
+   }
+  },
+  {
+   "draw": 15,
+   "T_start": [
+    64.463,
+    74.955,
+    -166.051
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 11,
+    "pos_px": 1.57,
+    "ang_deg": 11.95
+   }
+  },
+  {
+   "draw": 16,
+   "T_start": [
+    66.375,
+    80.921,
+    -178.338
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 16,
+    "pos_px": 4.27,
+    "ang_deg": 0.32
+   }
+  },
+  {
+   "draw": 17,
+   "T_start": [
+    58.952,
+    74.321,
+    -161.493
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 8,
+    "pos_px": 5.8,
+    "ang_deg": 6.36
+   }
+  },
+  {
+   "draw": 18,
+   "T_start": [
+    61.191,
+    81.358,
+    -147.2
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 9,
+    "pos_px": 4.65,
+    "ang_deg": 1.67
+   }
+  },
+  {
+   "draw": 19,
+   "T_start": [
+    56.112,
+    81.182,
+    -165.248
+   ],
+   "nearest_demo_start": {
+    "demo_draw": 18,
+    "pos_px": 6.4,
+    "ang_deg": 0.26
+   }
+  }
+ ]
+}

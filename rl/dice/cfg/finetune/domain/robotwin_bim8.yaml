@@ -1,0 +1,19 @@
+# @package _global_
+# CHANGED (ADDED 2026-11-26): the RoboTwin two-arm (bim8) world-model domain -- lift_pot (rl/dice/robotwin_bim8_wm_wrapper.py). The 8-d
+# [xL yL zL gL xR yR zR gR] policy in the simulator line's affine (env.specific.policy_spec), the bim8 WM env id, no estimator.
+# A task selects this domain in its own defaults list (task/lp.yaml: `- /domain: robotwin_bim8`).
+domain_name: robotwin_bim8
+obs_dim: 8
+action_dim: 8
+noise_dim: 32                        # = horizon_steps * action_dim (stored, not used), as domain/robotwin.yaml
+env:
+  name: robotwin-bim8-wm-v0
+  specific:
+    image_size: 128
+    episode_cap: ${env.max_episode_steps}
+# the RoboTwin simulator the local controller runs in a child process (rl/dice/local_ctrl.py RobotwinBimArm), as domain/robotwin.yaml;
+# saved in the run's cfg
+robotwin_sim:
+  python: ${oc.env:ROBOTWIN_SIM_PYTHON,/home/yiru/Downloads/yes/envs/robotwin_sim/bin/python}
+  repo: ${repo}
+  root: ${oc.env:ROBOTWIN_ROOT,/mnt/slow/robotwin_local/RoboTwin}

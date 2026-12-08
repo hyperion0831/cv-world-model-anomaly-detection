@@ -1,0 +1,10 @@
+# Camera/robot extrinsics are per-workstation calibration output and are not
+# tracked — EXCEPT the two ALOHA base-frame constants, which are 256 B each and
+# are inputs, not results (whitelisted in .pre-commit-config.yaml:8-9).
+#
+# `*_extrinsics/*` (the children), not `*_extrinsics/` (the directory): git
+# never descends into an excluded directory, so the `!` below would be
+# unreachable. A nested .gitignore also overrides the root one for these paths,
+# which is why the carve-out has to live here rather than in /.gitignore.
+*_extrinsics/*
+!*_extrinsics/*.npy

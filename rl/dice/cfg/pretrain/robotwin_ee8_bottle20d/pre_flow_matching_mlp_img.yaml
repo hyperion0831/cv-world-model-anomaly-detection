@@ -1,0 +1,185 @@
+# CHANGED (2026-09-15, user: "进一步缩减到 20 条轨迹"): copy of ../robotwin_ee8_bottle50 with env_name / selection /
+# logdir renamed; demos = the first 20 farthest-point picks (a subset of robotwin_bottle30_diverse),
+# data/dice/robotwin_bottle20_diverse.
+# === REFERENCE ===
+#   external/dice-rl/cfg/robomimic/pretrain/pusht/pre_flow_matching_mlp_img.yaml
+#
+# Copied from that file and re-dimensioned. Read the two side by side: every line that
+# differs is marked CHANGED with the reason. Everything unmarked is upstream verbatim,
+# including the whole model / ema / train blocks -- the point of this integration is that
+# the method is theirs and only the task is ours.
+#
+# CHANGED (2026-09-15, this family): RoboTwin adjust_bottle, single left arm, 8-d EE pose
+# action [x y z qw qx qy qz grip] (user: "选取 50 条 expert traj 来 train 一个 BC，瓶子
+# starting point 比较接近"). Copied from ../iws_pusht_real_centre1/pre_flow_matching_mlp_img.yaml;
+# every differing line is marked CHANGED (2026-09-15). Demos = 50 plain_success RoboTwin
+# expert episodes with the tightest bottle-start cluster, converted with
+# rl/dice/convert_robotwin.py (frames from the WM training cache, poses in the ee8 world
+# model's own action affine). There is no simulator and no reward in this domain: the env is
+# the RoboTwin WM env id, built in-process with load_wm=false (spaces only; the pretrain
+# agent constructs its venv unconditionally and never rolls it out -- val_freq), so this job
+# needs neither the world model checkpoint nor a GPU-resident env and runs unchanged on Delta.
+# Rollouts are scored offline in the WM (rl/dice/robotwin_wm_wrapper.py with load_wm=true).
+
+defaults:
+  - _self_
+hydra:
+  run:
+    dir: ${logdir}
+
+# CHANGED: points at rl/dice/agents.py rather than their class directly. That module's
+# import registers our env wrapper into their wrapper_dict, which has to happen before
+# PreTrainAgent.__init__ calls make_async. The subclass adds no behaviour.
+_target_: rl.dice.agents.IWSFlowMatchingImgAgent
+
+name: ${env_name}_pre_flow_matching_mlp_img_ta${horizon_steps}_td${flow_steps}
+# CHANGED (2026-09-15): own tree; IWS_DICE_LOGDIR overrides the root so the same cfg runs on
+# Delta (no /home/yiru there). One subdir per run (timestamp_seed); full cfg in .hydra/.
+logdir: ${oc.env:IWS_DICE_LOGDIR,${oc.env:IWS_REPO,/home/yiru/Documents/iws_dice}/output/robotwinckpt/bottle20d}/${now:%Y-%m-%d}_${now:%H-%M-%S}_${seed}
+
+# CHANGED: our converted dataset. Written by `python -m rl.dice.convert_robotwin`.
+train_dataset_path: ${oc.env:IWS_DICE_DATA_DIR}/train.npz
+normalization_path: ${oc.env:IWS_DICE_DATA_DIR}/normalization.npz
+
+seed: 42
+device: cuda:0
+env_name: robotwin_ee8_bottle20d     # CHANGED (2026-09-15)
+obs_dim: 8                          # CHANGED (2026-09-15): the previous EE pose (theirs: 2, agent position)
+action_dim: 8                       # CHANGED (2026-09-15): absolute EE pose target (theirs: 2)
+flow_steps: 10
+horizon_steps: 4
+cond_steps: 1
+img_cond_steps: 1
+act_steps: 4
+
+env:
+  # CHANGED (2026-09-14): 4 -> 1. One in-process env, constructed and never rolled out
+  # (val_freq below). CHANGED (2026-09-15): built with load_wm=false, so it holds no GPU memory.
+  n_envs: 1
+  # CHANGED: their `env_type: pusht` branch is unusable here -- its dummy env hardcodes
+  # state (2,) and rgb (96,96,3), and AsyncVectorEnv sizes shared memory from it. The
+  # generic branch derives the spaces from shape_meta/obs_dim/action_dim instead, so we
+  # leave env_type unset and register the wrapper as a gym id (rl/dice/register.py).
+  name: robotwin-ee8-wm-v0          # CHANGED (2026-09-15): the RoboTwin WM env; rl/dice/agents.py makes it a sync venv
+  best_reward_threshold_for_success: 1
+  max_episode_steps: 100            # CHANGED (2026-09-15): expert episodes are 78-107 frames (p50 82) at 10 Hz
+  reset_at_iteration: False
+  save_video: False
+  use_image_obs: true
+  # CHANGED: the env IS our wrapper now (gym id above), so its constructor args go through
+  # `specific`, which make_async forwards to gym.make as **kwargs. Only multi_step remains
+  # a wrapper.
+  specific:
+    # CHANGED (2026-09-15): the RoboTwin stack. Paths are repo-relative (resolved by the
+    # wrapper) and are NOT touched while load_wm is false -- the checkpoint and cache only
+    # have to exist where rollouts are scored.
+    # CHANGED (2026-10-17): the single adjust_bottle WM (was ee8/adjust_bottle_default/wm_nm164k.ckpt + ee8/stage2_ee8_150k_wrap)
+    wm_ckpt: outputs/robotwin_wm/ee8_slow_s20260924/adjust_bottle_default/adjust_bottle_wm.ckpt
+    run_cfg: outputs/robotwin_wm/ee8_slow_s20260924/stage2_130k_wrap
+    # CHANGED (2026-09-27): data_dir / selection deleted -- resets come from a start bank (env/start_bank.py
+    # from-robotwin-selection) and this venv, built with load_wm: false, never resets anyway
+    load_wm: false
+    image_size: 128
+    # NOT max_episode_steps: make_async already takes it as a named parameter, so passing it
+    # here too is "got multiple values". Episode termination is the multi_step wrapper's job
+    # anyway; the wrapper's own cap is only a safety net.
+    episode_cap: 100
+  wrappers:
+    multi_step:
+      n_obs_steps: ${cond_steps}
+      n_action_steps: ${act_steps}
+      max_episode_steps: ${env.max_episode_steps}
+      reset_within_step: True
+
+shape_meta:
+  obs:
+    rgb:
+      shape: [128, 128, 3]          # CHANGED: 96 -> 128, the collected resolution
+    state:
+      shape: [8]                    # CHANGED (2026-09-15): 2 -> 8
+  action:
+    shape: [8]                      # CHANGED (2026-09-15): 2 -> 8
+
+wandb: null                         # CHANGED: theirs requires DPPO_WANDB_ENTITY
+
+train:
+  n_epochs: 5000                    # CHANGED: first training tranche (user: 5k first)
+  batch_size: 256
+  learning_rate: 1e-4
+  weight_decay: 1e-6
+  lr_scheduler:
+    first_cycle_steps: 10000
+    warmup_steps: 100
+    min_lr: 1e-5
+  epoch_start_ema: 20
+  update_ema_freq: 10
+  # CHANGED: 200 -> 100. Their Fig 4 shows the LAST checkpoint is the wrong one to finetune
+  # from (later checkpoints trade GoodCov 0.185 -> 0.125 away for entropy reduction), so we
+  # need enough intermediate checkpoints to choose between.
+  save_model_freq: 100
+  # ADDED: theirs has no such key -- val_freq is hardcoded to 100 in the agent. Read by our
+  # IWSFlowMatchingImgAgent.__init__; see the divergence note there.
+  #
+  # CHANGED (2026-09-15): effectively off. This env has no reward at all (RoboTwin has no CV
+  # labeler), so the in-loop rollout could only ever print 0.0000; and the env is built with
+  # load_wm=false, so it cannot be stepped. Checkpoint selection happens offline instead.
+  val_freq: 100000000
+  render:
+    freq: 5
+    num: 1                        # CHANGED (2026-09-14): must be <= env.n_envs (= 1)
+
+model:
+  _target_: model.flow_matching.flow_matching.FlowMatchingModel
+  network:
+    _target_: model.flow_matching.vision_resnet_mlp_flow_matching.VisionResNetFlowMatchingMLP
+    num_img: 1
+    spatial_emb: 32
+    time_dim: 32
+    dropout: 0.0
+    visual_feature_dim: 32
+    fused_feature_dim: 32
+    img_cond_steps: ${img_cond_steps}
+    cond_dim: ${eval:'${obs_dim} * ${cond_steps}'}
+    horizon_steps: ${horizon_steps}
+    action_dim: ${action_dim}
+    img_height: 128                 # CHANGED: 96 -> 128
+    img_width: 128                  # CHANGED
+    num_kp: 32
+    unet_base_channels: 128
+    unet_channel_mults: [1, 2, 2]
+    use_augmentation: true
+    crop_height: 112                # CHANGED: 84 -> 112, keeping their 0.875 crop ratio
+    crop_width: 112                 # CHANGED
+
+  horizon_steps: ${horizon_steps}
+  obs_dim: ${obs_dim}
+  action_dim: ${action_dim}
+  flow_steps: ${flow_steps}
+  cond_steps: ${cond_steps}
+  integration_method: 'euler'
+  schedule: 'linear'
+  t_sampling: 'uniform'
+  weight_method: 'none'
+  device: ${device}
+
+ema:
+  inv_gamma: 1.0
+  max_value: 0.9999
+  min_value: 0.0
+  power: 0.75
+  update_after_step: 0
+
+train_dataset:
+  _target_: agent.dataset.sequence.StitchedSequenceDataset
+  use_img: true
+  dataset_path: ${train_dataset_path}
+  horizon_steps: ${horizon_steps}
+  cond_steps: ${cond_steps}
+  img_cond_steps: ${img_cond_steps}
+  device: ${device}
+  max_n_episodes: 100               # CHANGED: 50 -> 100, we keep 66 at MPD <= 5px
+  use_6d_rot: false
+  abs_action: false
+  # REMOVED: their pusht config carries `state_dim_override`, but StitchedSequenceDataset
+  # does not accept it — another place their shipped PushT path is stale. Our states are
+  # already exactly obs_dim wide, so nothing to override.

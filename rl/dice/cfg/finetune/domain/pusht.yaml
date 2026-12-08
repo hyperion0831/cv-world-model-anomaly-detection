@@ -1,0 +1,18 @@
+# @package _global_
+# The PushT world-model domain (2026-09-27): what every PushT task shares and every RoboTwin task does not --
+# the policy's dimensions, the gym id and the domain-level env.specific keys.
+# A task selects its domain in its own defaults list (task/easy.yaml: `- /domain: pusht`).
+domain_name: pusht
+obs_dim: 4
+action_dim: 4
+noise_dim: 16
+env:
+  name: iws-pusht-wm-v0
+  specific:
+    # CHANGED (ADDED 2026-11-19; user: "彻底删除之前的绝对值方法，只保留跟dice rl一样的增量"): the policy acts in INCREMENTS only
+    # (rl/dice/delta_action.py). The expert dataset's delta_meta.json = which dims, and how much one step may move.
+    delta_action: ${dice_data_dir}/delta_meta.json
+    goal_overlay: true
+    normalizer: repro_assets/action_normalizer.json
+    image_size: 128
+    episode_cap: ${env.max_episode_steps}

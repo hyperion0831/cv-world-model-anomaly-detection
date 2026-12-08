@@ -1,0 +1,30 @@
+# @package _global_
+# task medium = CENTRE start, rotate the T by 180 deg. 20 user-teleoperated demos (2026-09-25), BC ladder
+# state_2000, episode cap 400 (the demos take 96-256 steps). Validated 2026-09-26 (MuJoCo, box
+# criterion): lam10 253/256 vs lam0 130/288 at 16k-23k steps.
+# Assets (moved into the repo 2026-09-27 from outputs/diagnostics/squeeze_task_20260924, which keeps
+# its copies): BC ckpt output/pushtckpt/rot180tele, data data/dice/rot180tele_goalvis, goal + reset
+# sets under repro_assets, pretrain cfg rl/dice/cfg/pretrain/iws_pusht_rot180tele.
+defaults:
+  - /domain: pusht
+  - _self_
+task_name: medium
+env_name: iws_pusht_rot180tele
+base_policy_path: ${repo}/output/pushtckpt/rot180tele/2026-09-25_00-31-48_42/checkpoint/state_2000.pt
+dice_data_dir: ${repo}/data/dice/rot180tele_goalvis
+env:
+  max_episode_steps: 400
+  specific:
+    goal: repro_assets/goals/sim_centre_rot180_goal.pt
+    start_bank: repro_assets/reset_sets/rot180tele_bc20_bank/manifest.json   # baked 2026-09-27 from rot180tele_bc20.json
+    # CHANGED (2026-11-21; user: "每个任务的config默认，每个任务默认匹配low controller"): the dream feeds the world model the pose the
+    # MuJoCo PushT arm REACHES (rl/dice/local_ctrl.py MujocoPushTArm: the MuJoCo env's own arms, T out of reach), and `state` reports
+    # it. The base frame is the one the MuJoCo env and this task's start bank start from (the pretrain cfg's initial_hdf5 /
+    # initial_frame). No controller (the command taken as reached, as before 2026-11-21): env.specific.local_ctrl=null.
+    local_ctrl:
+      kind: mujoco_pusht
+      initial_hdf5: data/mujoco/pusht/val/episode_2.hdf5
+      initial_frame: 45
+      frame_stride: 5
+eval_at_ckpt:
+  pretrain_cfg: ${repo}/rl/dice/cfg/pretrain/iws_pusht_rot180tele/pre_flow_matching_mlp_img.yaml

@@ -1,0 +1,227 @@
+# The ONE finetune cfg (CHANGED 2026-09-26, user: "简化我们的cfg"). A run is a RECIPE:
+#
+#     task (config group: easy | medium | realmedium | bottle | bottle_cnn | lp | yam_rope | mp)  x  seed
+#
+# A task names its DOMAIN in its own defaults list (domain/*.yaml: pusht, robotwin, robotwin_bim8, yam, mp). The domain
+# carries the policy dims, the gym id and the domain-level env.specific keys; everything below is one file for all.
+#
+# Everything else is the production baseline of the validated PushT campaigns (2026-08-27, 2026-09-24/25).
+# CHANGED (2026-09-27, user): easy = centre1 (rotate 90 deg CW, 50 demos, cap 250), medium = rot180tele (rotate 180 deg, 20
+# teleop demos, cap 400; the default task below). Records written before that date use the two names the other way round.
+#
+# `name` defaults to task + seed + time; pass name=... to override.
+# Resets come from the task's START BANK only (CHANGED 2026-09-27: baked once from the reset set,
+# bit-identical to the live MuJoCo reset; no MuJoCo at train time) and the venv is always stepped
+# batched (rl/dice/wm_batch.py); neither has a switch any more.
+# Launch from external/dice-rl with PYTHONPATH=<repo>:<repo>/external/dice-rl:<repo>/external/gym-aloha,
+# MUJOCO_GL=egl and OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 (code review M6, 2026-09-27: a thread cap only,
+# ~400 threads per process on robo01 without it; the numbers do not depend on it):
+#
+#     python script/run.py --config-dir=<repo>/rl/dice/cfg/finetune --config-name=ft \
+#         [task=easy] [seed=43] [name=my_run]
+#
+# === REFERENCE === external/dice-rl/cfg/robomimic/finetune/pusht/ft_distill_residual_flow_mlp_img.yaml
+defaults:
+  - _self_
+  - task: medium
+hydra:
+  run:
+    dir: ${logdir}
+  job:
+    chdir: false
+_target_: rl.dice.agents.IWSDistillResidualFlowImgAgent
+
+# ---- recipe ----
+repo: ${oc.env:IWS_REPO,/home/yiru/Documents/iws_dice}
+seed: 42
+task_name: ???                          # set by task/*.yaml
+name: ${task_name}_s${seed}_${now:%m%d-%H%M%S}
+logdir: ${oc.env:DPPO_LOG_DIR,${repo}/outputs/dice}/${env_name}-finetune/${name}
+
+# ---- task (set by task/*.yaml) ----
+env_name: ???
+base_policy_path: ???
+dice_data_dir: ???                      # train.npz + normalization.npz; also exported as IWS_DICE_DATA_DIR
+                                        # for the BC checkpoint's own pretrain cfg (rl.dice.agents)
+normalization_path: ${dice_data_dir}/normalization.npz
+
+device: cuda:0
+# ---- domain (set by domain/*.yaml, which the task selects: pusht 4/4/16, robotwin 8/8/32) ----
+obs_dim: ???
+action_dim: ???
+noise_dim: ???
+flow_steps: 10
+cond_steps: 1
+img_cond_steps: 1
+horizon_steps: 4
+act_steps: 4
+
+env:
+  n_envs: 8                             # UTD 1.25 (ft_centre_official_n8)
+  name: ???                             # domain: iws-pusht-wm-v0 | robotwin-ee8-wm-v0 (rl/dice/register.py)
+  best_reward_threshold_for_success: 1
+  max_episode_steps: ???                # task
+  save_video: false
+  success_threshold: 0.7695
+  use_image_obs: true
+  specific:
+    start_bank: ???                     # task: the baked start windows (env/start_bank.py) -- the ONLY reset
+    # the rest of this block comes from domain/*.yaml (PushT: goal_overlay, normalizer; RoboTwin: the WM
+    # stack, the estimator and the reward parameters) and task/*.yaml (PushT: goal; RoboTwin: reward_source)
+  wrappers:
+    multi_step:
+      n_obs_steps: ${cond_steps}
+      n_action_steps: ${act_steps}
+      max_episode_steps: ${env.max_episode_steps}
+      reset_within_step: True
+      gamma: ${train.gamma}
+
+shape_meta:
+  obs:
+    rgb:
+      shape: [128, 128, 3]
+    state:
+      shape: ["${obs_dim}"]
+  action:
+    shape: ["${action_dim}"]
+
+wandb: null
+
+# logging only (rl.dice.agents): every N env-chunk steps one JSON line into <logdir>/progress.jsonl -- steps/s,
+# reward, buffer, finished episodes and their `success` count, the last gradient step's losses. 0 = off.
+progress_every: 25
+
+train:
+  num_train_steps: 150000
+  val_freq: 10
+  n_steps: 200
+  n_train_itr: 1000
+  batch_size: 256
+  eval_freq: 1000
+  gamma: 0.99
+  tau: 0.01
+  update_freq: 1
+  gradient_steps: 10
+
+  actor_lr: 1e-4
+  critic_lr: 1e-4
+
+  actor_weight_decay: 1e-5
+  critic_weight_decay: 1e-5
+
+  use_lr_scheduler: True
+  lr_scheduler:
+    first_cycle_steps: 1000
+    warmup_steps: 10
+    min_lr: 1e-6
+
+  actor_update_freq: 2
+  critic_target_update_freq: 2
+
+  save_model_freq: 100
+  render:
+    freq: 1000000
+    num: 0
+
+  log_freq: 1
+  max_grad_norm: 1.0
+
+replay_buffer:
+  max_size: 5000000
+  use_n_step: false
+  n_step: 1
+  expert_use_n_step: ${expert_dataset.use_n_step}
+  expert_n_step: ${expert_dataset.n_step}
+
+use_rlpd: true
+expert_ratio: 0.3
+
+use_adaptive_expert_ratio: true
+adaptive_expert_ratio_start: 0.5
+adaptive_expert_ratio_end: 0.1
+adaptive_expert_ratio_steps: 10000
+
+model:
+  _target_: model.rl.distill_residual_rl_img.DistillResidualRLImgModel
+  obs_dim: ${obs_dim}
+  action_dim: ${action_dim}
+  noise_dim: ${noise_dim}
+  cond_steps: ${cond_steps}
+  horizon_steps: ${horizon_steps}
+  device: ${device}
+
+  condition_residual_on_base_action: false
+
+  num_multi_z_for_actor_loss: 4
+
+  use_n_step: ${replay_buffer.use_n_step}
+  n_step: ${replay_buffer.n_step}
+
+  pretrained_flow_policy_path: ${base_policy_path}
+
+  actor_hidden_dims: [1024, 1024, 1024]
+  critic_hidden_dims: [1024, 1024, 1024]
+  activation_type: "GELU"
+  use_layernorm: true
+
+  bc_loss_weight: 25.0
+
+  critic_weight: 1.0
+
+  use_soft_q_filtering: false
+
+  q_filtering_warmup_steps: 4000
+  q_underestimation_threshold: -0.4
+
+  use_q_normalization: true
+
+  disable_q_loss_for_expert_data: true
+
+  always_retain_bc_loss_for_expert_data: true
+
+  multi_sample_next_noise: true
+  num_next_noise_samples: 4
+
+  critic_ensemble_size: 10
+
+  # CHANGED (ADDED 2026-09-27, code review L4): their constructor default (external/dice-rl/model/rl/
+  # distill_residual_rl.py), written out so it is visible: for the first 1000 training steps
+  # get_exploration_action draws ONE sample (no max_q_min exploration). Same number as every validated run.
+  replay_flow_warmup_steps: 1000
+
+expert_dataset:
+  _target_: agent.dataset.sequence.StitchedSequenceQLearningDataset
+  dataset_path: ${dice_data_dir}/train.npz
+  horizon_steps: ${horizon_steps}
+  cond_steps: ${cond_steps}
+  img_cond_steps: ${img_cond_steps}
+  device: ${device}
+  discount_factor: ${train.gamma}
+  gamma: ${train.gamma}
+  max_n_episodes: 100
+  use_img: true
+  success_steps_for_termination: 1
+  use_n_step: false
+  n_step: 1
+
+visualize_trajectories: false
+visualization_freq: 200000000
+num_eval_episodes: 10
+eval_n_envs: 4
+
+log_q_overestimation: true
+
+run_eval: false
+
+online_explore_strategy: "max_q_min"
+evaluate_strategy: "max_q_min"
+num_exploration_samples: 16
+
+# In-training eval is off: all evaluation is the external loop over saved checkpoints
+# (rl/dice/evaluate_residual.py), as in every validated campaign.
+eval_at_ckpt:
+  mujoco_n: 0
+  wm_n: 0
+  n_envs: 4
+  mujoco_gl: egl
+  pretrain_cfg: ???                     # task

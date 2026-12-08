@@ -1,0 +1,93 @@
+{
+ "made_by": "python -m sim.robotwin.build_assets specs ab",
+ "date": "2026-11-13",
+ "task": "ab",
+ "robotwin_task": "adjust_bottle",
+ "arms": [
+  "left"
+ ],
+ "state_dim": 8,
+ "action_dim": 7,
+ "cmd_dim": 8,
+ "max_steps": 450,
+ "state_layout": "[x y z qw qx qy qz g]: left fl_link6 ACHIEVED world pose (quaternion sign-walked along the episode) + COMMANDED gripper (1 open, 0 closed)",
+ "cmd_layout": "[x y z qw qx qy qz g]: left fl_link6 target pose (world, m) + gripper target (ee8_driver.EE8Driver.step)",
+ "action_layout": "[x y z rx ry rz g] normalised (aa_rep.AxisAngleRep: x y z g = the ee8 affine, r = rotvec(q_ref^-1 q) / half_range_rad)",
+ "lock": null,
+ "lift_z": 0.9,
+ "success": "ab_sim.lift_check: bottle functional point 0 z > 0.90 m, at ANY physics substep of the step (the eval's first_hit)",
+ "affine_scale": [
+  3.5217955112457275,
+  4.0039286613464355,
+  4.122092247009277,
+  1.0049327611923218,
+  1.0027068853378296,
+  1.038994312286377,
+  1.0740429162979126,
+  2.0
+ ],
+ "affine_offset": [
+  0.3136768341064453,
+  0.5473369359970093,
+  -4.387211799621582,
+  -0.004809081554412842,
+  -0.002459108829498291,
+  -0.02507328987121582,
+  -0.04189854860305786,
+  -1.0
+ ],
+ "box_lo": [
+  -0.3730133762484615,
+  -0.3864546716166199,
+  0.821721494000801,
+  -0.9903059755608165,
+  -0.9948479518363063,
+  -0.9383369077193429,
+  -0.8920513667176301,
+  0.0
+ ],
+ "box_hi": [
+  0.19487876672623416,
+  0.1130547275661924,
+  1.3069119943956113,
+  0.9998769274495916,
+  0.9997528923836523,
+  0.9866014450218433,
+  0.9700716170582343,
+  1.0
+ ],
+ "box_rule": "the affine's [-1, 1] pre-image (xyz and gripper; the quaternion dims are not boxed)",
+ "action_rep": {
+  "kind": "axis_angle",
+  "q_ref_wxyz": [
+   0.813343902766684,
+   0.07425685322967135,
+   0.5571232123251936,
+   0.1502376180227286
+  ],
+  "half_range_rad": 2.0,
+  "ee8_affine_scale": [
+   3.5217955112457275,
+   4.0039286613464355,
+   4.122092247009277,
+   1.0049327611923218,
+   1.0027068853378296,
+   1.038994312286377,
+   1.0740429162979126,
+   2.0
+  ],
+  "ee8_affine_offset": [
+   0.3136768341064453,
+   0.5473369359970093,
+   -4.387211799621582,
+   -0.004809081554412842,
+   -0.002459108829498291,
+   -0.02507328987121582,
+   -0.04189854860305786,
+   -1.0
+  ],
+  "layout": "[x y z rx ry rz g]; x y z g = the ee8 normalised values, r = rotvec(q_ref^-1 q) / half_range_rad"
+ },
+ "source": "outputs/diagnostics/bottle_demo20_yaw10_20261108/data/robotwin_yaw10_demo10_aa",
+ "wm_ckpt": "/home/yiru/Documents/interactive_world_sim/outputs/robotwin_wm/ab_mid_s20261022/wm_b64/adjust_bottle_mid_wm.ckpt"
+}

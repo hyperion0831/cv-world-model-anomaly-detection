@@ -1,0 +1,49 @@
+{
+  "_doc": "Top camera (camera_0, 640x480) <- world xy of each arm's FK point (vx300s/ee_arm_link, the wrist flange the gripper mounts on; the point the bimanual_push commands and rollout_safety.json's boxes refer to). Fitted 2026-10-19 per arm from data/safety_boundary/episode_0 (teleop, 635 frames): the red finger pads were segmented in the video and regressed on the UNCLIPPED FK (keyboard_control_aloha.wrist_world_xy). Per arm because the configured base poses disagree with the camera by ~3 deg (right) / 0.4 deg (left): one shared fit tilts both arms. The bundle's calib.json A had the horizontal scale 35% too small (391 instead of ~600 px/m).",
+  "pad_offset_m": 0.097,
+  "fit": "data/safety_boundary/episode_0.hdf5",
+  "right": {
+    "M_px_per_m": [
+      [
+        33.031,
+        585.669
+      ],
+      [
+        585.669,
+        -33.031
+      ]
+    ],
+    "t_px": [
+      378.5,
+      175.77
+    ],
+    "forward_xy": [
+      0.0,
+      -1.0
+    ],
+    "scale_px_per_m": 586.6,
+    "rotation_deg": -3.23
+  },
+  "left": {
+    "M_px_per_m": [
+      [
+        -4.646,
+        603.886
+      ],
+      [
+        603.886,
+        4.646
+      ]
+    ],
+    "t_px": [
+      387.14,
+      173.91
+    ],
+    "forward_xy": [
+      0.0,
+      1.0
+    ],
+    "scale_px_per_m": 603.9,
+    "rotation_deg": 0.44
+  }
+}
