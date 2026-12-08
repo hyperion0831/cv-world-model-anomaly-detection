@@ -11,7 +11,7 @@ for p in (str(REPO), str(REPO / "external/dice-rl")):
 from omegaconf import OmegaConf
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("--out", required=True); ap.add_argument("--banks", default="train,test"); ap.add_argument("--n", type=int, default=20); ap.add_argument("--max-steps", type=int, default=400); ap.add_argument("--base", action="store_true"); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--group", type=int, default=8); ap.add_argument("--gpu-gb", type=float, default=0.0, help="cap on this process's torch memory: it fails itself instead of a training next to it"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("--out", required=True); ap.add_argument("--banks", default="train,test"); ap.add_argument("--n", type=int, default=20); ap.add_argument("--max-steps", type=int, default=400); ap.add_argument("--base", action="store_true"); ap.add_argument("--workers", type=int, default=2); ap.add_argument("--group", type=int, default=8); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--gpu-gb", type=float, default=0.0, help="cap on this process's torch memory: it fails itself instead of a training next to it"); a = ap.parse_args()
     if a.gpu_gb:
         torch.cuda.set_per_process_memory_fraction(a.gpu_gb * 2**30 / torch.cuda.get_device_properties(0).total_memory)
     import rl.dice.agents  # noqa: F401
@@ -24,7 +24,7 @@ if __name__ == "__main__":
         spec.pop(k, None)
     spec.update(episode_cap=a.max_steps, start_bank=None); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); tag = f"step_{step}" + ("_base" if a.base else "")
     for b in a.banks.split(","):
-        torch.manual_seed(0); np.random.seed(0); ep = [dict(start=i, success=False, steps=0, alarm=None, frames=[], masks=[]) for i in range(a.n)]
+        torch.manual_seed(a.seed); np.random.seed(a.seed); ep = [dict(start=i, success=False, steps=0, alarm=None, frames=[], masks=[]) for i in range(a.n)]
         ng = min(a.group, a.n); envs = [IWSPushTWMWrapper(**dict(spec, start_bank=BANKS[b]), ood=dict(mode="log"), device="cuda:0") for _ in range(ng)]; run = WMBatcher(envs[0].batch_runners(cv_workers=a.workers)); pool = ThreadPoolExecutor(ng)
         for i, e in enumerate(envs):
             e._wm_batcher, e._wm_slot = run, i

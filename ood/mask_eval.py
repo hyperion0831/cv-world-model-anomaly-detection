@@ -4,10 +4,10 @@ Tested on: 51 real val episodes (false alarms), the dream episodes up to their s
 import glob, json, sys
 from pathlib import Path
 import numpy as np, torch
-REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO)); sys.path.insert(0, "/mnt/slow/iws_data/outputs/10-16/jump_rate/code")
+REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
 import ood.mask_gru as g
 import ood.mask_gru2 as g2
-from tshape import fit
+from ood.tshape import fit
 from objective_events import events
 D, OLD, JR = g.D, REPO / "outputs/diagnostics/ood_real_20261206", Path("/mnt/slow/iws_data/outputs/10-16/jump_rate")
 NEED = {"AE": 3, "predN": 2, "predA": 2, "clfN": 2, "clfA": 2, "JUMP": 1}

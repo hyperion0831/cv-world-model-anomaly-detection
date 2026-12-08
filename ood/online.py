@@ -47,7 +47,7 @@ class Detector:
         self.nets = []
         for k in (0, 1, 2):
             net = g3.Clf().to(self.dev).eval()
-            net.load_state_dict(torch.load(m4.OUT / f"clf_s{k}.pt", weights_only=True))
+            net.load_state_dict(torch.load(m4.weight(f"clf_s{k}.pt"), weights_only=True))
             self.nets.append(net)
         self.tD, self.tE = rc.tD.flatten(1).T, rc.tE.flatten(1).T     # (4096, templates)
         self.sE, self.area = rc.sE, torch.from_numpy(rc.AREA).float().to(self.dev)

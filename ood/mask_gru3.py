@@ -8,7 +8,7 @@ iws python: ood/mask_gru3.py M S MS"""
 import json, sys
 from pathlib import Path
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
-REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO)); sys.path.insert(0, "/mnt/slow/iws_data/outputs/10-16/jump_rate/code")
+REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
 import ood.mask_gru as g, ood.mask_gru2 as g2
 from ood.mask_gru import D, ZD, dev, load, recentre, windows
 FD = ZD + 4; JR = Path("/mnt/slow/iws_data/outputs/10-16/jump_rate"); OLD = REPO / "outputs/diagnostics/ood_real_20261206"

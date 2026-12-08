@@ -6,8 +6,8 @@
 import sys
 from pathlib import Path
 import cv2, numpy as np, torch
-REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO)); sys.path.insert(0, "/mnt/slow/iws_data/outputs/10-16/jump_rate/code")
-import tshape
+REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
+from ood import tshape
 dev = "cuda"; ANG = np.arange(-180, 180, 4); SC = (0.97, 1.03, 1.09); SH = 6
 
 

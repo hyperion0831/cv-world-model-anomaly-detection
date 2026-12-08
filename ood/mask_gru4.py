@@ -14,6 +14,10 @@ FD = g3.FD; OUT = REPO / "outputs/diagnostics/ood_mask_gru4_20261206"; CHK = REP
 OLD_DEMOS = ("ours_medium_up11", "ours_medium_up11_train30", "ours_medium_up11_train30_5mm")
 
 
+def weight(name):                                    # a trained file: this machine's run folder, else the copy in git
+    p = OUT / name; return p if p.exists() else REPO / "repro_assets/ood" / name
+
+
 def data():
     """real crops + the old demos appended -> X, C, st, ends, tr (training episode ids, demos twice), cal, val, n_real_frames"""
     X, C, _, st, ends, tr, cal, val, _ = g.load(); n = len(X); xs, cs, s2, e2, o = [X], [C], list(st), list(ends), n; ids = []
@@ -38,7 +42,7 @@ def ae_train(steps=12000):
 
 
 def get_ae():
-    net = g.AE().to(dev); net.load_state_dict(torch.load(OUT / "ae4.pt", weights_only=True)); net.eval(); [p.requires_grad_(False) for p in net.parameters()]; return net
+    net = g.AE().to(dev); net.load_state_dict(torch.load(weight("ae4.pt"), weights_only=True)); net.eval(); [p.requires_grad_(False) for p in net.parameters()]; return net
 
 
 def affine(x, M, cx, cy):                             # x (N,64,64); output point p shows input point M (p - c) + c ; one bilinear read, like g.warp
@@ -83,8 +87,8 @@ class Det:
     def __init__(s, seeds=(0, 1, 2)):
         s.ae = get_ae(); s.nets = {}
         for k in seeds:
-            if (OUT / f"clf_s{k}.pt").exists():
-                s.nets[k] = g3.Clf().to(dev).eval(); s.nets[k].load_state_dict(torch.load(OUT / f"clf_s{k}.pt", weights_only=True))
+            if weight(f"clf_s{k}.pt").exists():
+                s.nets[k] = g3.Clf().to(dev).eval(); s.nets[k].load_state_dict(torch.load(weight(f"clf_s{k}.pt"), weights_only=True))
 
     @torch.no_grad()
     def score(s, x, c):

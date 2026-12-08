@@ -2,9 +2,9 @@
 import glob, json, sys
 from pathlib import Path
 import numpy as np
-REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO)); sys.path.insert(0, "/mnt/slow/iws_data/outputs/10-16/jump_rate/code")
+REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
 import ood.mask_gru as g
-from tshape import fit
+from ood.tshape import fit
 OUT = REPO / "outputs/diagnostics/ood_demo_check_20261206"; d = Path(sys.argv[1]); q = np.load(OUT / f"{d.name}.masks.npz"); o = np.r_[0, np.cumsum(q["lens"])]; x, c = g.small(q["M"]); W = lambda a: (a + 180) % 360 - 180; R = {}
 for i, n in enumerate(q["names"]):
     F = np.array([fit(m) for m in np.asarray(x[o[i]:o[i + 1]]) > 127]); ok = F[:, 0] >= .6; ix = np.where(ok)[0]; th = F[ix, 1]; dt = W(np.diff(th)); un = np.r_[0, np.cumsum(dt)]; z = np.load(d / f"{n}.meta.npz")["pose_cxcytheta"]; hj = np.abs(W(np.diff(z[:, 2])))
