@@ -4,7 +4,7 @@ Tested on: 51 real val episodes (false alarms), the dream episodes up to their s
 import glob, json, sys
 from pathlib import Path
 import numpy as np, torch
-REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO))
+REPO = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(REPO)); sys.path.append("/mnt/slow/iws_data/outputs/10-16/jump_rate/code")   # objective_events
 import ood.mask_gru as g
 import ood.mask_gru2 as g2
 from ood.tshape import fit
