@@ -1,0 +1,14 @@
+264 {'bc': 88, 'rl_noE': 88, 'ours': 88}
+bc      episodes 88 squeezed 5  mean gap before success 0.000
+rl_noE  episodes 88 squeezed 38  mean gap before success 0.204
+ours    episodes 88 squeezed 1  mean gap before success 0.110
+rl_noE squeezed: chunks near onset 164 mean 0.174; other chunks 795 mean 0.210
+AUROC near-onset chunk vs unsqueezed-episode chunks: 0.814 (n 164 vs 10471)
+AUROC near-onset vs other chunks of the same squeezed episodes: 0.389
+episode-level AUROC of max gap (squeezed vs not, all 264): 0.687
+--- RL episodes only (BC has gap 0 by construction) ---
+AUROC near-onset chunk vs unsqueezed RL chunks: 0.636 (n 164 vs 5339)
+AUROC near-onset chunk vs unsqueezed rl_noE chunks: 0.483 (n 164 vs 2367)
+episode-level AUROC of max gap, RL only (176, 39 squeezed): 0.594
+chunk thr 0.415: near-onset chunks over 0.01, unsqueezed RL chunks over 0.050
+chunk thr 0.547: near-onset chunks over 0.00, unsqueezed RL chunks over 0.010

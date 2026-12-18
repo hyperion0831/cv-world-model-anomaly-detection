@@ -1,0 +1,44 @@
+# refs.bib check (2026-12-17)
+
+Sources: arXiv abstract pages (`citation_*` meta tags, Comments and Journal-ref fields), plus PMLR (dicerl), Crossref (cohen1960, farneback2003) and the author's LiU page (farneback2003, LNCS 2749). All 38 arXiv ids resolved; no entry was left out. Venues come only from the page's Comments/Journal-ref (or PMLR). Where neither names a venue, the entry is an arXiv preprint (e.g., gao2022scaling, dreamerv3, skalse2022). Author lists are complete, except dino (26), sam3 (38) and qwen3vl (64), which give the first 10 and then "and others".
+
+- worldvlaloop: OK
+- rawdream: OK
+- vlaw: OK
+- wmpo: OK
+- worldgymnast: OK
+- worldenv: OK
+- rewardr1: OK ("Robotic Reward-R1: RL-Based Reward Model Training for World-Model-Driven VLA Policy")
+- rewardagent: title differs (case only): page "Reward as An Agent for Embodied World Models" vs expected "Reward as an Agent for Embodied World Models"; page version used
+- critichack: OK
+- gao2022scaling: OK
+- vice: OK (venue RSS 2019, from Comments)
+- hawmpo: OK ("HaWMPO: Hallucination-Aware World Model-based Policy Optimization for Generalist Robot Policy")
+- hansenwang: OK ("Hallucination in World Models is Predictable and Preventable"; Nicklas Hansen, Xiaolong Wang)
+- persistbench: title differs: page "Can 4D Foundation Models Remember?" vs expected "PersistBench"; PersistBench is named only in the abstract
+- biaseddreams: OK ("Biased Dreams: Limitations to Epistemic Uncertainty Quantification in Latent Dynamics Models"; RLC 2026, from Comments)
+- roundtrip: OK ("A Plan or an Adversarial Example? A Round-Trip Check for Latent World Models")
+- faildetect: OK ("Can We Detect Failures Without Failure Data? Uncertainty-Aware Runtime Failure Detection for Imitation Learning Policies"; FAIL-Detect is named in the abstract; RSS 2025, from Comments)
+- fiper: OK ("Failure Prediction at Runtime for Generative Robot Policies"; NeurIPS 2025, from Comments)
+- tocbench: OK ("TOC-Bench: A Temporal Object Consistency Benchmark for Video Large Language Models")
+- phydetex: OK ("PhyDetEx: Detecting and Explaining the Physical Plausibility of T2V Models")
+- mopo: OK (NeurIPS 2020, from Comments)
+- morel: title differs (spacing only): page "MOReL : Model-Based Offline Reinforcement Learning" (space before colon) vs expected "MOReL: ..."; page version used (NeurIPS 2020, from Comments)
+- mbpo: OK (NeurIPS 2019, from Comments)
+- dreamerv3: OK
+- sam3: OK
+- qwen3vl: OK
+- robometer: OK ("Robometer: Scaling General-Purpose Robotic Reward Models via Trajectory Comparisons"; RSS 2026, from Journal-ref)
+- dicerl: OK (ICML 2026 confirmed on PMLR v306, pp. 117175-117191; the arXiv page itself names no venue)
+- trackingpermanence: OK
+- followactions: OK
+- skalse2022: OK
+- amodei2016: OK
+- diffusionpolicy: OK; arXiv v5 is "an extended journal version of the original RSS2023 paper" (journal not named on the page) and has 8 authors including Tedrake, so it is cited as an arXiv preprint
+- dino: OK
+- wovr: OK
+- reward_ensembles: OK (ICLR 2024, from Comments)
+- llmjudge: OK (NeurIPS 2023 Datasets and Benchmarks Track, from Comments)
+- farneback2003: OK (Crossref DOI 10.1007/3-540-45103-X_50, pp. 363-370; LNCS 2749 per the author's LiU page)
+- cohen1960: OK (Crossref DOI 10.1177/001316446002000104, 20(1):37-46)
+- iws: found as arXiv:2603.08546, "Interactive World Simulator for Robot Policy Training and Evaluation"; 10 authors: Yixuan Wang, Rhythm Syed, Fangyu Wu, Mengchao Zhang, Aykut Onol, Jose Barreiros, Hooshang Nayyeri, Tony Dear, Huan Zhang, Yunzhu Li

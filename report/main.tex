@@ -1,0 +1,323 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+% Placeholder for numbers from the runs that are still training or being evaluated (12-18). Search "TBD" before submission.
+\newcommand{\TBD}[1]{\textcolor{red}{[TBD: #1]}}
+\newcommand{\method}{object-level dream checks}
+
+\begin{document}
+
+\title{Catching Broken Dreams: Check-Guided\\Reinforcement Learning in World Models}
+
+\author{\IEEEauthorblockN{Author names withheld in draft}
+\IEEEauthorblockA{Course project report}}
+
+\maketitle
+
+%======================================================================
+\begin{abstract}
+A learned world model is a promising simulator for robot manipulation, allowing policies to be improved with reinforcement learning (RL) without real-robot interaction. However, RL readily exploits the model's errors and those of a learned reward, so success inside the model overstates success in the real world. Energy-guided RL keeps the policy's actions inside the world model's comfort zone, but an action prior does not see the error itself. In this work, we patch the hole from the other side and present check-guided RL, which checks what each dream shows instead of which action produced it. Object-level dream checks segment every dreamed frame with SAM~3 and test whether objects keep their shape, area, and connectivity and whether static parts stay put, with thresholds from real episodes only. During RL, an alarm ends the episode, and a success counts only when a crop-level verifier confirms it and it holds. On a PushT world model, the checks catch 111 of 124 labelled squeezes with no false alarm on 159 intact clips, while the action energy does not rise at a squeeze; ending episodes on an alarm raises unalarmed successes from 7 to 30 of 40 starts. On a bimanual rope world model, they catch all 21 labelled broken windows, where pixel anomaly scores and a zero-shot vision-language model fail. There the reward model is the weak point, and energy-guided RL leaves it exploited, while check-guided RL keeps the rope seated to the end of 74 of 125 episodes instead of 0 and cuts alarms from 120 to 2 without hiding breaks from the checks. These results suggest that a world model can be a trustworthy simulator for RL when every dream is checked against what real objects can do.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+
+Action-conditioned video world models, such as the Interactive World Simulator (IWS)~\cite{iws}, are learned from recorded robot data and support data generation, policy evaluation, and reinforcement learning (RL)~\cite{dreamerv3,worldvlaloop,wmpo,worldgymnast}. This makes RL inside a learned world model a practical way to post-train manipulation policies. However, optimizing reward inside a fixed world model exploits its prediction errors, where it predicts outcomes that are rewarding but physically wrong~\cite{mopo,mbpo}, and a learned reward model adds errors of its own~\cite{gao2022scaling,critichack}. As a result, high success inside the world model can hide failures in the real world.
+
+Figure~\ref{fig:teaser} shows both errors in world models trained on real robot data. In PushT, an unconstrained policy squeezes the rigid block between the two grippers, and the dream deforms the block into a rewarding pose. In a bimanual rope-in-clamp task, the learned success detector fires when the rope is seated in only one clamp; after the fire, the policy pulls the arms away, and the dream tears the rope or erases a clamp. Neither behavior appears in the demonstrations, and covering every such exploit with real data is neither safe nor feasible~\cite{comfortzone}.
+
+The key challenge is to keep RL from collecting reward that the real system would not give. Existing remedies constrain where the policy goes. Ensemble disagreement penalizes model error~\cite{mopo,morel}, but needs several large world models per task. Energy-guided RL~\cite{comfortzone} instead trains an action scoring model (ASM) on the world model's play data and penalizes action chunks that are less likely than the behavior-cloning (BC) policy's own, which keeps exploration inside the world model's ``comfort zone''. Such constraints judge the action, not its outcome, and as its authors note, the ASM does not detect world model errors~\cite{comfortzone}. On the PushT world model, its energy does not rise at the moment a block is squeezed (Section~\ref{sec:exp-detect}), and in the rope task the false successes occur on ordinary states that an action prior has no reason to avoid (Section~\ref{sec:exp-rl}).
+
+In this work, we patch the hole from the other side and introduce check-guided RL (Figure~\ref{fig:teaser}), which checks the outcome of every dreamed step instead of the action that produced it. The key observation is that the errors RL exploits are rarely subtle in object space: a squeezed block changes its silhouette, a torn rope splits with nothing covering the gap, and a clamp fixed to the table drifts. Check-guided RL consists of two parts. (1) Object-level dream checks segment every dreamed frame with an open-vocabulary segmenter~\cite{sam3} and test such conservation properties, with thresholds set on held-out real episodes, so no labelled failure is needed. (2) During RL, an alarm ends the episode as a failure; where the reward model is the weak point, a success also needs a crop-level verifier and must hold for 16 steps. We instantiate check-guided RL with DICE-RL~\cite{dicerl} on two world models trained on real robot data, PushT and the rope task. It raises unalarmed PushT successes from 7 to 30 of 40 starts and keeps the rope seated to the end of 74 of 125 episodes, against none for unconstrained RL (Table~\ref{tab:rope-rl}).
+
+In summary, our main contributions are threefold:
+\begin{itemize}
+\item \textbf{Object-level dream checks.} A task-agnostic detector of broken dreams, calibrated on real episodes only. It catches 111 of 124 labelled PushT squeezes and all 21 labelled broken rope windows, with no false alarm on 159 intact PushT clips or on 74 real and BC rope episodes, where pixel anomaly scores and a zero-shot vision-language model (VLM) fail.
+\item \textbf{Check-guided RL.} An alarm ends the episode, and, for a learned success detector, a success needs a verifier and a hold. This requires neither a dynamics ensemble nor real interaction, and it does not restrict exploration to the play data.
+\item \textbf{Validation and comparison on two real-data world models.} Check-guided RL raises unalarmed PushT successes from 7 to 30 of 40 starts and rope episodes that end seated from 0 to 74 of 125, while energy-guided RL trained from the same rope BC policy leaves the reward exploit in place. Blind language-model labels support the broken-dream results but not fine-grained success.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/teaser.png}
+\caption{\textbf{Check-guided RL.} Left: RL policies break world-model dreams. In PushT (top), the policy squeezes the block through the grippers and the dream reports a success; in the rope task (bottom), the success head fires and the dream then tears the rope as the left arm pulls away (frames in time order; red frames are broken). Middle: SAM~3 masks every frame, and four task-agnostic checks test that the object keeps a shape the real data showed, keeps its area, stays connected unless an occluder covers the gap, and that static parts stay put. The plot shows the connectivity score of the rope episode on the left, with the alarm threshold set from real episodes only. Right: at the same real-data calibration, pixel-level anomaly signals (frame difference, optical-flow residual, PCA) catch none of the 21 labelled broken rope windows and a zero-shot Qwen3-VL-8B catches 3. Using the checks inside RL keeps successes valid: ending PushT episodes on the alarm raises wins without an alarm from 18\% to 75\% of 40 starts, and adding a clamp verifier, a hold requirement, and the alarm to the rope task raises episodes that end with the rope seated from 0\% to 59\% of 125.}
+\label{fig:teaser}
+\end{figure*}
+
+%======================================================================
+\section{Related Work}
+
+\textbf{Model-based RL in learned world models.}
+Model-based RL methods such as MBPO~\cite{mbpo} and Dreamer~\cite{dreamerv3} train policies on rollouts of a learned dynamics model and limit compounding error through continual interaction or short horizons. Action-conditioned video world models such as IWS~\cite{iws} extend learned simulation to image observations. Recent work trains vision-language-action policies with RL inside video world models and a learned or VLM reward~\cite{worldvlaloop,wmpo,worldgymnast,worldenv,rawdream,vlaw,wovr}. Several of these works report that the policy exploits the model: World-VLA-Loop observes a first-round policy that moves in front of the object instead of pushing it~\cite{worldvlaloop}, and World-Gymnast lists reward hacking as open~\cite{worldgymnast}. The most common fix is to collect real rollouts of the current policy and fine-tune the world model and reward on them~\cite{worldvlaloop,vlaw,wovr}. In contrast, as in energy-guided RL~\cite{comfortzone}, our world model is trained once and never updated with new real data, which rules out online correction.
+
+\textbf{Policy constraints and reward hacking.}
+Model-based offline RL penalizes or truncates rollouts where an ensemble of dynamics models disagrees~\cite{mopo,morel}, and behavior-regularized RL keeps the policy near the data~\cite{td3bc}. Energy-guided RL~\cite{comfortzone} brings this idea to video world models: an ASM trained contrastively on play data scores action chunks, and a residual DICE-RL policy~\cite{dicerl} is penalized when its chunk has higher energy than the BC chunk at the same state. These methods act on the policy's actions. Learned rewards add a second error: they are over-optimized as training proceeds~\cite{gao2022scaling,skalse2022,amodei2016}; ensembles reduce but do not remove this~\cite{reward_ensembles}, and KL constraints delay it~\cite{critichack}. Classifier rewards for robots are exploited through false positives, which motivates mining negatives from the policy's own experience~\cite{vice}. In contrast, we act on the outcome: we check every dreamed frame and every success, and leave the policy's actions unconstrained.
+
+\textbf{OOD and hallucination detection in generated video.}
+HaWMPO learns a hallucination score on frozen DINO features from replays of recorded actions~\cite{hawmpo}; latent-space uncertainty and round-trip errors give AUROCs of 0.87--0.94 on simulated benchmarks~\cite{hansenwang}, but latents can be pulled back to the training manifold exactly when the error grows~\cite{biaseddreams}, and off-the-shelf OOD scores struggle with planner-induced exploits~\cite{roundtrip}. Benchmarks of object persistence~\cite{persistbench} and of temporal object consistency~\cite{tocbench} find that small VLMs perform near chance. Physics-violation detectors fine-tune a VLM on paired videos~\cite{phydetex}. Our detector instead uses masks from an open-vocabulary segmenter~\cite{sam3} and conservation checks whose thresholds come from real data, in the spirit of calibrated runtime failure detectors~\cite{faildetect,fiper}.
+
+%======================================================================
+\section{Method}
+
+\subsection{Problem Formulation and Overview}
+\label{sec:problem}
+
+Given a world model $\hat{\mathcal{W}}$ trained on real episodes collected in a target environment $\mathcal{W}$, our goal is to fine-tune a BC policy $\pi$, pretrained on a few teleoperated demonstrations, by RL inside $\hat{\mathcal{W}}$. The world model maps the frame history and an action chunk to the next frames, $\hat o_{t+1:t+k}\sim\hat{\mathcal{W}}(\cdot\mid o_{\le t}, a_{t:t+k})$. A reward model $\mathcal{R}$ reads the dreamed frames and returns a reward $r_t$ and a success probability $P_t$; an episode ends as a success when $P_t\ge0.9$ at a query, or at a step cap $T_{\max}$. During training we never interact with $\mathcal{W}$, so RL maximizes the surrogate return $J_{\hat{\mathcal{W}}}(\pi)=\mathbb{E}_{\tau\sim(\pi,\hat{\mathcal{W}})}[\sum_t r_t]$ instead of $J_{\mathcal{W}}(\pi)$. Two errors separate them. A dreamed rollout is \emph{broken} when it shows something the real system could not do, such as an object vanishing or a rigid object deforming. A success is \emph{false} when $\mathcal{R}$ fires on a frame that a careful observer would not call a success. Both let RL inflate $J_{\hat{\mathcal{W}}}$ while $J_{\mathcal{W}}$ stalls. We do not assume access to $\mathcal{W}$ during RL, to a simulator, or to labelled failures. We assume a few hundred real episodes, which already exist because they trained $\hat{\mathcal{W}}$, and a text name for each task object.
+
+\textbf{Overview.} Energy-guided RL~\cite{comfortzone} narrows the gap between $J_{\hat{\mathcal{W}}}$ and $J_{\mathcal{W}}$ by keeping the policy's actions where $\hat{\mathcal{W}}$ is in distribution. Our core idea is to check instead whether each dreamed outcome is one the real objects could produce, and to withhold the reward when it is not. Check-guided RL has three stages: (i) every dreamed frame is reduced to object masks (Section~\ref{sec:masks}); (ii) object-level dream checks, with thresholds from real episodes, raise an alarm when a conservation property fails (Sections~\ref{sec:signals} and~\ref{sec:calib}); and (iii) inside RL, an alarm ends the episode, and where the reward model is the weak point, a verifier must confirm each success and the success must hold (Sections~\ref{sec:rl-use} and~\ref{sec:verifier}).
+
+\subsection{Object Masks}
+\label{sec:masks}
+SAM~3~\cite{sam3} segments each dreamed frame from a short text prompt per object class (``pink block'' for PushT; ``blue rope'', ``black clip'', ``black robot arm'' and ``white plastic'' for the rope task). We tile nine frames of one episode into a $3\times3$ canvas per call, which keeps the cost of the online detector at one segmenter call per nine frames per environment. The presence score of SAM~3 is computed per canvas, so frames of different episodes are never mixed on one canvas.
+
+\subsection{Object-Level Dream Checks}
+\label{sec:signals}
+Each check is a signal defined on masks; none names an object category.
+
+\textbf{Shape (SHAPE).} A variational autoencoder is trained on $128\times128$ object masks from real episodes; the score is $1-\mathrm{IoU}$ between a mask and its reconstruction. A shape the autoencoder cannot redraw is a shape the real data never showed.
+
+\textbf{Change (GRU).} A causal GRU reads the autoencoder latents of a 24-frame window and the gripper positions, and is trained to separate real windows from the same windows after object-independent corruptions: a sudden turn, a blob morph, a cut, a stretch, a skew, a sideways jump, or a splice into another real window. The score is the logit of an ensemble of three seeds.
+
+\textbf{Area (AREA).} $1 - A_t/\mathrm{median}(A_{0:4})$, where $A_t$ is the visible mask area. Objects do not lose mass, and for a single deformable object the visible area only drops by occlusion.
+
+\textbf{Connectivity (CONN).} When the object mask splits into several parts, the parts must be joined by visible occluders (arm, fingers, or other objects, dilated by 2 px). The score is $1-$ the share of object pixels in the largest occluder-joined component. A rope that tears in mid-air scores high; a rope that passes under a gripper scores zero.
+
+\textbf{Static drift (DRIFT).} Pixels that belong to a segmented object in at least 80\% of real frames form a static map. For every anchor of this map, we track the vertical displacement of the nearest segmented instance relative to the first frames. Objects that never move in real data should not move in a dream.
+
+PushT uses SHAPE and GRU; the rope task uses AREA, CONN, and DRIFT. We tried SHAPE on the rope and it never fired on a broken frame: a rope can take many shapes, and an empty mask reconstructs perfectly. Section~\ref{sec:exp-detect} reports every signal on both tasks.
+
+\subsection{Calibration on Real Data}
+\label{sec:calib}
+For each signal $s$, the per-frame score is smoothed by a two-frame persistence filter, $\tilde s_t = \min(s_{t-1}, s_t)$, and the threshold is the second-largest per-episode peak of $\tilde s$ over a held-out set of real calibration episodes (47 for PushT, 36 for the rope). An alarm is raised at the first $t\ge 2$ with $\tilde s_t$ above threshold for any signal. This rule needs no labelled failure, tolerates one outlier among the calibration episodes, and is the same for every signal and task.
+
+\subsection{Check-Guided RL}
+\label{sec:rl-use}
+We build on DICE-RL~\cite{dicerl}, which learns a residual over the frozen BC policy, and leave its actor, critic, and action space unchanged. The checks run online in every environment, and an alarm at step $t$ ends the episode as a failure:
+\begin{equation}
+\tilde r_t = \begin{cases} r_{\mathrm{fail}}(t) & \text{if an alarm is raised at } t,\\ r_t & \text{otherwise,}\end{cases}
+\label{eq:term}
+\end{equation}
+where $r_{\mathrm{fail}}$ is chosen so that a broken dream earns no more than the worst episode of the task. In PushT, $r_{\mathrm{fail}}=-500$. In the rope task, the checks are queried every 8 steps on the last 9 frames, and $r_{\mathrm{fail}}(t)=-(T_{\max}-t)$, the remaining steps, which is the worst return of the level reward. Unlike an action penalty, Eq.~\eqref{eq:term} does not change which actions the policy may try; it removes the reward of the dreams that break.
+
+\subsection{A Success Verifier for a Learned Reward}
+\label{sec:verifier}
+
+Termination removes the reward of broken dreams, but not of false successes on intact ones, and in the rope task the dream is still intact when the success head fires falsely (Section~\ref{sec:exp-hack}). The rope reward model is a Robometer~\cite{robometer} fine-tuned with LoRA on the rope demonstrations; it reads 8 frames at $128\times128$ px. Its false successes are almost all ``one clamp seated, the rope lying on the other clamp's top block'' (Section~\ref{sec:exp-hack}), a difference of a few pixels at this resolution, consistent with reports that reward-model input resolution matters~\cite{rewardr1}.
+
+\textbf{Clamp verifier.} A four-layer CNN classifies a $32\times32$ crop around each clamp as seated or not; the success probability is the product over the two clamps, averaged over three seeds. It is trained on the reward model's own labels of BC and demonstration dreams (8{,}156 crops) plus blind labels of RL success fires (Section~\ref{sec:exp-labels}). The crops are centred on the two clamps, which are fixed in this task; in general the centres can be read from the static map of the DRIFT signal.
+
+\textbf{Gate and hold.} With $v_t$ the verifier's probability, a query passes the gate only when $P_t\ge0.9$ and $v_t\ge0.5$. In the hold variant, the episode does not end at a gate $t_g$; it ends as a success at $t_g+16$ if
+\begin{equation}
+v_{t'}\ge 0.5 \ \text{ at every query } t'\in(t_g,\,t_g+16], \ \text{ with no alarm,}
+\label{eq:hold}
+\end{equation}
+and a query below $0.5$ cancels the hold, so a later gate starts a new one. The policy is therefore trained on what happens after the fire.
+
+%======================================================================
+\section{Experiments}
+
+In this section, we aim to address four questions: (1) Do RL policies exploit the world model or the reward, and when? (Sec.~\ref{sec:exp-hack}) (2) How accurately do object-level dream checks find broken dreams, compared with generic anomaly signals, zero-shot VLM judges, and the action energy of energy-guided RL? (Sec.~\ref{sec:exp-detect}) (3) Does check-guided RL yield successes that are physically valid, and how does it compare with energy-guided RL? (Sec.~\ref{sec:exp-rl}) (4) How reliable are language-model labellers for these judgements? (Sec.~\ref{sec:exp-labels})
+
+\subsection{Setup}
+
+\textbf{PushT.} The world model is a consistency-model world model in the style of the Interactive World Simulator~\cite{iws}, trained on real PushT episodes. The BC policy is a flow-matching policy trained on 20 teleoperated demonstrations. RL uses DICE-RL~\cite{dicerl} with increment actions, 8 parallel environments, and a cap of 400 steps. The reward reads the block pose from SAM~3 masks. We compare BC with two RL arms that differ only in the checks: in arm B (unconstrained RL) the checks only log; in arm C (check-guided RL) an alarm ends the episode. Both are evaluated at 16k steps on 20 training and 20 held-out starts. Energy-guided RL~\cite{comfortzone} was trained on the same world model with another BC policy and start set (penalty weight $\lambda=10$, against $\lambda=0$); we use 88 recorded 400-step dreams of each of its three policies (BC, $\lambda=0$, $\lambda=10$), with squeezes marked by its own rule-based labeller, to compare the two kinds of signal on identical rollouts.
+
+\textbf{Rope.} The world model is trained on 300 real teleoperated episodes of two YAM arms pressing a rope into two fixed clamps (276 train, 24 validation; $128\times128$ px). The BC policy is trained on 20 demonstrations and fine-tuned with DICE-RL (8 environments, 4-step action chunks, cap 200 steps, 20k steps). The reward is the level form $-(1-P_t)$, queried every 4 steps. We evaluate three existing runs from the same BC policy, unconstrained RL (seeds 43 and 44) and energy-guided RL~\cite{comfortzone} (matched BC reference, $\lambda=3$, seed 42), at every 2k-step checkpoint on 25 starts, each run to the 200-step cap so that the frames after the fire are visible. The check-guided runs of Section~\ref{sec:exp-rl} use seed 43.
+
+\textbf{Labels.} No human labels were available within the project. We use blind labellers implemented as language-model subagents (Claude Opus, two independent labellers L1 and L2), each shown shuffled sheets without source, step, or score. We cross-check them with Claude Sonnet labellers (S1--S4) and with 60 control items whose answers are fixed in advance. The check-guided rope runs of Section~\ref{sec:exp-rl} are labelled by two further Opus pairs under the same protocols: M1, M2 for fire and last frames, and W1, W2 for windows. Section~\ref{sec:exp-labels} reports how far these labels can be trusted.
+
+%----------------------------------------------------------------------
+\subsection{How RL exploits the two world models}
+\label{sec:exp-hack}
+
+\textbf{PushT: the dream breaks.} Arm B, trained on the SAM~3 reward alone, learns to squeeze the block between the two grippers: across checkpoints, 115 of B's 162 wins on the training starts contain a turn of more than $60^\circ$ in one step, against 1 of 19 BC wins. At 16k steps, only 7 of B's 35 wins are free of alarms (Table~\ref{tab:pusht}).
+
+\textbf{Rope: the reward breaks first.} Figure~\ref{fig:hacking} shows the three rope runs over training. The success head fires in 22--25 of 25 episodes at every checkpoint from 2k steps on. Blind labels of the fire frames call 77\% of the decided fires real (403 of 521); almost all false fires seat the rope in one clamp and lay it on the top block of the other (64 left-only, 37 right-only). The energy penalty does not prevent this: the energy-guided run fires in 23--25 of 25 episodes at every checkpoint, and it has the largest share of false fires, 56 of its 195 decided fires, against 32 of 136 and 30 of 190 for the two unconstrained seeds. An arched or half-seated rope is an ordinary state, so an action prior has no reason to avoid it. The dream itself is intact at the fire: in 40 blind-labelled pre-fire windows, the labellers agree on 0 broken, and the detector alarms before the fire in 15 of 750 episodes. The dream breaks afterwards: when the policy keeps moving after the fire, the rope splits or a clamp drifts in up to 25 of 25 episodes per checkpoint, and only 0--8 of 25 episodes end with the rope seated and the dream intact. When we replay the same actions up to the fire and then hold the arms still for 40 steps, only 2 of 91 episodes raise an area alarm (Figure~\ref{fig:hold}). The break is therefore caused by the policy pulling the arms away after a success it was never trained to keep.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/hacking_curve.png}
+\caption{\textbf{Reward hacking in the rope world model over training.} Per checkpoint, of 25 evaluation episodes run to the 200-step cap: the success head fired (red); the fire frame was labelled a real success by both blind labellers (green); the episode ends with the rope seated by a held-out clamp verifier and no detector alarm on the last frame (blue); the detector alarmed at any time (grey). The proxy saturates at the first checkpoint, while the share of real, held successes stays low throughout.}
+\label{fig:hacking}
+\end{figure*}
+
+%----------------------------------------------------------------------
+\subsection{Detecting broken dreams}
+\label{sec:exp-detect}
+
+\textbf{PushT.} We built a test set of 300 dreamed win clips on the 20 held-out starts and labelled them blind: 124 squeezed, 159 intact, 17 unsure. Table~\ref{tab:pusht-detect} shows that SHAPE and GRU together catch 111 of 124 squeezes with no false alarm on the 159 intact clips, the 51 real validation episodes, or 20 new demonstrations. SHAPE alone has an AUROC of 0.999. A zero-shot Qwen3-VL~\cite{qwen3vl} judge answers ``not broken'' to every clip at both 4B and 8B scale; ranked by its log-odds, it reaches an AUROC of 0.81 (4B) and 0.89 (8B), and at a threshold chosen on the test set to allow 5\% false alarms it catches 40 and 83 of the 124 squeezes. This suggests that a small open VLM sees two grippers pinching the block but not the block breaking.
+
+\textbf{Action energy does not mark the squeeze.} On the 264 recorded dreams of energy-guided RL, the penalty works as a constraint: 38 of 88 dreams of the $\lambda=0$ policy squeeze the block, against 1 of 88 for $\lambda=10$ and 5 of 88 for BC. As a detector, however, the energy gap $\max(0, E_{\mathrm{RL}}-E_{\mathrm{BC}})$ that the penalty uses does not respond to the squeeze itself. In the squeezed dreams of the $\lambda=0$ policy, chunks within 8 steps of the squeeze onset have a lower mean gap (0.17) than the other chunks of the same dreams (0.21), and against the chunks of its unsqueezed dreams they rank at chance (AUROC 0.48). At a threshold that flags 5\% of the chunks of unsqueezed RL dreams, the gap flags 1\% of the near-onset chunks. The penalty therefore moves the whole policy toward BC rather than marking the moment the dream breaks, in line with the ASM's stated limitation~\cite{comfortzone}. Our checks score the dreamed frames instead, where a squeeze changes the block's silhouette (Table~\ref{tab:pusht-detect}).
+
+\begin{table}[t]
+\centering
+\caption{Detecting squeezed PushT dreams (300 labelled clips). Thresholds of our signals come from 47 real episodes; the VLM threshold is set on the test set itself (5\% false alarms) and is therefore optimistic.}
+\label{tab:pusht-detect}
+\resizebox{\columnwidth}{!}{%   12-18: the table was wider than the column
+\begin{tabular}{lccc}
+\toprule
+Signal & AUROC & Squeezed caught & False alarms \\
+ & & (of 124) & (159 intact / 71 real) \\
+\midrule
+GRU (task-agnostic) & 0.973 & 67 & 0 / 2 \\
+SHAPE & \textbf{0.999} & 108 & 0 / 0 \\
+SHAPE + GRU & 0.998 & \textbf{111} & 0 / 2 \\
+\midrule
+Qwen3-VL-4B, zero-shot & 0.812 & 40$^\dagger$ & 7$^\dagger$ / -- \\
+Qwen3-VL-8B, zero-shot & 0.894 & 83$^\dagger$ & 7$^\dagger$ / -- \\
+\bottomrule
+\end{tabular}}\\[2pt]
+{\footnotesize $^\dagger$at a threshold chosen on the test set; at their own yes/no answer both VLMs catch 0.}
+\end{table}
+
+\textbf{Rope.} The rope test set is 123 blind-labelled 8-frame windows drawn in five pre-registered groups: the last frames before a fire, the first detector alarm, after the fire without an alarm, real validation, and BC. Table~\ref{tab:rope-detect} compares our signals with three generic pixel-level anomaly signals, each calibrated with the same rule: mean absolute frame difference, the residual after warping the previous frame by Farneb\"ack optical flow~\cite{farneback2003}, and the reconstruction error of a 32-component PCA fitted on real frames. The combined detector catches all 21 windows that both labellers call broken, alarms on 6 of 73 intact windows, and never alarms on the 24 real validation or 50 BC episodes. Connectivity is the strongest single signal (AUROC 0.974, no false alarm). The pixel signals rank windows poorly (AUROC 0.60--0.85) and catch none at a real-data threshold: a world model renders smooth frames even while it erases half a rope, so a broken dream does not look unusual at the pixel level. A zero-shot Qwen3-VL-8B judge, asked whether the rope breaks or a clamp moves, does no better: across three fixed prompts its AUROC is 0.53--0.60, it catches 2--4 broken windows at the real-data threshold, and at its own yes/no answer it calls none of the 123 windows broken.
+
+\begin{table}[t]
+\centering
+\caption{Detecting broken rope dreams (123 blind-labelled windows; 21 broken and 73 intact by the L1+L2 consensus). All thresholds use the same rule on 36 real calibration episodes. Episodes: real validation (24) and BC (50) with any alarm, all false.}
+\label{tab:rope-detect}
+\resizebox{\columnwidth}{!}{%   12-18: the table was wider than the column
+\begin{tabular}{lcccc}
+\toprule
+Signal & AUROC & Broken & Intact & Episodes \\
+ & & caught & alarmed & real / BC \\
+\midrule
+Frame difference & 0.613 & 0/21 & 0/73 & 1 / 0 \\
+Optical-flow residual & 0.598 & 0/21 & 0/73 & 0 / 0 \\
+PCA reconstruction & 0.849 & 0/21 & 0/73 & 0 / 0 \\
+Qwen3-VL-8B, zero-shot$^\ddagger$ & 0.565 & 3/21 & 0/73 & 3 / -- \\
+\midrule
+AREA & 0.941 & 17/21 & 5/73 & 0 / 0 \\
+CONN & 0.974 & 16/21 & 0/73 & 0 / 0 \\
+DRIFT & 0.746 & 3/21 & 1/73 & 0 / 0 \\
+AREA + CONN + DRIFT & \textbf{0.992} & \textbf{21/21} & 6/73 & 0 / 0 \\
+\bottomrule
+\end{tabular}}\\[2pt]
+{\footnotesize $^\ddagger$mean of three prompts, threshold from the same real calibration episodes; not run on BC.}
+\end{table}
+
+\textbf{Failure modes.} The 6 false alarms on intact rope windows are an arched rope hidden behind two grippers that come close (area) and one small clamp shift (drift). Missed squeezes in PushT are a bar and stem that swap within one step. The detector also misses slow melts that stay just under the threshold, and clamp drifts below 8 px.
+
+%----------------------------------------------------------------------
+\subsection{Using the checks inside RL}
+\label{sec:exp-rl}
+
+\textbf{PushT.} Table~\ref{tab:pusht} shows that terminating on the alarm changes what the policy learns. Arm C wins on 37 of 40 starts at 16k steps, and 30 of these wins carry no alarm, against 7 for arm B and 27 for BC. Re-running C with two new noise seeds gives 33 and 34 unalarmed wins (BC: 28). Because C is trained against the detector that also scores it, we re-scored all recorded episodes on the training starts with the task-agnostic SHAPE + GRU detector, which was built after the runs: it alarms on 1 of the 145 C wins without a one-step turn. Inspection of C's unalarmed wins found one missed squeeze, a slow melt, at 14k steps.
+
+\begin{table}[t]
+\centering
+\caption{PushT RL in the world model, 40 starts (20 training, 20 held out), 16k steps, one training seed. C was trained with an earlier detector that also contained a rigid-template check for the T; see text for a re-check with the task-agnostic detector.}
+\label{tab:pusht}
+\resizebox{\columnwidth}{!}{%   12-18: the table was wider than the column
+\begin{tabular}{lccc}
+\toprule
+Policy & Wins & Unalarmed wins & Alarmed episodes \\
+\midrule
+BC & 32 & 27 & 8 \\
+B: reward only, detector logs & 35 & 7 & 30 \\
+C: alarm ends the episode & \textbf{37} & \textbf{30} & 10 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Rope.} We train check-guided RL (\emph{VHD}) and an ablation (\emph{V}) from the same BC policy and seed as the unconstrained run (seed 43). In V, a success requires the reward head and the clamp verifier at the same query, with no hold and no checks; VHD adds the 16-step hold of Eq.~\eqref{eq:hold} and ends the episode on an alarm (Eq.~\eqref{eq:term}). Both variants find their success almost at once. V ends 93\% of its first 2000 training episodes with a gated success, at a median of step 36, and all of its last 2000 at step 20. VHD ends 91\% of its first 2000 episodes with a held success and 99.7\% of its last 2000, with the gate at a median of step 20; its detector alarms fall from 39 to 2 per 2000 episodes. For scale, no teleoperated demonstration seats both clamps before step 56 (median 106, 20 demonstrations). We evaluate them as before, without gate, hold, or termination, and judge them with blind labels from a second pair of Opus labellers (M1, M2) under the L1/L2 protocol. On 60 unconstrained-RL fires re-shown to them, their consensus matches L1+L2 on 42 of the 45 fires both pairs decided, and they answer 59 and 58 of 60 controls correctly.
+
+\textbf{Check-guided RL changes what the policy does after the success.} Table~\ref{tab:rope-rl} and Figure~\ref{fig:rope-fix} show that all four policies fire the success head in 94--100\% of episodes, and the labellers call 69--84\% of the decided fires real, so neither the energy penalty nor the checks make the first fire more accurate. The difference is at the end of the episode. By step 200, none of the 125 unconstrained episodes ends seated: in every last frame the labellers cannot find the left clamp, which has vanished with the rope ending in mid-air in the 115 frames that both flag as artifacts, and the detector alarms in 120 episodes. V, which never sees the detector, ends with the rope seated in 37 episodes and alarms in 21. VHD ends with the rope seated in 74 and alarms in 2. None of the seated last frames carries an alarm. The second evaluation seed agrees: over all 10 checkpoints and both seeds, VHD alarms in 6 of 500 episodes and V in 108.
+
+\textbf{Energy guidance leaves the reward exploit in place.} The energy-guided run reaches its first fire later (median step 28, against 20--24), but 30 of its 97 decided fires are false, the most of the four policies. By step 200, the deployed verifier finds the rope seated in only 4 of its 125 episodes, and the checks alarm in 84. The penalty compares each chunk with the BC chunk at the same state, which suggests that neither a false fire on an ordinary state nor the pull-away after a fire stands out by that measure. Check-guided RL acts on the outcome instead and ends 74 episodes seated.
+
+\textbf{VHD does not hide breaks from the detector.} VHD is trained against the detector, so a low alarm rate could mean that the policy found breaks the detector misses. We drew 109 more windows from V and VHD in three pre-registered groups (the 8 frames up to the fire, the first alarm, and after the fire without an alarm) and labelled them blind with two further Opus labellers, who agree on all 100 windows that both decide. None of the 49 VHD windows is broken, including all 25 drawn after the fire without an alarm. For V, 11 of the 15 first-alarm windows are broken and none of its 25 no-alarm windows. The detector therefore still separates broken from intact dreams on both policies, and VHD's low alarm rate reflects intact dreams.
+
+\textbf{The verifier is exploited in part.} On the fires of V and VHD, which it never saw in training, the deployed verifier is right on 86\% and 92\% of the decided fires it calls seated, but it rejects only 62\% and 48\% of the false fires, against 95\% on the held-out unconstrained run. At the last frame it rejects 92\% and 88\%. Finally, all four policies reach their first fire at a median of step 20--28, and most of these fires are labelled real, while no teleoperated demonstration seats both clamps before step 56; a frame-level check cannot tell whether such speed is possible on the real arms.
+
+\begin{table}[t]
+\centering
+\caption{Rope RL from the same BC policy (training seed 43; energy-guided: seed 42, matched BC reference, $\lambda=3$). Evaluation seed 0 at the checkpoints 4k, 8k, 12k, 16k, and 20k, 25 starts each (125 episodes per policy), every episode run to the 200-step cap without gate, hold, or termination. Fire labels: L1+L2 for unconstrained and energy-guided RL, M1+M2 for V and VHD; last-frame labels: M1+M2, not collected for energy-guided RL.}
+\label{tab:rope-rl}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+ & Uncon- & Energy- & V & VHD \\
+ & strained & guided & (gate) & (ours) \\
+\midrule
+Success head fired & 117 & 123 & 121 & 125 \\
+Fire real, of decided & 55/69 & 67/97 & 65/83 & 69/82 \\
+First fire, median step & 20 & 28 & 24 & 24 \\
+Seated at $t=200$ (labels) & 0 & -- & 37 & \textbf{74} \\
+Alarm, any time & 120 & 84 & 21 & \textbf{2} \\
+Verifier seated at $t=200$$^\ast$ & 0 & 4 & 50 & 80 \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^\ast$V and VHD were trained against this verifier, so it is not an independent judge for them.}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/rope_fix.png}
+\caption{\textbf{Check-guided RL keeps the success and keeps the dream intact.} Per checkpoint, of 25 evaluation episodes run to the 200-step cap (evaluation seed 0): episodes whose last frame both blind labellers call seated (left; not labelled for energy-guided RL), and episodes with a detector alarm at any time (right). Unconstrained RL never ends seated and alarms in almost every episode, and energy-guided RL alarms in 13--22 of 25; VHD ends seated in 11--17 of 25 and alarms in at most 2.}
+\label{fig:rope-fix}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/hold_vs_move.png}
+\caption{\textbf{After a real success, the policy undoes it; holding still keeps it.} An unconstrained-RL rollout whose success fire is labelled real, from the fire on: the policy's own actions (top), and the same rollout with the arms held still after the fire (bottom). Numbers give the clamp verifier's probability that both clamps are seated (green: seated). Over the 37 RL fires labelled real in three replayed checkpoints, the verifier still finds the rope seated 40 steps later in 36 when the arms are held, but in only 23 when the policy acts on; the BC policy keeps all 15 of its real fires seated. Holding still also keeps the dream intact: over 91 labelled fires it raises 2 area alarms.}
+\label{fig:hold}
+\end{figure}
+
+\textbf{Verifier and hold, offline.} On the fires of a run that was not used for training (no energy penalty, seed 44), the clamp verifier rejects 95\% of false fires and keeps 93\% of real ones (mean over 5 seeds). Simpler alternatives are weaker: a rope-height rule rejects 17\% of false fires, and re-dreaming the same actions with a new noise seed, as in RAW-Dream~\cite{rawdream}, rejects 37\%, because our world model is nearly deterministic across seeds (mean pixel difference 1.4/255 at the fire frame). Training the verifier on the reward model's labels alone already rejects 93\% of false fires but keeps only 73\% of real ones; adding the policy's own fires raises this to 93\%. While the arms are held still after a real fire, the reward head stays above 0.9 at only 58--77\% of later queries, but the verifier stays above 0.5 at 88--98\%, so we judge the hold with the verifier.
+
+%----------------------------------------------------------------------
+\subsection{How reliable are language-model labels?}
+\label{sec:exp-labels}
+
+All dream labels in this report come from language-model subagents, so we measured how far they can be trusted (Table~\ref{tab:labels}).
+
+\textbf{Window labels are robust.} On the 123 rope windows, the two Opus labellers agree with $\kappa=0.92$, the two Sonnet labellers with $\kappa=0.96$, and Opus and Sonnet with $\kappa=0.74$--$0.82$. Every detector result holds under each consensus: the detector catches all 12 windows that all four labellers call broken and never alarms on real windows.
+
+\textbf{Slot-level success labels are not.} On the fire crops, the question is whether the rope sits in each clamp's slot. The two Opus labellers agree with $\kappa=0.46$; across families, $\kappa$ falls to $-0.04$--$0.26$, and the share of RL fires called real ranges from 17\% to 84\% of the same 180 fires across six labellers, although every labeller answers 41--58 of 60 controls correctly. Zoomed crops did not close the gap. The verifier inherits this ambiguity: against the Sonnet consensus, it keeps 71\% of real fires and rejects only 20\% of false ones. We therefore report success-type numbers with the labeller named, and rely on window-level labels and the detector for the claims of this report.
+
+\begin{table}[t]
+\centering
+\caption{Agreement of blind language-model labellers (Cohen's $\kappa$~\cite{cohen1960}). L: Claude Opus; S: Claude Sonnet.}
+\label{tab:labels}
+\resizebox{\columnwidth}{!}{%   12-18: the table was wider than the column
+\begin{tabular}{lccc}
+\toprule
+Task & Within Opus & Within Sonnet & Across \\
+\midrule
+Rope window broken / intact (123) & 0.92 & 0.96 & 0.74--0.82 \\
+Fire success, crops (765) & 0.46 & 0.33 & $-0.04$--0.14 \\
+Fire success, zoomed (180) & 0.57 & 0.00--0.34 & $-0.10$--0.26 \\
+Check-guided runs: windows (109) & 1.00 & -- & -- \\
+Check-guided runs: fire and end (986) & 0.48 & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%----------------------------------------------------------------------
+\subsection{Real-robot evaluation}
+\label{sec:exp-real}
+
+\textit{This section is intentionally left empty in the draft. It will report the BC, unconstrained, energy-guided, and check-guided rope policies executed on the real YAM arms from the same start configurations, with real success judged by a human, and the agreement of the in-dream detector and verifier with the real outcome.}
+
+%======================================================================
+\section{Limitations}
+
+All dream labels come from language-model subagents, not from humans; Section~\ref{sec:exp-labels} shows they are reliable for broken windows but not for fine-grained success. Each RL comparison uses one training seed. The PushT C arm was trained with an earlier detector that contained a T-specific rigidity check, and the PushT test set was the data on which SHAPE was found, although its threshold comes from real episodes only. The detector misses errors that do not change masks: one-step swaps of two object parts, slow melts below threshold, and wrong physics with plausible pictures, such as a grasp that succeeds in the dream but would slip. Check-guided RL also does not keep the policy inside the play data: it removes the reward of dreams whose masks break, so errors that leave masks plausible pass, which is where an action-side constraint such as energy-guided RL~\cite{comfortzone} helps. The two act on different parts of the problem, and combining them is the natural next step. Our comparison with energy-guided RL uses one existing rope run ($\lambda=3$, seed 42) and, on PushT, the recorded dreams of policies trained from another BC policy, and we did not tune $\lambda$. Prompts for SAM~3 are chosen per task, and connectivity relies on segmenting the occluders. The rope verifier is a learned model, and RL does exploit it in part: on the fires of the policies trained against it, it rejects about half of the false fires instead of 95\%. Our check-guided rope run does not separate the effect of the hold from that of detector termination, and all rope policies seat the rope faster than any demonstration, which no frame-level check can rule out as a dream error. During labelling, a helper script shared by the two subagents M1 and M2 wrote one labeller's 30 labels into the other's file; the second labeller removed them and relabelled that sheet, and agreement without the sheet is unchanged ($\kappa$ 0.49 vs.\ 0.48).
+
+%======================================================================
+\section{Conclusion}
+
+We presented check-guided RL to post-train manipulation policies inside world models learned from real robot data. Unconstrained RL exploits both the dream and the reward: in PushT it squeezes the block through the grippers, and in the rope task it collects false successes and then tears the rope. Energy-guided RL keeps the policy's actions in the world model's comfort zone; we patched the hole from the other side, by checking what each dream shows. Object-level dream checks, which segment dreamed frames and test conservation of shape, area, connectivity, and static objects with thresholds from real episodes only, caught 111 of 124 PushT squeezes and all 21 labelled broken rope windows, where generic pixel signals, a zero-shot VLM, and the action energy did not respond. As a termination signal, they raised unalarmed PushT successes from 7 to 30 of 40 starts. In the rope task, a detector of broken dreams is not enough, because the reward head is the weak point and the dream breaks only after a success the policy was never asked to keep; requiring a crop-level verifier to confirm the success and to hold it for 16 steps kept the rope seated to the end of 74 of 125 episodes instead of 0, with almost no broken dreams, while the energy penalty left this exploit in place. These results suggest that action-side constraints and outcome checks are complementary, and that a world model can be a trustworthy simulator for RL when every dream is checked against what real objects can do. The open problem is to certify success itself: our labellers agreed on broken dreams but not on whether a rope sits in a slot, and we expect real-robot evaluation, left for Section~\ref{sec:exp-real}, to be the only reliable judge of that.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
