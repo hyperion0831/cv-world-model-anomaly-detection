@@ -1,3 +1,26 @@
+# Final Project Submission — Branch Guide
+
+> **The final project is on the [`ood-detect`](https://github.com/hyperion0831/cv-world-model-anomaly-detection/tree/ood-detect) branch, not on this one.**
+>
+> **Catching Broken Dreams: Visual Consistency-Guided Reinforcement Learning in World Models**
+> Tiansheng Dai, Yiru Wu
+
+| go to | link |
+|---|---|
+| **Final Project Codebase** (`ood-detect` branch) | https://github.com/hyperion0831/cv-world-model-anomaly-detection/tree/ood-detect |
+| **Final Report PDF** | https://github.com/hyperion0831/cv-world-model-anomaly-detection/blob/ood-detect/paper_rss2027/main.pdf |
+| **Dream Checks & Detectors** (`ood/`) | https://github.com/hyperion0831/cv-world-model-anomaly-detection/tree/ood-detect/ood |
+
+| branch | what it has |
+|---|---|
+| [`ood-detect`](https://github.com/hyperion0831/cv-world-model-anomaly-detection/tree/ood-detect) | Final project: experiment code, detector scripts and weights, and the final report (source and PDF). Its README has the code map and lists what is not included |
+| `main` (this branch) | Milestone 1: literature reading notes and early exploration (teleoperation, MPPI, template fitting, five-frame GRU) |
+
+The two branches have separate histories. Everything below describes the Milestone 1 material only; statements such as "not yet
+implemented" refer to that stage.
+
+---
+
 # CV Course Project
 
 [英文文献调研笔记](docs/literature-review/) · [下载 PDF](docs/literature-review/reading-notes.pdf)。29 篇关于世界模型与生成视频物理错误的原始研究，按减错方法和评测方式整理。
