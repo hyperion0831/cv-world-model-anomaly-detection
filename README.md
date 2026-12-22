@@ -1,4 +1,48 @@
-# IWS + DICE-RL
+# Catching Broken Dreams: Visual Consistency-Guided Reinforcement Learning in World Models
+
+**Authors:** Tiansheng Dai, Yiru Wu (New York University). Course final project, Agent Track, research project.
+
+**Final report:** [`paper_rss2027/main.pdf`](paper_rss2027/main.pdf)
+
+## Final Project Overview & Branch Guide
+
+A policy trained by RL inside a learned world model can exploit the model's errors: it squeezes a rigid block until it deforms, or
+tears a rope, and still collects reward. Visual Consistency-Guided RL (VCG-RL) segments the objects in every dreamed frame with SAM 3,
+checks that they still behave like real objects, and ends the episode as a failure when a check raises an alarm. The thresholds of the
+report's five checks (SHAPE, MOTION, AREA, CONN, DRIFT) come from real robot episodes only.
+
+### Branch Guide
+
+| branch | what it has |
+|---|---|
+| [`ood-detect`](https://github.com/hyperion0831/cv-world-model-anomaly-detection/tree/ood-detect) (this branch) | **The final project**: detectors, RL in the world models, analysis and figure scripts, report source and PDF |
+| [`main`](https://github.com/hyperion0831/cv-world-model-anomaly-detection/tree/main) | Milestone 1: literature reading notes and the early exploration (teleoperation, MPPI, template fitting, five-frame GRU) |
+
+The two branches have separate histories and are not meant to be merged.
+
+### VCG-RL Code Map
+
+| path | what it is |
+|---|---|
+| `ood/` | PushT and general object-level checks. `general/`: the report's SHAPE (mask VAE) and MOTION (GRU over mask latents) checks. `online.py`: the detector that runs inside PushT RL; it is the earlier version (GRU + rigid T template) that variant C was trained with. See [`ood/README.md`](ood/README.md) (Chinese) |
+| `ood/rope/` | Two-arm rope checks AREA, CONN and DRIFT. `judge_server.py`: the online SAM 3 measuring server. `analysis/`: detector, clamp verifier, hold and labelling analysis |
+| `ood/vlm/` | Zero-shot Qwen3-VL baseline, and the PushT test set: building, blind labelling and control scripts. The pixel-level baselines are in `ood/rope/analysis/rope_fix/` (`baselines.py`, `novelty*.py`) |
+| `ood/viz/` | Diagnostic plots: timelines, ROC, rope rasters and strips, calibration |
+| `rl/dice/` | DICE-RL in the world models. `wm_wrapper.py` runs the PushT detector online and ends the episode on an alarm |
+| `repro_assets/ood/` | Detector weights: mask VAE, GRUs, rope clamp verifier |
+| `paper_rss2027/` | Final report: `main.tex`, `build_pdf.sh`, `main.pdf`; `figs/` and the scripts that draw them in `fig_src/` |
+
+**What is not in this branch**
+
+- The rope RL training code with the verifier gate, the 16-step sustained hold and alarm termination (variants V and VHD in the
+  report). It is on the `rope_fix` branch of our separate RL repository (`iws-rl`); `rl/dice/yam_rope/` here is the version before
+  those changes.
+- World-model and policy checkpoints, SAM 3 weights, robot data and recorded rollouts. Many analysis scripts read them by absolute path
+  on our workstation, so they document how each number was made but do not run from a clean clone.
+
+---
+
+# Codebase: IWS + DICE-RL
 
 World models of robot tasks (IWS), DICE-RL policy training inside them, and the code that runs the policies on the real robots.
 

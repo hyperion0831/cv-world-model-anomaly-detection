@@ -1,0 +1,373 @@
+% =====================================================================
+% Catching Broken Dreams -- course final report (Agent Track, research project).
+% 2026-12-21: prose draft in the IEEEtran template of the lab's RSS 2027 submission. Per the user, the report does not
+% compare with energy-guided RL; that project is only named as the source of reused data, models and runs (user, 12-21). Red [TBD] = team.
+% Sources of numbers: outputs/diagnostics/viz_20261221 (README_zh.md, res/*.json), rope_fix_20261216/res, report/main.tex.
+% =====================================================================
+\RequirePackage[T1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\usepackage{times}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{newunicodechar}
+  \newunicodechar{’}{\textquoteright}
+  \newunicodechar{“}{\textquotedblleft}
+  \newunicodechar{”}{\textquotedblright}
+\fi
+\usepackage[numbers]{natbib}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[bookmarks=true,hidelinks]{hyperref}
+
+\newcommand{\manuscripttitle}{Catching Broken Dreams: Visual Consistency-Guided Reinforcement Learning in World Models}
+\hypersetup{pdftitle={\manuscripttitle},pdfauthor={}}
+\newcommand{\TBD}[1]{\textcolor{red}{[TBD: #1]}}
+
+\begin{document}
+
+\title{\manuscripttitle}
+\author{%
+  \begin{tabular}{@{}c@{\hspace{3.2em}}c@{}}
+    Tiansheng Dai & Yiru Wu \\[-1pt]
+    {\small \href{mailto:td2828@nyu.edu}{td2828@nyu.edu}} & {\small \href{mailto:yw8174@nyu.edu}{yw8174@nyu.edu}}
+  \end{tabular}\\[4pt]
+  {\small New York University}\\[1pt]
+  {\small Course final report, Agent Track, research project}\\[1pt]
+  {\small Code: \url{https://github.com/hyperion0831/cv-world-model-anomaly-detection}}%
+}
+
+\IEEEoverridecommandlockouts
+\makeatletter
+\IEEEaftertitletext{%
+  \noindent\begin{minipage}{\textwidth}
+  \def\@captype{figure}%
+  \centering
+  \includegraphics[width=\textwidth]{figs/teaser.pdf}
+  \caption{\textbf{Visual Consistency-Guided RL.} \textbf{Left.} In simulation, an unconstrained policy deforms a rigid PushT block or tears a rope. \textbf{Middle.} VCG-RL checks object masks (blue) in each simulated frame. In this example, both clamps hold the rope when the reward model predicts success, yet continued pulling tears the rope at step 35. Crossing the calibrated check threshold triggers an alarm that terminates the training episode as a failure. \textbf{Right.} On PushT, the valid win rate (without an alarm) rises from 18\% to 75\% over 40 starts using an earlier online detector (Table~\ref{tab:pusht}). On the rope task, combining the checks, verifier, and 16-step hold raises confirmed final success from 0\% to 59\% across 125 episodes (Table~\ref{tab:rope}), where both blinded annotators confirm final placement in both clamps. Bottom frames compare final states from the same start.}
+  \label{fig:teaser}
+  \end{minipage}\par
+  \vspace{.6\baselineskip}%
+}
+\makeatother
+\maketitle
+
+% ---------------------------------------------------------------------
+\begin{abstract}
+Learned world models let robots improve manipulation policies through reinforcement learning (RL) without further real-world interaction. Yet policies can exploit simulation errors by producing physically impossible outcomes or fooling a learned success detector. We introduce Visual Consistency-Guided RL (VCG-RL), a method that uses object segmentation to detect physically implausible changes in simulated video. In each frame, VCG-RL measures the shape, area, and connectivity of segmented objects alongside any drift of static fixtures, with thresholds calibrated solely on real robot trajectories. During training, exceeding any threshold terminates the episode as a failure. Moreover, when a fine-tuned reward model predicts success, a crop-level verifier inspects close-up views of the goal region across subsequent frames to confirm that the goal condition persists. On PushT and a bimanual rope manipulation task, our checks detect 90\% and 100\% of labeled physical failures, raising valid task success from 18\% to 75\% and from 0\% to 59\%, respectively. These results suggest that a world model can serve as a trustworthy simulator for RL when every dream is checked against what real objects can do.
+\end{abstract}
+
+\IEEEpeerreviewmaketitle
+
+% ---------------------------------------------------------------------
+\section{Introduction}
+
+An action-conditioned video world model predicts what a robot will see after a sequence of actions. Models such as the Interactive World Simulator (IWS)~\citep{iws} learn from recorded robot trajectories to generate training data, evaluate policies, and simulate interaction for reinforcement learning (RL)~\citep{worldgymnast}. During RL inside such a simulated trajectory, or \emph{dream}, a policy can exploit prediction errors in a fixed world model to earn higher rewards~\citep{mbpo}. A learned reward model can likewise assign high scores to failed attempts~\citep{critichack}, inflating apparent success rates in simulation.
+
+Two manipulation tasks illustrate both failure modes (Figure~\ref{fig:teaser}). In PushT, an unconstrained policy squeezes a rigid block between the grippers, causing the world model to deform the block into a high-reward pose. In the bimanual rope task, the learned reward model can predict success even when only one clamp holds the rope (Figure~\ref{fig:method}b); as the arms withdraw, the simulated rope tears or a clamp vanishes. Neither behavior occurs in the real demonstrations.
+
+How can physically implausible outcomes be caught without running the policy on a real robot? Existing remedies penalize uncertain dynamics predictions~\citep{mopo} or keep actions near the training data~\citep{td3bc}, yet neither inspects the generated video directly. On the rope task, pixel-level anomaly scores detect 0\% of labeled failures, and a calibrated zero-shot vision-language model (VLM) detects only 14\% (Section~\ref{sec:exp-detect}). Object masks expose these violations directly: a rigid block alters its shape, a fixed clamp shifts, or an unobstructed gap opens in a rope.
+
+To address this, we propose Visual Consistency-Guided RL (VCG-RL, Figure~\ref{fig:teaser}). Short text prompts guide a segmentation model to extract object masks in each simulated frame, and conservation checks monitor mask shape, area, connectivity, and static position against thresholds calibrated solely on held-out real trajectories. During RL, any threshold violation ends the episode with a failure penalty. Where a learned reward model governs termination, as in the rope task, a crop-level verifier inspects each clamp after a predicted success and requires the placement to hold for 16 additional steps. Integrated into DICE-RL~\citep{dicerl} across two real-data world models, VCG-RL raises the valid PushT win rate from 18\% to 75\% and increases confirmed final rope placement from 0\% to 59\%.
+
+Our main contributions are threefold:
+\begin{itemize}
+\item \textbf{Object-level dream checks.} Mask-based conservation checks calibrated solely on real trajectories detect 90\% of labeled PushT squeezes and 100\% of labeled rope failures, with 0\% false alarms on intact PushT clips, real rope validation episodes, and behavior cloning (BC) simulations.
+\item \textbf{Visual Consistency-Guided RL.} Online alarm termination and sustained crop-level goal verification prevent physical and reward exploitation without dynamics ensembles, real-robot rollouts, or action-space restrictions.
+\item \textbf{Rigorous evaluation on two real-data world models.} Planted controls and cross-family VLM audits validate our blinded evaluation and confirm that VCG-RL preserves physical consistency rather than evading the checks.
+\end{itemize}
+AI coding agents assisted in writing code, running experiments, preparing figures, and drafting this Agent Track report; Appendices~\ref{sec:agentlog} and~\ref{sec:contributions} detail our agent workflow and individual team contributions.
+
+% ---------------------------------------------------------------------
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/method.pdf}
+\caption{\textbf{Method.} As the policy acts in the world model, the reward model predicts a reward $r_t$ and success probability $P_t$, while dream checks monitor object masks in every frame. Any alarm replaces $r_t$ with a failure penalty and terminates the episode (Eq.~\ref{eq:term}). \textbf{(a)} Blue marks the current mask, black the initial reference, and red the detected violation. SHAPE measures $1-\mathrm{IoU}$ between $m_t$ and its reconstruction $\hat m_t$. MOTION (labeled GRU) scores temporal dynamics across 24 frames (four shown). AREA compares visible rope area against its initial value. CONN flags gaps in the rope not explained by a visible occluder. DRIFT tracks vertical shift of static fixtures (the right clamp shifts while the left disappears). Bottom: each check's threshold is set to the second-highest peak across real calibration episodes. \textbf{(b)} After the reward model and crop verifier agree on success, the policy continues acting for 16 steps and the verifier must confirm placement at every query. Example crops contrast a valid placement against a false positive with an empty right clamp.}
+\label{fig:method}
+\end{figure*}
+
+\section{Related Work}
+
+\textbf{RL in learned world models.} MBPO~\citep{mbpo} and Dreamer~\citep{dreamerv3} train policies on simulated trajectories, limiting compounding error through short rollouts or continual environment interaction. Recent work extends RL to video world models for vision-language-action policies~\citep{worldgymnast,wmpo}, where policies can exploit simulator artifacts~\citep{worldvlaloop}. While iterative real-world data collection can update the world model online~\citep{vlaw}, our setting keeps the world model fixed throughout RL.
+
+\textbf{Policy constraints and reward hacking.} Offline model-based methods penalize or terminate uncertain rollouts using dynamics ensembles~\citep{morel,mopo}, and behavior regularization constrains actions toward the dataset~\citep{td3bc}. Policies also over-optimize learned rewards as training progresses~\citep{gao2022scaling}; reward ensembles mitigate this risk~\citep{reward_ensembles}, yet manipulation policies still exploit classifier false positives~\citep{vice}. Rather than constraining actions, VCG-RL audits simulated frames directly and verifies sustained goal completion.
+
+\textbf{Hallucination detection in generated video.} Learned hallucination scores~\citep{hawmpo} and latent uncertainty~\citep{hansenwang} flag errors on simulated benchmarks, yet latent states can drift back toward the training distribution even as visual errors grow~\citep{biaseddreams}, and standard out-of-distribution scores often miss planner-induced exploits~\citep{roundtrip}. Video models also struggle with object permanence under occlusion~\citep{persistbench}. Building on calibrated runtime failure detection~\citep{faildetect}, VCG-RL calibrates conservation thresholds directly on object masks from real trajectories.
+
+% ---------------------------------------------------------------------
+\section{Method}
+\label{sec:method}
+
+\subsection{Problem Formulation}
+\label{sec:problem}
+Given real trajectories from a target environment $\mathcal{W}$, an action-conditioned world model $\widehat{\mathcal{W}}$ learns to predict future frames from past observations and actions. Starting from a BC policy pretrained on a small set of teleoperated demonstrations, RL fine-tunes the policy exclusively inside $\widehat{\mathcal{W}}$ using a reward model that predicts step reward $r_t$ and success probability $P_t$. Two failure modes can decouple simulated return from real-world performance: a \emph{broken dream} depicts a physically impossible transition, whereas a \emph{false success} assigns high $P_t$ to an unsuccessful state. Assuming no online access to $\mathcal{W}$ or labeled failures during RL, VCG-RL relies only on the real training episodes and short object text prompts to extract masks (Section~\ref{sec:masks}), test physical consistency (Section~\ref{sec:checks}), and gate RL rewards and termination (Section~\ref{sec:rl}).
+
+\subsection{Object Masks}
+\label{sec:masks}
+SAM~3~\citep{sam3} segments each simulated frame from concise class prompts: ``pink block'' for PushT, and ``blue rope'', ``black clip'', ``black robot arm'', and ``white plastic'' for the rope task. Nine frames from a single episode are tiled into a $3\times3$ grid per inference call. Because SAM~3 computes one shared presence score per grid, frames from different parallel environments are never mixed.
+
+\subsection{Object-Level Dream Checks}
+\label{sec:checks}
+Five category-agnostic signals measure physical conservation on the extracted masks (Figure~\ref{fig:method}a).
+\textbf{SHAPE.} A variational autoencoder trained on real masks reconstructs each current mask; $1-\mathrm{IoU}$ between the mask and its reconstruction quantifies unfamiliar deformation (Figure~\ref{fig:checks}).
+\textbf{MOTION.} A causal gated recurrent unit (labeled GRU in Figure~\ref{fig:method}a) processes 24-frame windows $x_{t-23:t}$ containing autoencoder latents, mask center, reconstruction error, and area, trained to separate real sequences from synthetic corruptions (abrupt turns, local warps, cuts, stretches, skews, jumps, and splices).
+\textbf{AREA.} Fractional area loss $1-A_t/A_0$, where $A_0$ is the median mask area over the first five frames, captures vanishing parts or heavy occlusion.
+\textbf{CONN.} Mask components bridged by a dilated visible occluder (such as a gripper) are merged; $1-A_{\mathrm{main}}/A_t$ measures the mask fraction outside the largest merged component $A_{\mathrm{main}}$.
+\textbf{DRIFT.} Pixels occupied by an object mask in at least 80\% of real frames form static anchors; tracking the nearest mask instance yields vertical displacement $|y_t-y_0|$ from its initial three-frame median $y_0$.
+PushT uses SHAPE and MOTION because the block is rigid, whereas the deformable rope task uses AREA, CONN, and DRIFT.
+
+\textbf{Calibration on real data.} MOTION, AREA, CONN, and DRIFT apply a two-frame persistence filter $\tilde s_t=\min(s_{t-1},s_t)$, while SHAPE uses $\tilde s_t=s_t$ to catch single-step bar-stem swaps. Across held-out real episodes, the second-highest per-episode peak of $\tilde s$ sets each check's threshold, tolerating one real outlier without requiring failure labels. Any check exceeding its threshold raises an alarm.
+
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/checks.pdf}
+\caption{\textbf{Reconstruction errors reveal changes in block shape.} Trained on real PushT masks, the autoencoder fails to redraw deformed blocks (third row). Bottom bars plot SHAPE scores normalized by the real-data threshold across 51 real episodes, 159 intact simulations, and three squeeze modes (9 missing-part, 24 deformed, and 91 bar-stem swap clips). Each column displays the peak frame of the median-scoring clip in its group.}
+\label{fig:checks}
+\end{figure}
+
+\subsection{Visual Consistency-Guided RL}
+\label{sec:rl}
+VCG-RL builds on DICE-RL~\citep{dicerl}, learning a residual policy over the frozen BC actor while keeping the actor, critic, and action space unchanged. Online checks monitor every parallel environment during training, and an alarm at step $t$ terminates the episode with failure reward
+\begin{equation}
+\tilde r_t = r_{\mathrm{fail}}(t)\ \text{if an alarm is raised at } t, \quad \tilde r_t = r_t \ \text{otherwise},
+\label{eq:term}
+\end{equation}
+chosen so a broken simulation never outperforms the worst valid rollout ($r_{\mathrm{fail}}=-500$ for PushT; $r_{\mathrm{fail}}(t)=r_t-(T_{\max}-t)$ for rope). PushT checks run at every step, whereas rope checks process accumulated frames every 8 steps. Unlike action priors, Eq.~\eqref{eq:term} leaves action exploration unrestricted.
+
+\textbf{Verifying sustained success.} Because physically intact frames can still trigger false reward predictions, the rope task pairs its fine-tuned $128\times128$ Robometer reward model~\citep{robometer} with a crop-level clamp verifier. At $128\times128$ resolution, only a few pixels separate a seated rope from one resting atop a clamp. Three convolutional classifiers score $32\times32$ crops centered on each clamp (trained on 8{,}156 simulated BC and demonstration crops plus blinded RL annotations); averaging the product of left and right clamp probabilities across the ensemble yields $v_t$. A candidate success gate opens at $t_g$ when $P_t\ge0.9$ and $v_t\ge0.5$. The policy must then continue acting for 16 steps: the episode succeeds at $t_g+16$ only if no physical alarm occurs and $v_{t'}\ge0.5$ at every query $t'\in(t_g,t_g+16]$, otherwise the hold resets.
+
+% ---------------------------------------------------------------------
+\section{Experimental Setup}
+\label{sec:eval}
+Experiments are conducted in two fixed IWS world models~\citep{iws} trained on real robot trajectories~\citep{comfortzone}, addressing three questions: (1)~Does VCG-RL improve valid task success over unconstrained RL by preventing policies from exploiting model and reward errors? (2)~Do object-level mask checks detect physical failures that pixel-level scores and zero-shot VLMs miss? (3)~Why are online episode termination and sustained-success verification both necessary during training? Appendix~\ref{sec:details} provides training and protocol details.
+
+\subsection{Tasks and Policy Evaluation}
+In each task, unconstrained DICE-RL and VCG-RL fine-tune the same BC policy (pretrained on 20 demonstrations). At test time, physical alarms are logged passively without ending the episode.
+
+\textbf{PushT.} A robot pushes a rigid T-shaped block to align with a target pose. Evaluation tracks the overall win rate, the valid win rate (wins without a physical alarm), and the alarm rate.
+
+\textbf{Rope.} Two arms press a deformable rope into two fixed clamps. Alongside unconstrained RL and VCG-RL, a gate-only baseline terminates training episodes upon initial agreement between the reward model and verifier, omitting the 16-step hold and physical checks. The primary metric is confirmed final success: the percentage of episodes in which two blinded language-model annotators both confirm placement in both clamps at the final frame.
+
+\subsection{Detection Benchmarks and Metrics}
+Offline failure detection is evaluated on blinded, labeled simulation clips from both tasks alongside real and BC control episodes to measure false alarms (Appendix~\ref{sec:sampling}). Our object-level checks are compared against zero-shot Qwen3-VL~\citep{qwen3vl} on both tasks and three pixel-level anomaly scores (frame difference, optical-flow residual, and PCA reconstruction) on the rope task under the identical real-data calibration rule. Metrics are AUROC, failure detection rate (recall), and false-alarm rate.
+
+\section{Results}
+\label{sec:results}
+\subsection{Policy Performance}
+\label{sec:exp-rl}
+\textbf{PushT.} Unconstrained RL raises the nominal win rate over BC from 80\% to 88\%, but it triggers physical alarms in 75\% of episodes by squeezing and deforming the rigid block (Table~\ref{tab:pusht}). As a result, its valid win rate drops to 18\%. Terminating broken simulations with VCG-RL cuts the alarm rate to 25\% and quadruples the valid win rate to 75\%, surpassing BC (68\%) while achieving a 93\% total win rate. This advantage persists on held-out starting poses, where VCG-RL achieves 60\% valid wins compared with 5\% for unconstrained RL and 50\% for BC. Rescoring offline with SHAPE and MOTION reproduces the same 75\% valid win rate.
+
+\begin{table}[!t]
+\centering
+\caption{PushT policy performance ($N=40$ episodes). Valid wins reach the target pose without triggering a physical alarm. Only VCG-RL uses alarms to terminate episodes during training.}
+\label{tab:pusht}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & Win rate & Valid win rate & Alarm rate \\
+\midrule
+BC & 80\% & 68\% & 20\% \\
+Unconstrained RL & 88\% & 18\% & 75\% \\
+VCG-RL (ours) & \textbf{93\%} & \textbf{75\%} & 25\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/raster.pdf}
+\caption{\textbf{Rope placement after the first predicted success.} Grey marks episodes before the first prediction, pale green those with a prediction and no alarm, and red those with an alarm at or before the current step. Dark green bars show final placements confirmed by both annotators at step 200 (30\% for the gate-only policy V and 59\% for VCG-RL across $N=125$ episodes per RL method; $N=50$ for BC without final-frame annotations).}
+\label{fig:raster}
+\end{figure*}
+
+\textbf{Rope.} Across all three RL policies, the learned reward model predicts success in 94--100\% of episodes, yet their actual final outcomes diverge sharply (Table~\ref{tab:rope}, Figure~\ref{fig:raster}). Under unconstrained RL, continued arm motion breaks the simulation in 96\% of episodes by tearing the rope or erasing the left clamp, resulting in 0\% confirmed final success. Ending training episodes at initial verifier agreement (gate only) lowers the alarm rate to 17\% and reaches 30\% confirmed final success. Adding online physical checks and the 16-step hold (VCG-RL) nearly doubles confirmed final success to 59\% while cutting the physical alarm rate to 2\%. Figure~\ref{fig:strip} shows this progression from the same start: unconstrained RL tears the rope, the gate-only policy lets it slip free, and VCG-RL keeps it seated in both clamps.
+
+\begin{table}[!t]
+\centering
+\caption{Rope policy outcomes ($N=125$ episodes per policy). Confirmed rates require agreement from two blinded annotators.}
+\label{tab:rope}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Metric & Unconstrained & Gate only & VCG-RL (ours) \\
+\midrule
+Predicted success & 94\% & 97\% & 100\% \\
+First-prediction precision & 80\% & 78\% & \textbf{84\%} \\
+Physical alarm rate & 96\% & 17\% & \textbf{2\%} \\
+Confirmed final success & 0\% & 30\% & \textbf{59\%} \\
+Final success (verifier)$^\ast$ & 0\% & 40\% & 64\% \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^\ast$The verifier guided training for both the gate-only and VCG-RL policies.}
+\end{table}
+
+\subsection{Physical Failure Detection}
+\label{sec:exp-detect}
+\textbf{Block deformation.} Object-mask checks reliably separate intact blocks from deformed ones using thresholds calibrated only on real data (Table~\ref{tab:detect}, Figure~\ref{fig:checks}). SHAPE alone detects 87\% of squeezes with 0\% false alarms on both intact simulations and real trajectories. Combining SHAPE and MOTION raises recall to 90\% (0.998 AUROC), with 0\% false alarms on intact simulations and 3\% on real episodes. By contrast, zero-shot Qwen3-VL (4B and 8B) classifies every deformed clip as intact (0\% recall).
+
+\begin{table}[!t]
+\centering
+\caption{Offline physical failure detection. Recall is measured on labeled failures; false-alarm rates are reported separately on intact simulations and on real or BC control episodes.}
+\label{tab:detect}
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & AUROC & Recall & False-alarm rate \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{PushT block deformation}} \\
+Qwen3-VL-4B, zero-shot & 0.812 & 0\%$^\dagger$ & 0\%$^\dagger$ / -- \\
+Qwen3-VL-8B, zero-shot & 0.894 & 0\%$^\dagger$ & 0\%$^\dagger$ / -- \\
+MOTION & 0.973 & 54\% & 0\% / 3\% \\
+SHAPE & \textbf{0.999} & 87\% & 0\% / 0\% \\
+SHAPE + MOTION (ours) & 0.998 & \textbf{90\%} & 0\% / 3\% \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Rope integrity}} \\
+Frame difference & 0.613 & 0\% & 0\% / 1\% \\
+Optical-flow residual & 0.598 & 0\% & 0\% / 0\% \\
+PCA reconstruction & 0.849 & 0\% & 0\% / 0\% \\
+Qwen3-VL-8B, zero-shot$^\ddagger$ & 0.565 & 14\% & 0\% / 13\% \\
+AREA & 0.941 & 81\% & 7\% / 0\% \\
+CONN & 0.974 & 76\% & 0\% / 0\% \\
+DRIFT & 0.746 & 14\% & 1\% / 0\% \\
+AREA + CONN + DRIFT (ours) & \textbf{0.992} & \textbf{100\%} & 8\% / 0\% \\
+\bottomrule
+\end{tabular}\\[2pt]
+{\footnotesize $^\dagger$Direct yes/no classification. $^\ddagger$Mean over three prompts calibrated on real episodes (second false-alarm rate covers real validation episodes).}
+\end{table}
+
+\textbf{Rope integrity.} Combining AREA, CONN, and DRIFT detects 100\% of labeled rope failures (0.992 AUROC) with 0\% false alarms on real and BC control episodes (Table~\ref{tab:detect}). Under the identical real-data calibration rule, all three pixel-level anomaly scores achieve 0\% recall, and zero-shot Qwen3-VL-8B reaches only 14\% recall (0.565 AUROC) with a 13\% false-alarm rate on real episodes. CONN alone detects 76\% of failures with 0\% false alarms across all sets, while adding AREA and DRIFT captures the remaining failures at an 8\% false-alarm rate on intact RL windows (primarily during brief gripper occlusion). Across 1,000 resampled calibration sets, our combined detector maintains a median recall of 81\% (Appendix~\ref{sec:calib-extra}).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/strip.pdf}
+\caption{\textbf{Three policies from the same initial state.} Under unconstrained RL, the simulated rope tears. With the gate alone, the rope slips out. With VCG-RL, both annotators confirm final placement despite a temporary loss of the left clamp. Green indicates that the verifier detects the rope in both clamps, grey indicates otherwise, and red marks all steps from the first alarm onward.}
+\label{fig:strip}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figs/timeline.pdf}
+\caption{\textbf{PushT alarms relative to squeeze onset.} \textbf{Left.} Peak threshold-normalized score across SHAPE and MOTION; red marks the interval from the first alarm onward. \textbf{Right.} Cumulative fraction of episodes triggering an alarm relative to labeled squeeze onset, with unsqueezed episodes shown in grey (example selection in Appendix~\ref{sec:sampling}).}
+\label{fig:timeline}
+\end{figure*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figs/hold.pdf}
+\caption{\textbf{Effect of arm motion on rope placement.} Starting from the same confirmed placement, continued policy actions pull the rope out of the left clamp after 32 steps (top), whereas stationary arms keep it seated (bottom). Green marks verifier score $v_t\ge0.5$ (median loss timing across six 20k-checkpoint cases).}
+\label{fig:hold}
+\end{figure}
+
+\subsection{Why Online Termination and Sustained Hold Work}
+\label{sec:exp-hack}
+\textbf{Timely alarms prevent PushT reward exploitation.} For episode termination to guide RL, checks must catch deformation before the policy collects goal rewards. On held-out unconstrained rollouts with labeled squeeze onsets, our detector raises an alarm at or within one step of onset in 100\% of squeezed episodes, with 82\% firing within six steps prior to onset and a chunk-level AUROC of 0.92 (Figure~\ref{fig:timeline}). Immediate termination therefore cuts off deformed trajectories before they earn target-alignment rewards.
+
+\textbf{Sustained hold prevents post-prediction rope loss.} Under unconstrained RL, 91\% of physical alarms occur \emph{after} the reward model predicts success. To isolate the effect of post-prediction motion, we replay unconstrained actions up to a confirmed placement and compare continued policy control against holding the arms stationary for 40 steps (Figure~\ref{fig:hold}). Stationary arms retain the rope in both clamps in 96\% of cases, whereas continued unconstrained control retains it in only 67\%. Requiring verifier agreement across a 16-step hold trains VCG-RL to stabilize the placement rather than pulling the rope loose after triggering the reward model.
+
+\subsection{Annotation and Detector Validation}
+\label{sec:exp-labels}
+Blinded language-model annotators show strong agreement on physical rope failures both within Opus (Cohen's $\kappa=0.92$~\citep{cohen1960}) and across Opus and Sonnet ($\kappa$ of $0.74\text{--}0.82$), and our checks detect 100\% of consensus failures. Agreement is lower on fine-grained clamp placement at the first success prediction ($\kappa=0.46$ within Opus), motivating our strict requirement that both annotators confirm final placement. Finally, to test whether VCG-RL merely learned to evade our checks, two blinded annotators inspected held-out VCG-RL rollout windows, including unalarmed post-prediction segments. They agreed on every definite example ($\kappa=1.00$) and found 0\% physical failures, confirming that VCG-RL genuinely preserves physical consistency (Appendix~\ref{sec:annotation-extra}).
+
+% ---------------------------------------------------------------------
+\section{Conclusion}
+\label{sec:conclusion}
+Visual Consistency-Guided RL uses object masks to detect physical errors during policy training in a learned world model. In PushT, an unconstrained policy deforms a rigid block. In the rope task, the reward model sometimes predicts success with only one clamp engaged, and continued arm motion then tears the simulated rope. Calibrated solely on real trajectories, our checks detect 90\% of PushT squeezes and 100\% of rope failures, whereas pixel-level scores detect 0\% and a calibrated zero-shot VLM detects 14\%. Terminating broken simulations during training raises the valid PushT win rate from 18\% to 75\%. Combining physical checks with crop-level verification and a 16-step hold raises confirmed final rope placement from 0\% to 59\%, compared with 0\% under unconstrained RL. These results suggest that a world model can be a trustworthy simulator for RL when every dream is checked against what real objects can do.
+
+\textbf{Limitations.} Evaluation labels come from blinded language models with human spot checks, and single-frame rope placement shows lower inter-annotator agreement than physical failures. Each main RL comparison uses one training seed, PushT VCG-RL trained with an earlier T-template detector before post-hoc SHAPE+MOTION rescoring, and SHAPE was chosen after inspecting PushT failures (though calibrated strictly on real trajectories). Subtle physical errors that preserve plausible 2D masks, such as sub-threshold deformation, instantaneous part swaps, or grasps that would slip under real friction, can escape detection, and policies could still exploit verifier blind spots. Real-robot deployment remains an important next step.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% ---------------------------------------------------------------------
+\clearpage
+\appendices
+\section{Experimental Details and Additional Results}
+\label{sec:details}
+\subsection{Training and Evaluation Protocols}
+\textbf{Setup and data.} All RL runs use eight parallel environments. Datasets, IWS world models, base DICE-RL code, rope BC and reward models, and unconstrained rope runs come from~\citep{comfortzone}; this study trains the PushT BC policy, builds the checks and verifier, and executes all remaining RL variants.
+
+\textbf{PushT.} A flow-matching BC policy is paired with SAM~3 mask pose estimation (4\,px and $6^\circ$ win tolerance; 47 calibration episodes; 400-step cap). Both RL runs use seed 42 and are evaluated at 16k steps on 20 training and 20 held-out starts. Online VCG-RL terminates on two consecutive GRU or three rigid-template violations; across two extra evaluation seeds, it achieves 83\% and 85\% valid win rates (BC: 70\% on the first).
+
+\textbf{Rope.} Training uses 300 teleoperated YAM-arm episodes at $128\times128$ (276 training, 24 validation; 36 calibration episodes). The policy outputs four-step action chunks under progress reward $-(1-g_t)$ for $g_t\in[0,1]$. Seed 43 (eval seed 0) is evaluated every 4k steps from 4k to 20k across 20 training and 5 held-out starts for 200 steps without early termination. Across ten checkpoints and two eval seeds ($N=500$), VCG-RL triggers alarms in 1.2\% of episodes versus 21.6\% for the gate-only policy. BC triggers predicted success in 82\% of 50 episodes (median step 108).
+
+\subsection{Detection Benchmarks and Diagnostic Protocols}
+\label{sec:sampling}
+\textbf{Benchmarks.} For PushT, blind labeling of 300 held-out wins (excluding 17 uncertain clips) yields 283 clips (124 squeezed, 159 intact), paired with 71 real episodes (51 validation, 20 demonstrations). For rope, sampling eight-frame windows around predictions and alarms yields 94 consensus simulation windows (21 broken, 73 intact) after excluding 18 real controls and 11 ambiguous clips, paired with 24 real validation and 50 BC control episodes.
+
+\textbf{Baselines and example rules.} Pixel baselines use mean frame difference, Farneb\"ack optical-flow warp residuals~\citep{farneback2003}, and 32-component PCA reconstruction error fitted on real frames, calibrated identically to our checks. Qwen3-VL uses log-odds for AUROC and direct answers for PushT; on rope, standardized scores from three prompts (AUROC 0.53--0.60) are averaged before real-data thresholding. PushT onset timing (Figure~\ref{fig:timeline}) uses 88 rollouts from~\citep{comfortzone} with 38 rule-marked squeezes (median alarm lead 2.5 steps; four-step chunk recall 76\% at 8.5\% false-alarm rate). Figures~\ref{fig:checks}, \ref{fig:strip}, \ref{fig:timeline}, and~\ref{fig:hold} select median-score or median-timing examples by fixed scripts.
+
+\subsection{Calibration Sensitivity and Verifier Generalization}
+\label{sec:calib-extra}
+\textbf{Rope calibration.} Redrawing 36 stratified calibration episodes (3 across 12 conditions) 1,000 times yields a median failure recall of 81\% (5th--95th percentiles: 48\%--100\%). At the primary thresholds, checks raise 0\% offline alarms on real validation and BC episodes, 15\% on the remaining 240 real training episodes (from occlusion or out-of-frame slack), and 6 false alarms on intact RL windows (5 from gripper occlusion in AREA, 1 from minor DRIFT).
+
+\textbf{Verifier.} Among consensus-labeled unconstrained first predictions across seeds 43 and 44, 19\% are false positives (87\% seat only one clamp), and physical alarms follow at a median of 66 steps. An offline verifier holding out seed 44 rejects 95\% of false positives at 93\% recall; deployed online, the verifier rejects 62\% and 48\% of unseen false predictions on gate-only and VCG-RL rollouts.
+
+\subsection{Annotation Protocol and Agreement}
+\label{sec:annotation-extra}
+\begin{table}[!t]
+\centering
+\caption{Inter-annotator agreement on rope integrity and placement (Cohen's $\kappa$). V and VHD denote gate-only and VCG-RL policies.}
+\label{tab:labels}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Annotation set & Opus & Sonnet & Cross-family \\
+\midrule
+Rope integrity (123 windows) & 0.92 & 0.96 & 0.74--0.82 \\
+Success at prediction, crops (765) & 0.46 & 0.33 & $-0.04$--0.14 \\
+Success at prediction, zoom (180) & 0.57 & 0.00--0.34 & $-0.10$--0.26 \\
+V and VHD audit windows (109) & 1.00 & -- & -- \\
+Predictions and final frames (986) & 0.48 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+Examples are shuffled with policy, step, and detector scores hidden. Claude Opus pairs label integrity windows, first predictions, final frames, and a 109-window post-training audit; Claude Sonnet agents S1--S4 provide cross-family comparisons and 60 planted controls (Table~\ref{tab:labels}). In the 109-window audit (100 definite consensus labels), both annotators find 0\% physical failures across all 49 VCG-RL windows (including 25 unalarmed post-prediction clips), while confirming failures in 73\% of gate-only alarm windows.
+
+% ---------------------------------------------------------------------
+\section{Agent Log}
+\label{sec:agentlog}
+\subsection{Tooling and Division of Work}
+\textbf{Tooling.} Experiments and drafting ran in one Claude Code session (Dec~6--21, 2026; Opus~5.5/5.6, with Fable~5.2 on a separate figure workflow) across 18 context compactions preserved by memory notes. Subagents handled blind annotation (8 Opus, 14 Sonnet), figure review (23 Opus, 5 Fable), and literature/BibTeX checks (11 Haiku, 2 Opus). Local models (SAM~3, Qwen3-VL-4B/8B), detector/verifier training, and DICE-RL runs shared one RTX~5090 (32\,GB).
+
+\textbf{Division of work.} We set the research direction, chose experiments, and teleoperated 20 new PushT demonstrations (about 15\,h/week, focused on action inference and RL; Appendix~\ref{sec:al-hand}). The agent implemented the online checks, SAM~3 server, clamp verifier, RL hooks, and about 60 analysis scripts, tuned penalty and alarm hyperparameters, executed runs, and drafted figures and text.
+
+\subsection{Where the Agent Failed}
+\textbf{Implementation errors (19 recorded).}
+\begin{itemize}
+\item \emph{Synthetic resampling leakage.} Initial GRU training warped only negative windows; the model latched onto interpolation artifacts, flagging 100\% of normal turns and 0\% of squeezes until identical preprocessing was applied to all clips.
+\item \emph{Cross-episode grid batching.} Batching frames from parallel environments into one $3\times3$ SAM~3 grid coupled their presence scores, causing online/offline mask divergence until each environment maintained its own grid.
+\item \emph{Silent pipeline bugs.} Passing \texttt{float32} instead of \texttt{uint8} corrupted optical-flow baselines; a refactor broke imports in \texttt{ood/mask\_eval*.py} because only sibling scripts were syntax-checked; and a shared annotation script overwrote 30 labels (caught and re-annotated by the second pass).
+\end{itemize}
+
+\textbf{Unsuccessful approaches (11 recorded).}
+\begin{itemize}
+\item \emph{Task-specific heuristics.} One-step $>60^\circ$ rotation rules and rigid T templates boosted PushT detection to 98\% but failed generalizability; replacing them with SHAPE achieved 90\% recall with 0\% simulated false alarms.
+\item \emph{Area and pixel cues.} Mask area failed on PushT because crushed blocks conserve area (0.91--0.97 vs.\ 0.92--0.99 intact); on rope, empty masks reconstructed trivially under the VAE, and raw Robometer probability ($\approx0.9$) rejected half of valid holds.
+\item \emph{Zero-shot VLMs and episode-max AUROC.} Sparse frame sampling missed single-step jumps, zero-shot Qwen3-VL missed 100\% of controls even with the block erased, and episode-max pooling penalized longer intact rollouts (motivating chunk-level evaluation).
+\end{itemize}
+
+\textbf{Claims revised after testing (11 recorded).}
+\begin{itemize}
+\item \emph{Mask and detector assumptions.} The agent retracted claims that SAM~3 confidence penalizes deformed blocks (scores stayed $\ge0.89$) and that motion blur degrades real clamp masks; small-sample PushT recall (100\% on 12 clips) dropped to 70\% on 300 clips due to single-step bar/stem swaps, motivating SHAPE.
+\item \emph{Verifier and annotator gaps.} Offline verifier rejection dropped from 95\% on held-out runs to 48--62\% online under distribution shift, and Sonnet missed 11 of 12 squeezed PushT controls while confirming far fewer rope placements than Opus (24\% vs.\ 81\%), caught via planted controls.
+\end{itemize}
+
+\subsection{Human Decisions and Verification}
+\label{sec:al-hand}
+\textbf{Human decisions.} We proposed latent-mask GRU temporal modeling, re-recorded a deformed demonstration, rejected PushT-specific rules, enforced consecutive VLM frames, selected BC/RL evaluation checkpoints, added cross-family Sonnet audits, and version-controlled 119 result files previously excluded by \texttt{.gitignore}.
+
+\textbf{Verification and reproducibility.} We verified claims via: (1)~manual spot checks and planted controls (58--59/60 rope controls passed); (2)~cross-family consensus and the 109-window unalarmed rollout audit; (3)~strict real-only calibration and post-hoc rescoring (reproducing valid PushT win counts across BC, unconstrained RL, and VCG-RL); (4)~online/offline mask parity and replay unit tests; and (5)~programmatic table-to-JSON checks. Known gaps remain: labels rely on language models with human spot checks, and policies await real-robot deployment. Our code is available at \url{https://github.com/hyperion0831/cv-world-model-anomaly-detection}; raw data and world-model checkpoints reside outside this repository (similar tasks are linked by IWS\footnote{\url{https://github.com/WangYixuan12/interactive_world_sim}}) and will accompany our RSS 2027 release.
+
+\section{Team Contributions}
+\label{sec:contributions}
+\textbf{Tiansheng Dai.} Designed the object-level dream checks (SHAPE, latent-mask MOTION GRU, AREA, CONN, and DRIFT) and the real-data calibration rule. Led detector debugging, rejected task-specific rotation rules, and resolved synthetic resampling leakage and cross-episode SAM~3 grid mixing. Built the offline detection benchmarks against pixel-level and zero-shot Qwen3-VL baselines. Designed the planted controls, cross-family (Opus/Sonnet) blind annotation audits, and alarm-timing and action-replay diagnostics. Led figure design, result verification, AI agent oversight, and manuscript writing and revision.
+
+\textbf{Yiru Wu.} Formulated the VCG-RL problem setting and integrated the IWS world models, base datasets, DICE-RL framework, and Robometer reward service. Teleoperated the robot to collect new PushT demonstrations, curated the real training, validation, and calibration splits, and built the parallel simulation environments and SAM~3 pose-estimation pipeline. Designed the online alarm-termination mechanism, the crop-level clamp verifier, and the 16-step sustained-hold gate. Managed BC pretraining, RL training and ablation runs, and checkpoint selection.
+
+\end{document}

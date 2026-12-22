@@ -1,0 +1,143 @@
+{
+ "noebm_s43": {
+  "n": 125,
+  "end": {
+   "moved": 55,
+   "still": 7,
+   "unclear": 63
+  },
+  "n_final_success": 0,
+  "final_success": {
+   "moved": 0,
+   "still": 0,
+   "unclear": 0
+  },
+  "in_place": []
+ },
+ "fixV": {
+  "n": 125,
+  "end": {
+   "moved": 82,
+   "still": 29,
+   "unclear": 14
+  },
+  "n_final_success": 37,
+  "final_success": {
+   "moved": 34,
+   "still": 2,
+   "unclear": 1
+  },
+  "in_place": [
+   [
+    4000,
+    14
+   ],
+   [
+    4000,
+    21
+   ]
+  ]
+ },
+ "fixVHD": {
+  "n": 125,
+  "end": {
+   "moved": 97,
+   "still": 23,
+   "unclear": 5
+  },
+  "n_final_success": 74,
+  "final_success": {
+   "moved": 61,
+   "still": 12,
+   "unclear": 1
+  },
+  "in_place": [
+   [
+    4000,
+    3
+   ],
+   [
+    4000,
+    5
+   ],
+   [
+    4000,
+    22
+   ],
+   [
+    8000,
+    5
+   ],
+   [
+    8000,
+    8
+   ],
+   [
+    8000,
+    9
+   ],
+   [
+    12000,
+    2
+   ],
+   [
+    12000,
+    4
+   ],
+   [
+    12000,
+    5
+   ],
+   [
+    12000,
+    18
+   ],
+   [
+    16000,
+    4
+   ],
+   [
+    20000,
+    4
+   ]
+  ]
+ },
+ "bc": {
+  "n": 50,
+  "end": {
+   "moved": 37,
+   "still": 8,
+   "unclear": 5
+  }
+ },
+ "real_val": {
+  "n": 24,
+  "end": {
+   "moved": 0,
+   "still": 18,
+   "unclear": 6
+  },
+  "moved": []
+ },
+ "real_train": {
+  "n": 276,
+  "end": {
+   "moved": 7,
+   "still": 143,
+   "unclear": 126
+  },
+  "moved": [
+   108,
+   116,
+   121,
+   171,
+   210,
+   231,
+   244
+  ]
+ },
+ "pair": {
+  "step": 20000,
+  "ep": 4
+ }
+}

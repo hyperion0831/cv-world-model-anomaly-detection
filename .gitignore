@@ -115,3 +115,7 @@ rollout/
 !external/gym-aloha/gym_aloha/assets/**
 !interactive_world_sim/real_world/yam/calib/**
 !rl/dice/yam_rope/real_handoff/**
+# the final report: source, figures and compiled PDF
+!paper_rss2027/
+!paper_rss2027/**
+paper_rss2027/**/__pycache__/
